@@ -6,7 +6,8 @@ straight from their developers' GitHub releases.
 The store doesn't host apps and nobody approves them. A developer registers a repository once, and from then on
 every release the repository publishes is checked and listed by the store's workflow, within half an hour. The store
 also lists the apps of xenosworks's [Homebrew App Catalogue](https://github.com/xenosworks/homebrew-app-catalogue)
-([FORMAT.md](FORMAT.md), "Catalogues"). The
+([FORMAT.md](FORMAT.md), "Catalogues"), and of the [ConsoleMods.org](https://consolemods.org/wiki/Xbox_360:Homebrew_Store)
+lists that Derf's Xbox 360 Homebrew Store installs from, with Derf's agreement ([FORMAT.md](FORMAT.md), "Feeds"). The
 store publishes what it found as one file, `index.json`, on GitHub Pages. Silverdash reads that file, and downloads
 apps from the releases themselves.
 
@@ -42,6 +43,10 @@ To take your app off the store, open a "Remove my app" issue.
 **Already in the Homebrew App Catalogue?** Registering your repository here replaces the catalogue's listing with
 your own, which then updates itself from your releases, in the same `Apps` folder. "Remove my app" takes the
 catalogue's listing off the store too, and it stays off unless you register it again.
+
+**Listed from ConsoleMods.org?** The same goes for an app whose ConsoleMods.org description names its GitHub repository
+(`Source: https://github.com/you/app`). An app whose description names none is keyed by its place in the list. To have
+it replaced by your own listing, register your repository and ask ConsoleMods.org to add that `Source:` line.
 
 ### Built from source
 
@@ -81,11 +86,13 @@ store's owner can take any repository, release or account off the store (`blockl
 | Part | What it does |
 |---|---|
 | `apps.json` | The registered repositories, in registration order, and those their developers took off (`optedOut`). Only the registration workflow changes it. |
-| `sources.json` | The catalogues whose apps the store lists too, and how their categories map to the store's. |
+| `sources.json` | The catalogues and feeds whose apps the store lists too, and how their categories map to the store's. |
 | `blocklist.json` | Repositories (`owner/name` or GitHub's number for them), accounts, and releases taken off the store. |
 | `reserved.json` | More plugin and shell ids, and assembly name prefixes, kept from everyone. |
 | `store/crawl.py` | Checks each registered repository's latest release and writes the site: `index.json`, `status.json`, `index.html`. |
 | `store/catalogue.py` | Reads a catalogue into store entries. |
+| `store/feeds.py` | Reads an INI feed (ConsoleMods.org's lists) into store entries. |
+| `store/sevenzip.py` | Reads and checks 7z packages, with the standard library only. |
 | `store/register.py` | Handles "Add my app" and "Remove my app" issues. |
 | `store/checks.py` | The manifest, package and picture checks. |
 | `.github/workflows/crawl.yml` | Builds the store every 30 minutes, when registration asks, and when the lists change, and publishes it on the `gh-pages` branch. |
@@ -125,6 +132,11 @@ GITHUB_TOKEN=... python -m store.crawl --site site
 ```
 
 It needs Python 3.10 or later and nothing else.
+
+## Thanks
+
+To **Derf**, whose [Xbox 360 Homebrew Store](https://consolemods.org/wiki/Xbox_360:Homebrew_Store) and the
+ConsoleMods.org lists behind it the store reads, with their agreement; and to xenosworks's Homebrew App Catalogue.
 
 ## License
 

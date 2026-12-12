@@ -161,18 +161,26 @@ later release fails one, the app keeps its last good release in the index, and `
 - **An update** is a different `package.sha256`: Silverdash compares that, as it is there for every app.
 - **`install`** is where it goes, from the folder Silverdash runs from: `Apps/<folder>`, `Plugins/<id>` or
   `Shells/<id>.dll`.
-- **`package.sha256`** is the zip's hash, taken by the store when it checked the zip. Silverdash refuses a download
+- **`package.archive`** is `"7z"` for a package that is a 7-Zip archive (from a feed, below). Without it, the package
+  is a zip. A 7z package follows the zip's rules: its files at its root or in one folder there, names that suit the
+  console. The store accepts only the 7z coders it can check, which Silverdash's reader (SharpCompress) also decodes:
+  Copy, LZMA, LZMA2, Delta, the branch filters (x86, PowerPC, IA-64, ARM, ARM Thumb, SPARC), BZip2 and Deflate. It
+  refuses the others, including BCJ2, PPMd and encryption. A Silverdash that doesn't know `archive` can't install
+  these apps.
+- **`package.sha256`** is the package's hash, taken by the store when it checked the package. Silverdash refuses a download
   whose hash differs.
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
   ([`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance)): it was built by that
   repository's workflow.
 - **`launch`** (the `xex` format) is the executable to start in the app's folder.
-- **`via`** is there for an app listed from a catalogue (below): the catalogue's `id`, `name` and `url`.
+- **`via`** is there for an app listed from a catalogue or a feed (below): its `id`, `name` and `url`. Silverdash shows
+  `name` as where the app came from.
 - `pluginId` and `assembly` (the plugin format) or `shellId` (shells) are there for those formats only, as are the
   optional fields the manifest gave.
 
-`status.json` has an entry for every registered repository and every catalogue entry: whether it is listed, the
-release it was last checked at, and the problems found, if any. Its `catalogues` say how each catalogue last read.
+`status.json` has an entry for every registered repository and every catalogue and feed entry: whether it is listed,
+the release it was last checked at, and the problems found, if any. Its `catalogues` say how each catalogue and feed
+last read.
 
 ## Catalogues
 
@@ -201,3 +209,61 @@ The catalogue's apps are keyed by their repository, as registered apps are, so t
   catalogue sees the new release as an update.
 - **A developer who asks for it to be taken off** ("Remove my app") takes the catalogue's listing off too, and it
   stays off, whatever the catalogue lists, unless they register it again. `apps.json`'s `optedOut` keeps the list.
+
+## Feeds: ConsoleMods.org
+
+The store also lists the apps of the INI feeds `sources.json` names under `feeds`. Today that's
+[ConsoleMods.org](https://consolemods.org/wiki/Xbox_360:Homebrew_Store)'s lists, which **Derf**'s **Xbox 360 Homebrew
+Store** (an Aurora script) installs from. Derf agreed to the store reading them. The store lists them with `via` named
+"ConsoleMods.org (Derf's Xbox 360 Homebrew Store)". ConsoleMods.org's CloudFlare challenges automated requests that
+don't say "Aurora" in their User-Agent, so this source's requests send the source's `userAgent`. GitHub API requests
+never send it.
+
+The feed's main file (`ConsoleModsRepo.ini`) names its lists, each with a `type` that says where Aurora installs it.
+The store takes the lists whose `type` puts each app in a folder of its own, and maps them to its categories with
+`sources.json`'s `types`:
+
+| `type` | Category | |
+|---|---|---|
+| `App` | `apps` | the Apps and Dashboards lists |
+| `Emulator` | `apps` | |
+| `Homebrew`, `Game` | `games` | |
+| `PublicProfile`, `Profile` | not taken | console content (STFS packages) for profiles' content folders |
+| `Other` | not taken | files for paths of their own: USB drives, Aurora scripts, DashLaunch plugins |
+
+A list is an INI file of sections, one an app: `itemTitle`, optional `itemVersion`, `itemAuthor` and
+`itemDescription`, `dataurl` (the package) and `path` (its folder). From each section the store makes an `xex` app:
+
+| Store | From the feed |
+|---|---|
+| `id`, `repoId` | see "Keys", below |
+| `name`, `version`, `author` | `itemTitle`, `itemVersion` (`-` when there's none), `itemAuthor` |
+| `summary` | `itemDescription`, cut at a word to 80 characters; the whole goes in `description` |
+| `needs` | "Your own copy of the game's files", when the description says it requires purchased game files |
+| `install` | `Apps/<path>` |
+| `launch` | found in the package: `default.xex` at its root, or else its root's only `.xex`, or else the root `.xex` named as `path` is |
+| `package` | `dataurl`, with the size and SHA-256 the store measured when it downloaded it, and `"archive": "7z"` |
+| `source` | the GitHub repository, or a `Source: https://...` the description names, or the feed's page |
+
+Each package is downloaded and decoded, every file's CRC checked, and the app checked as an `xex` package is. The
+store refuses, and `status.json` says why:
+- a package in several parts (`dataurlpart2`...), or not a 7z archive, or not a file on the feed's own host;
+- a `path` that isn't one folder name: a drive (`Hdd1:\`), or folders inside folders (`Copy to USB Drive\...`);
+- a package with no executable at its root, or several and none chosen by the rule above;
+- what `sources.json`'s `exclude` names: Microsoft's own retail dashboards.
+
+The store downloads at most 30 new packages a run, so the first runs fill the list gradually. A package is asked about
+again (with its ETag) when its list changes, and once a day. When a list or a package can't be had, the last good
+listing stays.
+
+### Keys
+
+- **An app whose description names its GitHub repository** (`Source: https://github.com/owner/name`) is keyed by that
+  repository, as a catalogue's app is. Its developer decides: registering the repository replaces the feed's listing
+  with their own, in the same `Apps` folder, and "Remove my app" takes the feed's listing off too (`optedOut`).
+- **Any other app** is keyed by its place in the feed. Its `id` is `<host>/<list>/<section>`, such as
+  `consolemods.org/games/360sweeper`. A section's name is unique within its list, by the feed's own rules. Its `repoId`
+  is a negative number made from that `id` (the first 6 bytes of its SHA-256, negated), so it can never be a GitHub
+  repository's, and it stays the same while the section keeps its name. A section the feed renames is a new app.
+  These apps have no developer the store can check, so it is the store's owner who takes one off: `blocklist.json`'s
+  `repos` takes its `id`.
