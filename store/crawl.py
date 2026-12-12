@@ -197,7 +197,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
                 else:
                     chosen = entry
             previous = old_catalogue.get((source['id'], rid))
-            if chosen is None and previous and not claims.conflicts(previous, rid, names):
+            if chosen is None and previous and not c.get('final') and not claims.conflicts(previous, rid, names):
                 # Keep the last good one: a package that couldn't be fetched, or a new version that fails.
                 chosen = previous
                 status['listedVersion'] = previous['version']

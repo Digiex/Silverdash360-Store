@@ -762,3 +762,14 @@ class FeedTests(Folder):
         listed, _ = self.crawl()
         self.assertEqual(self.site_file('index.json')['sections'], [])
         self.assertFalse(any('section' in a for a in listed))
+
+    def test_an_item_left_out_later_goes(self):
+        self.crawl()
+        self.assertIn('Snake', [a['name'] for a in self.site_file('index.json')['apps']])
+        with open(os.path.join(self.root, 'sources.json')) as f:
+            sources = json.load(f)
+        sources['feeds'][0]['exclude']['games/snake'] = 'not wanted'
+        self.write('sources.json', sources)
+        self.crawl()
+        self.assertNotIn('Snake', [a['name'] for a in self.site_file('index.json')['apps']])
+        self.assertIn('The store leaves it out: not wanted.', self.problems()['games/snake'])

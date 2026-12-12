@@ -185,6 +185,7 @@ def candidate(api, source, lst, section, item, host, used_ids):
     exclude = source.get('exclude', {}).get(out['catalogueId'])
     if exclude:
         problems.append('The store leaves it out: %s.' % exclude)
+        out['final'] = True   # no last good copy kept: it's off on purpose
         return out
     description = text_of(item.get('itemdescription', ''))
 
