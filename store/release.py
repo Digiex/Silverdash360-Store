@@ -17,15 +17,22 @@ def asset_key(a):
 
 
 def attested(path, repo):
-    """True when gh verifies a build provenance attestation for the file from repo's own workflows."""
+    """True when gh verifies a build provenance attestation for the file from repo's own workflows, False when it
+    doesn't, None when it couldn't ask (no gh, a timeout): then the answer isn't kept, and it's asked again."""
     gh = shutil.which('gh')
     if not gh:
-        return False
+        return None
     try:
         r = subprocess.run([gh, 'attestation', 'verify', path, '--repo', repo], capture_output=True, timeout=120)
     except (OSError, subprocess.TimeoutExpired):
-        return False
-    return r.returncode == 0
+        return None
+    if r.returncode == 0:
+        return True
+    out = (r.stdout + r.stderr).decode('utf-8', 'replace').lower()
+    # GitHub answers 404 when the file has none, and gh says so when one doesn't match; anything else (the network,
+    # GitHub's other errors) is worth asking again.
+    definite = ('http 404', 'no attestations found', 'verification failed', 'failed to verify')
+    return False if any(d in out for d in definite) else None
 
 
 class Claims:
@@ -109,7 +116,8 @@ def check(api, repo, release, cache, workdir=None):
         facts = store.get(asset_key(a))
         if facts is None or facts.get('format') != m['format'] or facts.get('version') != m['version']:
             facts = package_facts(api, repo, a, m, workdir)
-            store[asset_key(a)] = facts
+            if not facts.pop('transient', False):
+                store[asset_key(a)] = facts
         problems += facts['problems']
         entry['package'] = {'url': a['browser_download_url'], 'size': facts.get('size'),
                             'unpacked': facts.get('unpacked'), 'sha256': facts.get('sha256')}
@@ -150,13 +158,21 @@ def package_facts(api, repo, asset, manifest, workdir):
     try:
         try:
             facts['size'], facts['sha256'] = api.download(asset['browser_download_url'], path, checks.MAX_UNPACKED)
+        except ValueError as e:
+            facts['problems'].append('The package is %s.' % e)
+            return facts
         except Exception as e:  # noqa: BLE001
-            facts['problems'].append('The package couldn\'t be downloaded: %s.' % e)
+            facts['problems'].append('The package couldn\'t be downloaded (%s); tried again next time.' % e)
+            facts['transient'] = True
             return facts
         info, problems = checks.check_package(path, manifest['format'], manifest['version'])
         facts.update(info)
         facts['problems'] += problems
-        facts['attested'] = not problems and attested(path, repo['full_name'])
+        if not problems:
+            verdict = attested(path, repo['full_name'])
+            facts['attested'] = bool(verdict)
+            if verdict is None:
+                facts['transient'] = True
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     return facts

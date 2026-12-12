@@ -96,6 +96,13 @@ def crawl(site, api, only=None, log=print, root=ROOT):
     workdir = os.path.join(site, '..', '.crawl-tmp')
     os.makedirs(workdir, exist_ok=True)
 
+    def keep_previous(status, previous, repo_id):
+        if previous and not claims.conflicts(previous, repo_id, names):
+            claims.take(previous, repo_id)
+            listed.append(previous)
+            status['listed'] = True
+            status['listedRelease'] = previous['release']
+
     for app in apps:
         repo_id = app['repoId']
         previous = old_index.get(repo_id)
@@ -108,66 +115,19 @@ def crawl(site, api, only=None, log=print, root=ROOT):
             statuses.append(old_status.get(repo_id, status))
             continue
         try:
-            repo, latest, problem = fetch(api, repo_id, cache)
+            crawl_one(api, app, previous, old_status.get(repo_id), status, cache, claims, names, blocked, listed,
+                      workdir)
         except GitHubError as e:
             # GitHub didn't answer: keep what was listed, try again next time.
-            log('%s: %s' % (app['repo'], e))
             status['problems'] = ['GitHub didn\'t answer (%s); checked again next time.' % e]
-            if previous and not claims.conflicts(previous, repo_id, names):
-                claims.take(previous, repo_id)
-                listed.append(previous)
-                status['listed'] = True
-                status['release'] = previous['release']
-            statuses.append(status)
-            continue
-        if repo:
-            names[repo_id] = repo['full_name']
-            status['repo'] = repo['full_name']
-        if repo and blocked.repo(repo_id, repo['full_name'], repo['owner']['login']):
-            status['problems'] = ['The store\'s owner has taken it off the store.']
-            statuses.append(status)
-            continue
-        candidate, problems = None, []
-        if problem:
-            problems = [problem]
-        elif repo.get('disabled'):
-            problems = ['The repository is disabled.']
-        elif blocked.release(latest['id']):
-            problems = ['The store\'s owner has taken release %s off the store.' % latest.get('tag_name')]
-        elif previous and previous['release'] == latest['id'] and not status_changed(old_status.get(repo_id)):
-            candidate = dict(previous, id=repo['full_name'], source=repo['html_url'],
-                             author=repo['owner']['login'])
-        else:
-            candidate, problems = rel.check(api, repo, latest, cache, workdir)
-            if problems:
-                candidate = None
-        if latest:
-            status['release'] = latest['id']
-            status['tag'] = latest.get('tag_name')
-
-        chosen = None
-        if candidate:
-            folders = {k[1] for k in claims.owner if k[0] == 'folder' and claims.owner[k] != repo_id}
-            rel.place(candidate, repo['name'], folders, previous and previous.get('install'))
-            clash = claims.conflicts(candidate, repo_id, names)
-            if clash:
-                problems += clash
-            else:
-                chosen = candidate
-        if chosen is None and previous and repo and not problem and not blocked.release(previous['release']):
-            # Keep the last good release, if it still fits among the others.
-            if not claims.conflicts(previous, repo_id, names):
-                chosen = dict(previous, id=repo['full_name'], source=repo['html_url'],
-                              author=repo['owner']['login'])
-                status['listedRelease'] = previous['release']
-        if chosen:
-            claims.take(chosen, repo_id)
-            listed.append(chosen)
-            status['listed'] = True
-        status['problems'] = problems
+            keep_previous(status, previous, repo_id)
+        except Exception as e:  # noqa: BLE001 - one repository's surprise mustn't stop the store
+            status['problems'] = ['The store failed checking it (%s: %s); checked again next time.'
+                                  % (type(e).__name__, e)]
+            keep_previous(status, previous, repo_id)
         statuses.append(status)
         log('%s: %s%s' % (status['repo'], 'listed' if status['listed'] else 'not listed',
-                          ''.join('\n  - ' + p for p in problems)))
+                          ''.join('\n  - ' + p for p in status['problems'])))
 
     # The time changes only with what's listed or found, so a run that finds nothing new changes no file but the
     # cache, and the site isn't published again.
@@ -188,6 +148,62 @@ def crawl(site, api, only=None, log=print, root=ROOT):
         f.write(page(listed, statuses, generated))
     open(os.path.join(site, '.nojekyll'), 'w').close()
     return listed, statuses
+
+
+def crawl_one(api, app, previous, old_status, status, cache, claims, names, blocked, listed, workdir):
+    """Checks one registered repository, filling in status and adding its entry to listed."""
+    repo_id = app['repoId']
+    repo, latest, problem = fetch(api, repo_id, cache)
+    if repo:
+        names[repo_id] = repo['full_name']
+        status['repo'] = repo['full_name']
+    if repo and blocked.repo(repo_id, repo['full_name'], repo['owner']['login']):
+        status['problems'] = ['The store\'s owner has taken it off the store.']
+        return
+    seen = cache['repos'][str(repo_id)]
+    keys = sorted(rel.asset_key(a) for a in latest['assets']) if latest else None
+    candidate, problems = None, []
+    if problem:
+        problems = [problem]
+    elif repo.get('disabled'):
+        problems = ['The repository is disabled.']
+    elif blocked.release(latest['id']):
+        problems = ['The store\'s owner has taken release %s off the store.' % latest.get('tag_name')]
+    elif previous and previous['release'] == latest['id'] and seen.get('checkedAssets') == keys \
+            and not status_changed(old_status):
+        # The release and its assets as they were when it passed: nothing to check again.
+        candidate = dict(previous, id=repo['full_name'], source=repo['html_url'], author=repo['owner']['login'])
+    else:
+        candidate, problems = rel.check(api, repo, latest, cache, workdir)
+        if problems:
+            candidate = None
+        else:
+            seen['checkedAssets'] = keys
+    if latest:
+        status['release'] = latest['id']
+        status['tag'] = latest.get('tag_name')
+
+    chosen = None
+    if candidate:
+        folders = {k[1] for k in claims.owner if k[0] == 'folder' and claims.owner[k] != repo_id}
+        rel.place(candidate, repo['name'], folders, previous and previous.get('install'))
+        clash = claims.conflicts(candidate, repo_id, names)
+        if clash:
+            problems += clash
+        else:
+            chosen = candidate
+    if chosen is None and previous and repo and not problem and not blocked.release(previous['release']) \
+            and previous['release'] != (latest or {}).get('id'):
+        # Keep the last good release, if it still fits among the others. (Not one whose assets changed since: its
+        # recorded hash would be wrong.)
+        if not claims.conflicts(previous, repo_id, names):
+            chosen = dict(previous, id=repo['full_name'], source=repo['html_url'], author=repo['owner']['login'])
+            status['listedRelease'] = previous['release']
+    if chosen:
+        claims.take(chosen, repo_id)
+        listed.append(chosen)
+        status['listed'] = True
+    status['problems'] = problems
 
 
 def status_changed(old):

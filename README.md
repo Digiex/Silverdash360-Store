@@ -24,7 +24,8 @@ apps from the releases themselves.
    Apps and games can be either an `xex` or a `plugin`.
 2. **Open an "Add my app" issue** here, naming your repository. The store's workflow checks the request and the
    release, answers on the issue and closes it, usually within a couple of minutes. It needs:
-   - you to own the repository, or to have published its latest release;
+   - you to own the repository, to have published its latest release, or to be named in its manifest's
+     `maintainers` (for an organisation's repository whose releases a workflow publishes);
    - your GitHub account to be at least 30 days old;
    - the latest release to pass every check in [FORMAT.md](FORMAT.md).
 
@@ -98,6 +99,10 @@ Once, after creating the repository on GitHub:
    protected, let GitHub Actions push to it: the registration workflow commits `apps.json` there.
 
 To take something off the store, add it to `blocklist.json` and push. The next build drops it.
+
+GitHub turns off a public repository's scheduled workflows after 60 days with no activity in it. If the store goes that
+long with no registration and no change, turn "Build the store" back on under Actions. Registrations still run
+meanwhile, and each one builds the store.
 
 To work on the store:
 

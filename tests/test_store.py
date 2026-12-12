@@ -253,6 +253,66 @@ class CrawlTests(Folder):
         self.assertEqual(listed, [])
         self.assertIn('gone', statuses[0]['problems'][0])
 
+    def test_a_broken_package_stops_only_its_app(self):
+        good = self.publish('alice/good', manifest(), fake.plugin_package('good', assembly='Alice.Good'))
+        data = bytearray(fake.plugin_package('bad', assembly='Bob.Bad'))
+        # Spoil plugin.json's compressed bytes (deflate) past its local header.
+        start = data.index(b'bad/plugin.json') + len(b'bad/plugin.json')
+        for i in range(start, start + 12):
+            data[i] ^= 0xFF
+        bad = self.publish('bob/bad', manifest(), bytes(data))
+        self.register(bad)
+        self.register(good)
+        listed, statuses = self.crawl()
+        self.assertEqual([a['id'] for a in listed], ['alice/good'])
+        self.assertTrue(statuses[0]['problems'])
+
+    def test_a_surprise_keeps_the_last_good(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.crawl()
+        self.publish('someone/starfall', manifest(version='2.0'), fake.plugin_package(version='2.0'), tag='v2.0')
+        real, rel.check = rel.check, lambda *a: 1 / 0
+        try:
+            listed, statuses = self.crawl()
+        finally:
+            rel.check = real
+        self.assertEqual(listed[0]['version'], '1.0.0')
+        self.assertIn('ZeroDivisionError', statuses[0]['problems'][0])
+
+    def test_a_failed_download_is_tried_again(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        real = self.gh.download
+        def fails(*a):
+            raise OSError('connection reset')
+        self.gh.download = fails
+        listed, statuses = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('tried again', statuses[0]['problems'][0])
+        self.gh.download = real
+        listed, statuses = self.crawl()
+        self.assertEqual((len(listed), statuses[0]['problems']), (1, []))
+
+    def test_an_asset_replaced_in_the_same_release(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        first = self.crawl()[0][0]['package']['sha256']
+        release = self.gh.releases[r]
+        package = next(a for a in release['assets'] if a['name'] == 'app.zip')
+        data = fake.plugin_package(assembly='Someone.Starfall2')
+        self.gh.files[package['browser_download_url']] = data
+        package.update(id=self.gh.new_id(), size=len(data), updated_at='2026-12-13T09:00:00Z')
+        listed, _ = self.crawl()
+        self.assertNotEqual(listed[0]['package']['sha256'], first)
+        self.assertEqual(listed[0]['assembly'], 'Someone.Starfall2')
+        # Replaced with one that fails: not listed, as the old hash would be refused by every console.
+        package.update(id=self.gh.new_id(), updated_at='2026-12-13T10:00:00Z')
+        self.gh.files[package['browser_download_url']] = b'not a zip'
+        listed, statuses = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('zip', statuses[0]['problems'][0])
+
 
 class RegisterTests(Folder):
     BODY = '### Repository\n\n%s\n\n### The store\'s rules\n\n- [X] I may distribute'
@@ -309,6 +369,25 @@ class RegisterTests(Folder):
         status, reply = self.run_it('add', 'someone')
         self.assertEqual(status, 1)
         self.assertIn('belongs to alice/stars', reply)
+
+    def test_organisation_with_a_workflow_release(self):
+        org = self.gh.add_repo('digiex/thing')
+        self.gh.users['jesse'] = {'login': 'jesse', 'created_at': '2020-01-01T00:00:00Z'}
+        self.gh.release(org, 'v1', manifest(), {'app.zip': fake.plugin_package('thing', assembly='Digiex.Thing')},
+                        author='github-actions[bot]')
+        status, reply = self.run_it('add', 'jesse', 'digiex/thing')
+        self.assertEqual(status, 1)
+        self.assertIn('maintainers', reply)
+        self.gh.release(org, 'v2', manifest(version='2', maintainers=['Jesse']),
+                        {'app.zip': fake.plugin_package('thing', version='2', assembly='Digiex.Thing')},
+                        author='github-actions[bot]')
+        status, reply = self.run_it('add', 'jesse', 'digiex/thing')
+        self.assertEqual(status, 0, reply)
+
+    def test_maintainers_are_checked(self):
+        _, problems = checks.check_manifest(json.dumps(manifest(maintainers=['ok-name', 'bad name'])).encode(),
+                                            {'app.zip': 1})
+        self.assertIn('maintainers', problems[0])
 
     def test_remove(self):
         self.run_it('add', 'someone')

@@ -32,7 +32,8 @@ Assets are named by file name, not URL, so everything an app lists comes from it
   "screenshots": ["screenshot-1.png", "screenshot-2.png"],
   "minSilverdash": "1.0",
   "license": "MIT",
-  "homepage": "https://example.com/starfall"
+  "homepage": "https://example.com/starfall",
+  "maintainers": ["someone", "a-friend"]
 }
 ```
 
@@ -51,6 +52,7 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. |
 | `license` | no | An SPDX licence id, such as `MIT`. |
 | `homepage` | no | An `https://` address. |
+| `maintainers` | no | Up to 10 GitHub accounts that may register the app or take it off the store, besides the repository's owner and whoever published its latest release. An organisation's repository whose releases its workflow publishes names its people here. |
 
 | Category | Formats |
 |---|---|

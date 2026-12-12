@@ -12,7 +12,7 @@ PNG_128 = b'\x89PNG\r\n\x1a\n' + b'\x00\x00\x00\x0dIHDR' + (128).to_bytes(4, 'bi
 
 def zip_of(files):
     b = io.BytesIO()
-    with zipfile.ZipFile(b, 'w') as z:
+    with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as z:
         for name, data in files.items():
             z.writestr(name, data)
     return b.getvalue()

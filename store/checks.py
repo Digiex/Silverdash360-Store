@@ -4,6 +4,7 @@ import json
 import re
 import struct
 import zipfile
+import zlib
 
 MANIFEST = 'silverdash-app.json'
 CATEGORIES = {'apps': ('xex', 'plugin'), 'games': ('xex', 'plugin'), 'plugins': ('plugin',), 'shells': ('shell',)}
@@ -13,6 +14,8 @@ MAX_SCREENSHOT = 2 << 20
 MAX_SCREENSHOTS = 6
 MAX_MANIFEST = 64 << 10
 ID = re.compile(r'^[a-z0-9][a-z0-9._-]{0,39}$')
+LOGIN = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$')
+MAX_MAINTAINERS = 10
 ASSEMBLY = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$')
 # What the console's drives (FATX) take in a name: up to 42 characters, none of these.
 FATX_BAD = set('\\/:*?"<>|') | {chr(c) for c in range(32)} | {chr(127)}
@@ -90,6 +93,13 @@ def check_manifest(data, assets):
         out[key] = v if isinstance(v, str) and v in assets else None
     if out['package'] and not out['package'].lower().endswith('.zip'):
         problems.append('The package must be a .zip.')
+    maintainers = m.get('maintainers', [])
+    if not isinstance(maintainers, list) or len(maintainers) > MAX_MAINTAINERS or \
+            not all(isinstance(x, str) and LOGIN.match(x) for x in maintainers):
+        problems.append('The manifest\'s "maintainers" must be a list of up to %d GitHub account names.'
+                        % MAX_MAINTAINERS)
+        maintainers = []
+    out['maintainers'] = maintainers
     shots = m.get('screenshots', [])
     if not isinstance(shots, list) or not all(isinstance(s, str) for s in shots):
         problems.append('The manifest\'s "screenshots" must be a list of asset names.')
@@ -165,17 +175,21 @@ def check_package(path, fmt, manifest_version):
                 raise ValueError('%s is too large' % rel)
             return z.read(e)
 
+        def head(name):
+            with z.open(files[name][1]) as f:
+                return f.read(4)
+
         try:
             if fmt == 'xex':
                 if 'default.xex' not in files:
                     problems.append('An xex package needs default.xex at its root.')
-                elif read('default.xex', MAX_UNPACKED)[:4] != b'XEX2':
+                elif head('default.xex') != b'XEX2':
                     problems.append('default.xex isn\'t an Xbox 360 executable (XEX2).')
             elif fmt == 'plugin':
                 for need in ('plugin.json', 'plugin.dll'):
                     if need not in files:
                         problems.append('A plugin package needs %s at its root.' % need)
-                if 'plugin.dll' in files and read('plugin.dll', MAX_UNPACKED)[:2] != b'MZ':
+                if 'plugin.dll' in files and head('plugin.dll')[:2] != b'MZ':
                     problems.append('plugin.dll isn\'t a .NET assembly.')
                 if 'plugin.json' in files:
                     problems += check_plugin_json(read('plugin.json', MAX_MANIFEST), manifest_version, info)
@@ -189,12 +203,13 @@ def check_package(path, fmt, manifest_version):
                     if not ID.match(shell_id):
                         problems.append('The shell\'s id (%s, from its file name) must be 1 to 40 lower-case letters, '
                                         'digits, ".", "_" or "-".' % shell_id)
-                    elif read(dlls[0], MAX_UNPACKED)[:2] != b'MZ':
+                    elif head(dlls[0])[:2] != b'MZ':
                         problems.append('%s isn\'t a .NET assembly.' % rel)
                     else:
                         info['shellId'] = shell_id
-        except (ValueError, zipfile.BadZipFile, OSError, RuntimeError) as e:
-            problems.append('The package couldn\'t be read: %s.' % e)
+        except (ValueError, zipfile.BadZipFile, zlib.error, EOFError, OSError, RuntimeError,
+                NotImplementedError) as e:
+            problems.append('The package couldn\'t be read: %s.' % (e or type(e).__name__))
     return info, problems
 
 

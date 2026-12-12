@@ -13,6 +13,7 @@ import os
 import re
 import sys
 
+from . import checks
 from . import crawl
 from . import release as rel
 from .github import Api, GitHubError
@@ -27,6 +28,21 @@ def parse_repo(body):
     candidate = m.group(1) if m else (body or '').strip()
     m = REPO.match(candidate.strip().strip('<>`'))
     return (m.group(1), m.group(2)) if m else None
+
+
+def maintainers(api, latest):
+    """The manifest's maintainers, lower-case: accounts its repository says may register or remove it. Only someone
+    who can publish the repository's releases can write them, which is what an organisation's repository, whose
+    releases its workflow publishes, has to show."""
+    asset = next((a for a in latest.get('assets', []) if a['name'] == checks.MANIFEST), None)
+    if asset is None:
+        return set()
+    try:
+        m, _ = checks.check_manifest(api.read(asset['browser_download_url'], checks.MAX_MANIFEST),
+                                     {a['name'] for a in latest['assets']})
+    except Exception:  # noqa: BLE001 - an unreadable manifest names no one
+        return set()
+    return {x.lower() for x in (m or {}).get('maintainers', [])}
 
 
 def days_since(stamp):
@@ -55,7 +71,8 @@ def run(action, author, body, site, api, root=crawl.ROOT):
     latest = None
     try:
         latest, _ = api.get('/repos/%s/releases/latest' % full)
-        may = may or (latest.get('author') or {}).get('login', '').lower() == author.lower()
+        may = may or (latest.get('author') or {}).get('login', '').lower() == author.lower() or \
+            author.lower() in maintainers(api, latest)
     except GitHubError as e:
         if e.status != 404:
             raise
@@ -66,8 +83,8 @@ def run(action, author, body, site, api, root=crawl.ROOT):
         if not known:
             return 2, '`%s` isn\'t in the store.' % full
         if not may:
-            return 1, ('Only the repository\'s owner, whoever published its latest release, or whoever registered it '
-                       'can take `%s` off the store.' % full)
+            return 1, ('Only the repository\'s owner, whoever published its latest release, a maintainer its manifest '
+                       'names, or whoever registered it can take `%s` off the store.' % full)
         registry['apps'] = [a for a in registry['apps'] if a['repoId'] != repo['id']]
         crawl.save(apps_path, registry)
         return 0, '`%s` is off the store. It leaves the index the next time the store is built, within minutes.' % full
@@ -81,8 +98,9 @@ def run(action, author, body, site, api, root=crawl.ROOT):
     if repo.get('private') or repo.get('archived') or repo.get('disabled'):
         return 1, '`%s` must be public, and not archived or disabled.' % full
     if not may:
-        return 1, ('Only the repository\'s owner, or whoever published its latest release, can register `%s`. '
-                   '(The issue was opened by @%s.)' % (full, author))
+        return 1, ('Only the repository\'s owner, whoever published its latest release, or a maintainer its manifest '
+                   'names (`"maintainers"` in silverdash-app.json) can register `%s`. (The issue was opened by @%s.)'
+                   % (full, author))
     user, _ = api.get('/users/%s' % author)
     if days_since(user['created_at']) < MIN_ACCOUNT_DAYS:
         return 1, ('GitHub accounts can register apps once they are %d days old. Please try again later.'
@@ -125,7 +143,10 @@ def main():
     try:
         status, reply = run(a.action, os.environ['ISSUE_AUTHOR'], os.environ.get('ISSUE_BODY', ''), a.site, Api())
     except GitHubError as e:
-        status, reply = 1, 'GitHub didn\'t answer the store (%s). Please open the issue again later.' % e
+        status, reply = 1, 'GitHub didn\'t answer the store (%s). Please reopen the issue later.' % e
+    except Exception as e:  # noqa: BLE001 - the issue gets an answer whatever happened
+        status, reply = 1, 'The store failed handling this (%s: %s). Please reopen the issue later.' % (
+            type(e).__name__, e)
     with open(a.reply, 'w', encoding='utf-8', newline='\n') as f:
         f.write(reply + '\n')
     print(reply)
