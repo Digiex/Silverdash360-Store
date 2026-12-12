@@ -10,5 +10,23 @@
     "tools": "apps"
    }
   }
+ ],
+ "feeds": [
+  {
+   "id": "consolemods",
+   "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+   "url": "https://consolemods.org/wiki/images/0/0a/ConsoleModsRepo.ini",
+   "page": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)",
+   "types": {
+    "App": "apps",
+    "Emulator": "apps",
+    "Homebrew": "games",
+    "Game": "games",
+    "PublicProfile": "apps",
+    "Profile": "apps",
+    "Other": "apps"
+   }
+  }
  ]
 }

@@ -40,6 +40,7 @@ class FakeGitHub:
         self.users = {}        # login -> user
         self.calls = []
         self.downloads = []
+        self.agents = []       # (url, User-Agent) of every fetch and download
         self.next_id = 1000
 
     def add_repo(self, full_name, repo_id=None):
@@ -105,8 +106,9 @@ class FakeGitHub:
             return self.releases[repo['id']]
         return repo
 
-    def fetch(self, url, limit, etag=None):
+    def fetch(self, url, limit, etag=None, agent=None):
         self.calls.append(url)
+        self.agents.append((url, agent))
         if url not in self.files:
             raise GitHubError(404, url)
         data = self.files[url]
@@ -127,6 +129,36 @@ class FakeGitHub:
         with open(dest, 'wb') as f:
             f.write(data)
         return len(data), hashlib.sha256(data).hexdigest()
+
+
+FEED_HOST = 'https://mods.example'
+FEED_MAIN = FEED_HOST + '/wiki/images/0/00/Repo.ini'
+FEED_AGENT = 'TestStore (Aurora-compatible)'
+
+
+def feed_list(gh, name, items):
+    """A list's INI at its address: items are (section, {key: value}); a key 'package' (bytes) is put at dataurl."""
+    lines = []
+    for section, item in items:
+        lines.append('[%s]' % section)
+        item = dict(item)
+        if 'package' in item:
+            url = item.pop('dataurl', FEED_HOST + '/wiki/images/1/11/%s.7z' % section)
+            gh.files[url] = item.pop('package')
+            item['dataurl'] = url
+        lines += ['%s=%s' % kv for kv in item.items()]
+        lines.append('')
+    url = FEED_HOST + '/wiki/images/2/22/Repo_%s.ini' % name
+    gh.files[url] = '\n'.join(lines).encode()
+    return url
+
+
+def feed_main(gh, lists):
+    """The main INI naming lists: (section, url, type)."""
+    lines = ['[update]', 'repourl=' + FEED_MAIN, '']
+    for section, url, kind in lists:
+        lines += ['[%s]' % section, 'name=[Mods] %s' % section, 'iniurl=' + url, 'type=' + kind, '']
+    gh.files[FEED_MAIN] = '\n'.join(lines).encode()
 
 
 def manifest(name='Starfall', category='games', fmt='plugin', package='app.zip', version='1.0.0', **more):

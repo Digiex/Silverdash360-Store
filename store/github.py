@@ -21,8 +21,9 @@ class Api:
     def __init__(self, token=None):
         self.token = token if token is not None else os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
 
-    def _request(self, url, headers):
-        h = {'User-Agent': AGENT}
+    def _request(self, url, headers, agent=None):
+        # agent: a source's own User-Agent, for its requests only (never GitHub's API).
+        h = {'User-Agent': AGENT if agent is None or url.startswith(API) else agent}
         if url.startswith(API):
             h['Accept'] = 'application/vnd.github+json'
             h['X-GitHub-Api-Version'] = '2022-11-28'
@@ -54,9 +55,9 @@ class Api:
                     continue
                 raise GitHubError(0, str(e.reason)) from None
 
-    def fetch(self, url, limit, etag=None):
+    def fetch(self, url, limit, etag=None, agent=None):
         """Any https file -> (bytes, etag); bytes is None when unchanged since etag."""
-        req = self._request(url, {'If-None-Match': etag} if etag else {})
+        req = self._request(url, {'If-None-Match': etag} if etag else {}, agent)
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read(limit + 1)

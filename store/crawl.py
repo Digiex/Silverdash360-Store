@@ -13,6 +13,7 @@ import os
 import sys
 
 from . import catalogue
+from . import feeds
 from . import release as rel
 from .github import Api, GitHubError
 
@@ -88,7 +89,9 @@ def crawl(site, api, only=None, log=print, root=ROOT):
     registry = load(os.path.join(root, 'apps.json'), {'apps': []})
     apps = registry['apps']
     opted_out = {o['repoId'] for o in registry.get('optedOut', [])}
-    sources = load(os.path.join(root, 'sources.json'), {}).get('catalogues', [])
+    source_file = load(os.path.join(root, 'sources.json'), {})
+    sources = [(s, catalogue) for s in source_file.get('catalogues', [])] + \
+        [(s, feeds) for s in source_file.get('feeds', [])]
     blocked = Blocklist(load(os.path.join(root, 'blocklist.json'), {}))
     reserved = load(os.path.join(root, 'reserved.json'), {})
     cache = load(os.path.join(site, 'cache.json'), {})
@@ -106,16 +109,21 @@ def crawl(site, api, only=None, log=print, root=ROOT):
 
     # The catalogues first: what they list decides which Apps folders are still in use.
     read = []
-    for source in sources:
+    for source, reader in sources:
         try:
-            candidates, problems = catalogue.read(api, source, cache, workdir, log)
+            candidates, problems = reader.read(api, source, cache, workdir, log)
         except GitHubError as e:
-            candidates = cache.get('catalogues', {}).get(source['id'], {}).get('candidates', [])
+            if reader is feeds:
+                lists = cache.get('feeds', {}).get(source['id'], {}).get('lists', {})
+                candidates = [c for lst in lists.values() for c in lst.get('candidates', [])]
+            else:
+                candidates = cache.get('catalogues', {}).get(source['id'], {}).get('candidates', [])
             problems = ['GitHub didn\'t answer (%s); its last good copy stays.' % e]
         read.append((source, candidates))
-        catalogue_statuses.append({'id': source['id'], 'name': source['name'], 'url': source['url'],
-                                   'serial': cache.get('catalogues', {}).get(source['id'], {}).get('serial'),
-                                   'problems': problems})
+        status = {'id': source['id'], 'name': source['name'], 'url': source['url'], 'problems': problems}
+        if reader is catalogue:
+            status['serial'] = cache.get('catalogues', {}).get(source['id'], {}).get('serial')
+        catalogue_statuses.append(status)
         log('%s: %d apps%s' % (source['id'], len(candidates), ''.join('\n  - ' + p for p in problems)))
 
     # An installed xex app keeps its folder, whoever lists it now, while it's still listed by someone.
@@ -217,7 +225,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
                                              'repos': statuses})
     keep = {rel.asset_key(a) for s in cache.get('repos', {}).values() for a in s.get('release', {}).get('assets', [])}
     keep |= {'sha256:%s:%s' % (c['entry']['package']['sha256'], c['entry']['launch'])
-             for _, cs in read for c in cs if c.get('entry')}
+             for _, cs in read for c in cs if c.get('entry') and 'sha256' in c['entry']['package']}
     cache['assets'] = {k: v for k, v in cache.get('assets', {}).items() if k in keep}
     save(os.path.join(site, 'cache.json'), cache)
     with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
