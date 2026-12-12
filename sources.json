@@ -35,7 +35,9 @@
    "exclude": {
     "dashboards/retailblades": "it is Microsoft's software, which the store doesn't list",
     "dashboards/retailnxe": "it is Microsoft's software, which the store doesn't list",
-    "dashboards/retailkinect": "it is Microsoft's software, which the store doesn't list"
+    "dashboards/retailkinect": "it is Microsoft's software, which the store doesn't list",
+    "other/retail_xefus": "it is Microsoft's software, which the store doesn't list",
+    "live/xnatu": "it is Microsoft's software, which the store doesn't list"
    }
   }
  ]
