@@ -116,7 +116,7 @@ def run(action, author, body, site, api, root=crawl.ROOT):
                    % MIN_ACCOUNT_DAYS)
     if latest is None:
         return 1, ('`%s` has no release yet (drafts and pre-releases don\'t count). Publish one with a '
-                   '`silverdash-app.json` asset, as FORMAT.md describes, and open this issue again.' % full)
+                   '`silverdash-app.json` asset, as FORMAT.md describes, and reopen this issue.' % full)
 
     # The same checks the crawler makes, against the apps listed now.
     entry, problems = rel.check(api, repo, latest, {}, os.path.join(site, '..'))
@@ -134,7 +134,7 @@ def run(action, author, body, site, api, root=crawl.ROOT):
         problems = claims.conflicts(entry, repo['id'], names)
     if problems:
         return 1, ('`%s`\'s latest release, %s, didn\'t pass the store\'s checks:\n\n%s\n\nFix them in a new release '
-                   'and open this issue again.' % (full, latest.get('tag_name'),
+                   'and reopen this issue.' % (full, latest.get('tag_name'),
                                                    '\n'.join('- ' + p for p in problems)))
     registry['apps'].append({'repoId': repo['id'], 'repo': full, 'registeredBy': author,
                              'registered': crawl.now()})

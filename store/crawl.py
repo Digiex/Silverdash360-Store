@@ -336,7 +336,7 @@ def main():
     a = p.parse_args()
     os.makedirs(a.site, exist_ok=True)
     listed, statuses = crawl(a.site, Api(), a.only)
-    print('%d listed of %d registered' % (len(listed), len(statuses)))
+    print('%d listed of %d checked' % (len(listed), len(statuses)))
 
 
 if __name__ == '__main__':
