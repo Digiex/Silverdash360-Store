@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['apps.json', 'blocklist.json', 'reserved.json', 'store/**', '.github/workflows/crawl.yml']
+    paths: ['apps.json', 'blocklist.json', 'reserved.json', 'sources.json', 'store/**', '.github/workflows/crawl.yml']
 
 # One build at a time. A build waiting behind another is replaced by a newer request, which covers it.
 concurrency:

@@ -105,6 +105,14 @@ class FakeGitHub:
             return self.releases[repo['id']]
         return repo
 
+    def fetch(self, url, limit, etag=None):
+        self.calls.append(url)
+        if url not in self.files:
+            raise GitHubError(404, url)
+        data = self.files[url]
+        tag = '"%s"' % hashlib.sha1(data).hexdigest()
+        return (None, etag) if etag == tag else (data, tag)
+
     def read(self, url, limit):
         data = self.files[url]
         if len(data) > limit:
@@ -126,3 +134,23 @@ def manifest(name='Starfall', category='games', fmt='plugin', package='app.zip',
          'summary': 'A summary.'}
     m.update(more)
     return m
+
+
+CATALOGUE_URL = 'https://catalogue.example/catalogue.json'
+
+
+def catalogue_app(gh, cid, source, package, version='1.0.0.0', launch='default.xex', category='ports', **more):
+    """A catalogue entry for package, which goes on source's releases."""
+    url = 'https://github.com/%s/releases/download/v%s/%s-%s.zip' % (source, version, cid, version)
+    gh.files[url] = package
+    app = {'id': cid, 'name': cid.capitalize(), 'author': 'Someone', 'category': category,
+           'sentence': 'A port of a game, played with your own copy of it.', 'needs': 'Your game files',
+           'changes': 'Faster.', 'source': 'https://github.com/' + source, 'license': 'MIT',
+           'screenshot': 'shots/%s.png' % cid, 'launch': launch, 'version': version,
+           'package': {'url': url, 'size': len(package), 'sha256': hashlib.sha256(package).hexdigest()}}
+    app.update(more)
+    return app
+
+
+def publish_catalogue(gh, apps, serial=1):
+    gh.files[CATALOGUE_URL] = json.dumps({'format': 1, 'serial': serial, 'apps': apps}).encode()

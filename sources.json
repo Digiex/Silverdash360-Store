@@ -1,0 +1,14 @@
+{
+ "catalogues": [
+  {
+   "id": "homebrew-app-catalogue",
+   "name": "Homebrew App Catalogue",
+   "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json",
+   "categories": {
+    "emulators": "apps",
+    "ports": "games",
+    "tools": "apps"
+   }
+  }
+ ]
+}

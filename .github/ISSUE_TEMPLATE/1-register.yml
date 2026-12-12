@@ -10,6 +10,8 @@ body:
         the only step. Before opening this issue, publish a release with a `silverdash-app.json` asset and your
         package, as [FORMAT.md](https://github.com/Digiex/Silverdash360-Store/blob/main/FORMAT.md) describes.
 
+        If the Homebrew App Catalogue lists the app already, your listing replaces that one, in the same folder.
+
         You must own the repository or have published its latest release, and your account must be at least 30 days
         old. The workflow answers on this issue and closes it; to try again after fixing something, reopen it.
   - type: input

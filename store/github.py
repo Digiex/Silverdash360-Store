@@ -54,6 +54,20 @@ class Api:
                     continue
                 raise GitHubError(0, str(e.reason)) from None
 
+    def fetch(self, url, limit, etag=None):
+        """Any https file -> (bytes, etag); bytes is None when unchanged since etag."""
+        req = self._request(url, {'If-None-Match': etag} if etag else {})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read(limit + 1)
+                if len(data) > limit:
+                    raise ValueError('larger than %d KB' % (limit >> 10))
+                return data, r.headers.get('ETag')
+        except urllib.error.HTTPError as e:
+            if e.code == 304:
+                return None, etag
+            raise GitHubError(e.code, url) from None
+
     def download(self, url, dest, limit):
         """Saves url (following GitHub's redirect to its file store) to dest -> (size, sha256). Larger than limit ->
         ValueError."""

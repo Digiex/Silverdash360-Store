@@ -72,6 +72,8 @@ def check_manifest(data, assets):
         'minSilverdash': text(m, 'minSilverdash', 16, False, problems, True),
         'license': text(m, 'license', 64, False, problems, True),
         'homepage': text(m, 'homepage', 300, False, problems, True),
+        'needs': text(m, 'needs', 80, False, problems, True),
+        'launch': text(m, 'launch', FATX_MAX, False, problems, True),
     }
     if out['minSilverdash'] and not re.match(r'^\d+(\.\d+){0,3}$', out['minSilverdash']):
         problems.append('The manifest\'s "minSilverdash" must be a version such as 1.0.')
@@ -83,6 +85,14 @@ def check_manifest(data, assets):
     elif fmt not in CATEGORIES[category]:
         problems.append('A "%s" app\'s "format" must be %s.' % (category, ' or '.join(CATEGORIES[category])))
     out['category'], out['format'] = category, fmt
+    if out['launch'] is not None:
+        if fmt != 'xex':
+            problems.append('Only an xex app has a "launch".')
+        elif '/' in out['launch'] or '\\' in out['launch'] or not out['launch'].lower().endswith('.xex') or \
+                fatx_name_problem(out['launch']):
+            problems.append('The manifest\'s "launch" must be the name of a .xex at the package\'s root.')
+    if fmt == 'xex' and not out['launch']:
+        out['launch'] = 'default.xex'
     for key in ('package', 'icon'):
         v = m.get(key)
         if v is None:
@@ -136,7 +146,7 @@ def strip_root(names):
     return '', None
 
 
-def check_package(path, fmt, manifest_version):
+def check_package(path, fmt, manifest_version, launch='default.xex'):
     """The downloaded zip -> (facts for the index, problems)."""
     problems, info = [], {}
     try:
@@ -181,10 +191,10 @@ def check_package(path, fmt, manifest_version):
 
         try:
             if fmt == 'xex':
-                if 'default.xex' not in files:
-                    problems.append('An xex package needs default.xex at its root.')
-                elif head('default.xex') != b'XEX2':
-                    problems.append('default.xex isn\'t an Xbox 360 executable (XEX2).')
+                if launch.lower() not in files:
+                    problems.append('An xex package needs %s at its root.' % launch)
+                elif head(launch.lower()) != b'XEX2':
+                    problems.append('%s isn\'t an Xbox 360 executable (XEX2).' % launch)
             elif fmt == 'plugin':
                 for need in ('plugin.json', 'plugin.dll'):
                     if need not in files:

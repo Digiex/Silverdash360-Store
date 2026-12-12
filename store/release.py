@@ -106,7 +106,7 @@ def check(api, repo, release, cache, workdir=None):
         'releaseUrl': release['html_url'],
         'published': release.get('published_at'),
     }
-    for key in ('description', 'minSilverdash', 'license', 'homepage'):
+    for key in ('description', 'minSilverdash', 'license', 'homepage', 'needs', 'launch'):
         if m.get(key):
             entry[key] = m[key]
 
@@ -114,7 +114,8 @@ def check(api, repo, release, cache, workdir=None):
     if m['package'] and not problems:
         a = assets[m['package']]
         facts = store.get(asset_key(a))
-        if facts is None or facts.get('format') != m['format'] or facts.get('version') != m['version']:
+        if facts is None or facts.get('format') != m['format'] or facts.get('version') != m['version'] or \
+                facts.get('launch') != m.get('launch'):
             facts = package_facts(api, repo, a, m, workdir)
             if not facts.pop('transient', False):
                 store[asset_key(a)] = facts
@@ -149,7 +150,8 @@ def check(api, repo, release, cache, workdir=None):
 
 
 def package_facts(api, repo, asset, manifest, workdir):
-    facts = {'format': manifest['format'], 'version': manifest['version'], 'problems': []}
+    facts = {'format': manifest['format'], 'version': manifest['version'], 'launch': manifest.get('launch'),
+             'problems': []}
     if asset['size'] > checks.MAX_UNPACKED:
         facts['problems'].append('The package is larger than 1 GB.')
         return facts
@@ -165,7 +167,8 @@ def package_facts(api, repo, asset, manifest, workdir):
             facts['problems'].append('The package couldn\'t be downloaded (%s); tried again next time.' % e)
             facts['transient'] = True
             return facts
-        info, problems = checks.check_package(path, manifest['format'], manifest['version'])
+        info, problems = checks.check_package(path, manifest['format'], manifest['version'],
+                                              manifest.get('launch') or 'default.xex')
         facts.update(info)
         facts['problems'] += problems
         if not problems:

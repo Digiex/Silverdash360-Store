@@ -7,7 +7,8 @@ body:
     attributes:
       value: |
         The repository's owner, whoever published its latest release, or whoever registered it can take it off the
-        store. Consoles that installed it keep it.
+        store. Its listing from the Homebrew App Catalogue goes too, and stays off unless you register it again.
+        Consoles that installed it keep it.
   - type: input
     id: repository
     attributes:

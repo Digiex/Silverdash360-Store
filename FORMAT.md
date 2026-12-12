@@ -52,6 +52,8 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. |
 | `license` | no | An SPDX licence id, such as `MIT`. |
 | `homepage` | no | An `https://` address. |
+| `needs` | no | What the player supplies, in up to 80 characters, such as `Your own copy of the game's data`. |
+| `launch` | no | An `xex` app's executable, at the package's root: `default.xex` unless it says otherwise. |
 | `maintainers` | no | Up to 10 GitHub accounts that may register the app or take it off the store, besides the repository's owner and whoever published its latest release. An organisation's repository whose releases its workflow publishes names its people here. |
 
 | Category | Formats |
@@ -72,12 +74,12 @@ package is up to 1 GB unpacked.
 **`xex`**: an app that runs on its own, such as one built with the Xbox 360 Homebrew App Development Kit.
 
 ```
-default.xex
+default.xex         or the manifest's "launch"
 ...                 everything else the app needs, as it runs from its folder
 ```
 
 Silverdash installs it in a folder of its own under `Apps`. The store chooses the folder's name from the repository's
-name.
+name, and keeps it for good: an app a catalogue listed before keeps the catalogue's folder.
 
 **`plugin`**: a Silverdash plugin ([PLUGINS.md](https://github.com/Digiex/Silverdash360/blob/avalonia-port/PLUGINS.md)).
 
@@ -155,7 +157,8 @@ later release fails one, the app keeps its last good release in the index, and `
 
 - **`id`** is the repository's `owner/name`, and `repoId` GitHub's number for it, which stays the same when the
   repository is renamed or moves. Silverdash keys what it installed by `repoId`.
-- **`release`** is the release's number: a different one means an update.
+- **`release`** is the release's number, for an app listed from its own releases.
+- **An update** is a different `package.sha256`: Silverdash compares that, as it is there for every app.
 - **`install`** is where it goes, from the folder Silverdash runs from: `Apps/<folder>`, `Plugins/<id>` or
   `Shells/<id>.dll`.
 - **`package.sha256`** is the zip's hash, taken by the store when it checked the zip. Silverdash refuses a download
@@ -163,8 +166,38 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
   ([`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance)): it was built by that
   repository's workflow.
+- **`launch`** (the `xex` format) is the executable to start in the app's folder.
+- **`via`** is there for an app listed from a catalogue (below): the catalogue's `id`, `name` and `url`.
 - `pluginId` and `assembly` (the plugin format) or `shellId` (shells) are there for those formats only, as are the
   optional fields the manifest gave.
 
-`status.json` has an entry for every registered repository: whether it is listed, the release it was last checked at,
-and the problems found, if any.
+`status.json` has an entry for every registered repository and every catalogue entry: whether it is listed, the
+release it was last checked at, and the problems found, if any. Its `catalogues` say how each catalogue last read.
+
+## Catalogues
+
+The store also lists the apps of the catalogues `sources.json` names. Today that's xenosworks's
+[Homebrew App Catalogue](https://github.com/xenosworks/homebrew-app-catalogue), whose entries are added by pull
+request there. Its `catalogue.json` gives each app's source repository, its package's address, size and SHA-256, and the
+executable to start. From each entry the store makes an `xex` app:
+
+| Store | From the catalogue |
+|---|---|
+| `id`, `repoId` | the GitHub repository its `source` names |
+| `category` | `sources.json`'s map of the catalogue's categories: `ports` are `games`, `emulators` and `tools` are `apps` |
+| `summary` | its `sentence`, cut at a word to 80 characters; the whole sentence goes in `description` |
+| `description` | the sentence when cut, and `changes` as "What's new" |
+| `install` | `Apps/<its id>`, the folder the catalogue's own store installs it in |
+| `launch`, `needs`, `license`, `version`, `author` | its own |
+| `screenshots` | its `screenshot`, from where the catalogue is served |
+
+Each package is downloaded and checked as a registered app's is, and must be the size and SHA-256 the catalogue
+gives. A catalogue with a lower `serial` than the last one read is refused, so an old copy can't bring back older
+versions. When a catalogue can't be read, its last good copy stays.
+
+The catalogue's apps are keyed by their repository, as registered apps are, so their developers decide:
+- **A developer who registers the repository** ("Add my app") replaces the catalogue's listing with their own, which
+  updates itself from then on. It keeps the catalogue's `Apps` folder, so a console that installed it from the
+  catalogue sees the new release as an update.
+- **A developer who asks for it to be taken off** ("Remove my app") takes the catalogue's listing off too, and it
+  stays off, whatever the catalogue lists, unless they register it again. `apps.json`'s `optedOut` keeps the list.

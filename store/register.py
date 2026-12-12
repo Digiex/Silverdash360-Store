@@ -79,15 +79,24 @@ def run(action, author, body, site, api, root=crawl.ROOT):
     if known and known.get('registeredBy', '').lower() == author.lower():
         may = True
 
+    opted = registry.setdefault('optedOut', [])
     if action == 'remove':
-        if not known:
+        # A catalogue's listing of the repository goes too, and stays off: the developer asked.
+        catalogued = sorted({s['via'] for s in crawl.load(os.path.join(site, 'status.json'), {'repos': []})['repos']
+                             if s.get('via') and s.get('repoId') == repo['id']})
+        if not known and (not catalogued or any(o['repoId'] == repo['id'] for o in opted)):
             return 2, '`%s` isn\'t in the store.' % full
         if not may:
             return 1, ('Only the repository\'s owner, whoever published its latest release, a maintainer its manifest '
                        'names, or whoever registered it can take `%s` off the store.' % full)
         registry['apps'] = [a for a in registry['apps'] if a['repoId'] != repo['id']]
+        if not any(o['repoId'] == repo['id'] for o in opted):
+            opted.append({'repoId': repo['id'], 'repo': full, 'removedBy': author, 'removed': crawl.now()})
         crawl.save(apps_path, registry)
-        return 0, '`%s` is off the store. It leaves the index the next time the store is built, within minutes.' % full
+        also = (' Its listing from %s goes too, and stays off unless you register it again.' % ', '.join(catalogued)
+                if catalogued else '')
+        return 0, ('`%s` is off the store. It leaves the index the next time the store is built, within minutes.%s'
+                   % (full, also))
 
     if known:
         return 2, ('`%s` is in the store already. New releases are picked up by themselves; nothing else to do.'
@@ -114,12 +123,14 @@ def run(action, author, body, site, api, root=crawl.ROOT):
     if entry and not problems:
         reserved = crawl.load(os.path.join(root, 'reserved.json'), {})
         claims = rel.Claims(reserved.get('ids', ()), reserved.get('assemblyPrefixes', ()))
-        names = {}
+        names, hint = {}, None
         for a in crawl.load(os.path.join(site, 'index.json'), {'apps': []})['apps']:
             claims.take(a, a['repoId'])
             names[a['repoId']] = a['id']
-        folders = {k[1] for k in claims.owner if k[0] == 'folder'}
-        rel.place(entry, repo['name'], folders)
+            if a['repoId'] == repo['id']:
+                hint = a.get('install')   # a catalogue's listing it replaces: the same folder
+        folders = {k[1] for k in claims.owner if k[0] == 'folder' and claims.owner[k] != repo['id']}
+        rel.place(entry, repo['name'], folders, hint)
         problems = claims.conflicts(entry, repo['id'], names)
     if problems:
         return 1, ('`%s`\'s latest release, %s, didn\'t pass the store\'s checks:\n\n%s\n\nFix them in a new release '
@@ -127,6 +138,7 @@ def run(action, author, body, site, api, root=crawl.ROOT):
                                                    '\n'.join('- ' + p for p in problems)))
     registry['apps'].append({'repoId': repo['id'], 'repo': full, 'registeredBy': author,
                              'registered': crawl.now()})
+    registry['optedOut'] = [o for o in opted if o['repoId'] != repo['id']]
     crawl.save(apps_path, registry)
     return 0, ('`%s` is in the store: **%s** %s, in %s. It appears in Silverdash within minutes.\n\n'
                'From now on the store picks up each new release by itself. A release that fails a check leaves the '

@@ -412,3 +412,136 @@ class RegisterTests(Folder):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CatalogueTests(Folder):
+    def setUp(self):
+        super().setUp()
+        self.write('sources.json', {'catalogues': [{'id': 'cat', 'name': 'A Catalogue', 'url': fake.CATALOGUE_URL,
+                                                     'categories': {'ports': 'games', 'tools': 'apps'}}]})
+        self.starship = self.gh.add_repo('xeno/starship-xenon')
+        self.package = fake.zip_of({'starship.xex': b'XEX2' + b'\0' * 20, 'README.txt': b'hi'})
+        self.app = fake.catalogue_app(self.gh, 'starship', 'xeno/starship-xenon', self.package,
+                                      launch='starship.xex')
+        fake.publish_catalogue(self.gh, [self.app])
+
+    def statuses(self, via='cat'):
+        return [s for s in self.site_file('status.json')['repos'] if s.get('via') == via]
+
+    def test_lists_catalogue_apps(self):
+        listed, _ = self.crawl()
+        a = listed[0]
+        self.assertEqual((a['id'], a['repoId'], a['category'], a['format'], a['install'], a['launch']),
+                         ('xeno/starship-xenon', self.starship, 'games', 'xex', 'Apps/starship', 'starship.xex'))
+        self.assertEqual((a['via']['id'], a['needs'], a['package']['sha256']),
+                         ('cat', 'Your game files', self.app['package']['sha256']))
+        self.assertEqual(a['screenshots'], ['https://catalogue.example/shots/starship.png'])
+        self.assertIn('What\'s new: Faster.', a['description'])
+
+    def test_package_must_be_the_catalogue_one(self):
+        self.gh.files[self.app['package']['url']] = self.package + b'x'
+        listed, _ = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('isn\'t the one the catalogue gives', self.statuses()[0]['problems'][0])
+
+    def test_package_checked_like_any(self):
+        bad = fake.catalogue_app(self.gh, 'bad', 'xeno/starship-xenon', fake.zip_of({'bad.xex': b'ELF!'}),
+                                 launch='bad.xex')
+        fake.publish_catalogue(self.gh, [bad])
+        listed, _ = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('XEX2', self.statuses()[0]['problems'][0])
+
+    def test_not_github_and_gone(self):
+        fake.publish_catalogue(self.gh, [dict(self.app, source='https://gitlab.com/x/y'),
+                                         dict(self.app, id='other', source='https://github.com/nobody/nothing')])
+        listed, _ = self.crawl()
+        self.assertEqual(listed, [])
+        problems = [s['problems'][0] for s in self.statuses()]
+        self.assertIn('isn\'t a GitHub repository', problems[0])
+        self.assertIn('no public repository', problems[1])
+
+    def test_owner_registration_replaces_it_and_keeps_its_folder(self):
+        self.crawl()
+        self.gh.release(self.starship, 'v1.1', manifest(name='Starship', category='games', fmt='xex',
+                                                         version='1.1', launch='starship.xex'),
+                        {'app.zip': self.package})
+        status, reply = register.run('add', 'xeno', '### Repository\n\nxeno/starship-xenon', self.site, self.gh,
+                                     root=self.root)
+        self.assertEqual(status, 0, reply)
+        with open(os.path.join(self.root, 'apps.json')) as f:
+            self.registered = json.load(f)['apps']
+        listed, _ = self.crawl()
+        self.assertEqual(len(listed), 1)
+        a = listed[0]
+        self.assertEqual((a['version'], a.get('via'), a['install']), ('1.1', None, 'Apps/starship'))
+        self.assertEqual(self.statuses()[0]['replacedBy'], 'its own listing')
+        # Later releases come from the repository alone.
+        self.gh.release(self.starship, 'v1.2', manifest(category='games', fmt='xex', version='1.2',
+                                                         launch='starship.xex'), {'app.zip': self.package})
+        self.assertEqual(self.crawl()[0][0]['version'], '1.2')
+
+    def test_owner_removal_takes_the_catalogue_listing_off(self):
+        self.crawl()
+        self.gh.users['mallory'] = {'login': 'mallory', 'created_at': '2020-01-01T00:00:00Z'}
+        body = '### Repository\n\nxeno/starship-xenon'
+        self.assertEqual(register.run('remove', 'mallory', body, self.site, self.gh, root=self.root)[0], 1)
+        status, reply = register.run('remove', 'xeno', body, self.site, self.gh, root=self.root)
+        self.assertEqual(status, 0, reply)
+        self.assertIn('cat goes too', reply)
+        listed, _ = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('took it off', self.statuses()[0]['problems'][0])
+        self.assertEqual(register.run('remove', 'xeno', body, self.site, self.gh, root=self.root)[0], 2)
+        # Registering it again brings it back, as its own.
+        self.gh.release(self.starship, 'v1.1', manifest(category='games', fmt='xex', version='1.1',
+                                                         launch='starship.xex'), {'app.zip': self.package})
+        self.assertEqual(register.run('add', 'xeno', body, self.site, self.gh, root=self.root)[0], 0)
+        with open(os.path.join(self.root, 'apps.json')) as f:
+            data = json.load(f)
+        self.assertEqual(data['optedOut'], [])
+        self.registered = data['apps']
+        self.assertEqual(self.crawl()[0][0]['version'], '1.1')
+
+    def test_older_serial_refused(self):
+        self.crawl()
+        fake.publish_catalogue(self.gh, [dict(self.app, version='9.0.0.0')], serial=5)
+        self.assertEqual(self.crawl()[0][0]['version'], '9.0.0.0')
+        fake.publish_catalogue(self.gh, [self.app], serial=4)
+        listed, _ = self.crawl()
+        self.assertEqual(listed[0]['version'], '9.0.0.0')
+        self.assertIn('older', self.site_file('status.json')['catalogues'][0]['problems'][0])
+
+    def test_unchanged_catalogue_downloads_nothing(self):
+        self.crawl()
+        before = (len(self.gh.downloads), self.site_bytes('index.json', 'status.json'))
+        self.crawl()
+        self.assertEqual((len(self.gh.downloads), self.site_bytes('index.json', 'status.json')), before)
+
+    def test_installed_folder_kept_from_a_newcomer(self):
+        self.crawl()
+        newcomer = self.gh.add_repo('bob/starship')
+        self.gh.release(newcomer, 'v1', manifest(category='games', fmt='xex'), {'app.zip': fake.xex_package()})
+        self.register(newcomer)
+        listed, _ = self.crawl()
+        installs = {a['id']: a['install'] for a in listed}
+        self.assertEqual(installs, {'bob/starship': 'Apps/starship-2', 'xeno/starship-xenon': 'Apps/starship'})
+
+    def test_blocklist_applies(self):
+        self.write('blocklist.json', {'users': ['xeno']})
+        listed, _ = self.crawl()
+        self.assertEqual(listed, [])
+
+    def test_a_failed_download_keeps_the_last_good(self):
+        self.crawl()
+        fake.publish_catalogue(self.gh, [fake.catalogue_app(self.gh, 'starship', 'xeno/starship-xenon',
+                                                            fake.zip_of({'starship.xex': b'XEX2v2'}),
+                                                            version='2.0.0.0',
+                                                            launch='starship.xex')], serial=2)
+        real = self.gh.download
+        self.gh.download = lambda *a: (_ for _ in ()).throw(OSError('reset'))
+        listed, _ = self.crawl()
+        self.assertEqual(listed[0]['version'], '1.0.0.0')
+        self.gh.download = real
+        listed, _ = self.crawl()
+        self.assertEqual(listed[0]['version'], '2.0.0.0')
