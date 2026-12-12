@@ -31,6 +31,11 @@
     "id": "consolemods",
     "name": "ConsoleMods.org Homebrew Store",
     "credit": "Derf's Xbox 360 Homebrew Store, from ConsoleMods.org's wiki"
+   },
+   "exclude": {
+    "dashboards/retailblades": "it is Microsoft's software, which the store doesn't list",
+    "dashboards/retailnxe": "it is Microsoft's software, which the store doesn't list",
+    "dashboards/retailkinect": "it is Microsoft's software, which the store doesn't list"
    }
   }
  ]
