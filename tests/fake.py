@@ -2,10 +2,7 @@
 import hashlib
 import io
 import json
-import lzma
-import struct
 import zipfile
-import zlib
 
 from store.github import GitHubError
 
@@ -134,77 +131,13 @@ class FakeGitHub:
         return len(data), hashlib.sha256(data).hexdigest()
 
 
-    def download_changed(self, url, dest, limit, etag=None, agent=None):
-        self.agents.append((url, agent))
-        if url not in self.files:
-            raise GitHubError(404, url)
-        data = self.files[url]
-        tag = '"%s"' % hashlib.sha1(data).hexdigest()
-        if etag == tag:
-            return None
-        self.downloads.append(url)
-        if len(data) > limit:
-            raise ValueError('too large')
-        with open(dest, 'wb') as f:
-            f.write(data)
-        return len(data), hashlib.sha256(data).hexdigest(), tag
-
-
-def _number(v):
-    return bytes([v]) if v < 0x80 else b'\xff' + struct.pack('<Q', v)
-
-
-def _bits(flags):
-    out = bytearray((len(flags) + 7) // 8)
-    for i, f in enumerate(flags):
-        if f:
-            out[i // 8] |= 0x80 >> (i % 8)
-    return bytes(out)
-
-
-def sevenzip_of(files, dirs=(), coder='lzma2', hidden=False):
-    """A 7z archive of files (name -> bytes, "/" in names) and empty folders, in one solid LZMA2 (or Copy) folder.
-    hidden: the folder's data belongs to no file, as a bomb's might."""
-    names = list(files)
-    data = b''.join(files[n] for n in names)
-    if coder == 'copy':
-        packed, cid, props = data, b'\x00', b''
-    else:
-        filt = {'id': lzma.FILTER_LZMA2, 'dict_size': 1 << 20}
-        packed = lzma.compress(data, format=lzma.FORMAT_RAW, filters=[filt])
-        cid, props = b'\x21', lzma._encode_filter_properties(filt)  # noqa: SLF001
-    h = bytearray(b'\x01\x04')                               # Header, MainStreamsInfo
-    h += b'\x06' + _number(0) + _number(1) + b'\x09' + _number(len(packed)) + b'\x00'
-    h += b'\x07\x0b' + _number(1) + b'\x00' + _number(1)
-    h += bytes([len(cid) | (0x20 if props else 0)]) + cid + ((_number(len(props)) + props) if props else b'')
-    h += b'\x0c' + _number(len(data)) + b'\x00'
-    if hidden:
-        h += b'\x08\x0d' + _number(0) + b'\x00'
-        names = []
-    else:
-        h += b'\x08\x0d' + _number(len(names)) + b'\x09' + b''.join(_number(len(files[n])) for n in names[:-1])
-        h += b'\x0a\x01' + b''.join(struct.pack('<I', zlib.crc32(files[n])) for n in names) + b'\x00'
-    h += b'\x00'                                               # end of MainStreamsInfo
-    every = names + list(dirs)
-    h += b'\x05' + _number(len(every))
-    if dirs:
-        empty = _bits([False] * len(names) + [True] * len(dirs))
-        h += b'\x0e' + _number(len(empty)) + empty
-    blob = b'\x00' + ''.join(n.replace('/', '\\') + '\x00' for n in every).encode('utf-16-le')
-    h += b'\x11' + _number(len(blob)) + blob + b'\x00'
-    h += b'\x00'
-    h = bytes(h)
-    tail = struct.pack('<QQI', len(packed), len(h), zlib.crc32(h))
-    return b'7z\xbc\xaf\x27\x1c\x00\x04' + struct.pack('<I', zlib.crc32(tail)) + tail + packed + h
-
-
 FEED_HOST = 'https://mods.example'
 FEED_MAIN = FEED_HOST + '/wiki/images/0/00/Repo.ini'
 FEED_AGENT = 'TestStore (Aurora-compatible)'
 
 
 def feed_list(gh, name, items):
-    """A list's INI at its address: items are (section, {key: value}), and a key 'package' is put at dataurl."""
+    """A list's INI at its address: items are (section, {key: value}); a key 'package' (bytes) is put at dataurl."""
     lines = []
     for section, item in items:
         lines.append('[%s]' % section)

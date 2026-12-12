@@ -18,21 +18,14 @@
    "url": "https://consolemods.org/wiki/images/0/0a/ConsoleModsRepo.ini",
    "page": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)",
-   "exclude": {
-    "dashboards/retailblades": "it is Microsoft's own dashboard",
-    "dashboards/retailnxe": "it is Microsoft's own dashboard",
-    "dashboards/retailkinect": "it is Microsoft's own dashboard"
-   },
    "types": {
     "App": "apps",
     "Emulator": "apps",
     "Homebrew": "games",
-    "Game": "games"
-   },
-   "skippedTypes": {
-    "PublicProfile": "to the console's content folders, as a profile's content",
-    "Profile": "to a signed-in profile's content folder",
-    "Other": "at paths of its own (USB drives, scripts, plugins)"
+    "Game": "games",
+    "PublicProfile": "apps",
+    "Profile": "apps",
+    "Other": "apps"
    }
   }
  ]

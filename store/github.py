@@ -86,30 +86,6 @@ class Api:
                 f.write(chunk)
         return size, h.hexdigest()
 
-    def download_changed(self, url, dest, limit, etag=None, agent=None):
-        """Saves url to dest unless it is unchanged since etag -> (size, sha256, etag), or None when unchanged.
-        Larger than limit -> ValueError."""
-        req = self._request(url, {'If-None-Match': etag} if etag else {}, agent)
-        h, size = hashlib.sha256(), 0
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r, open(dest, 'wb') as f:
-                if r.headers.get('Content-Type', '').startswith('text/html'):
-                    raise ValueError('a web page, not a file')
-                while True:
-                    chunk = r.read(1 << 20)
-                    if not chunk:
-                        break
-                    size += len(chunk)
-                    if size > limit:
-                        raise ValueError('larger than %d MB' % (limit >> 20))
-                    h.update(chunk)
-                    f.write(chunk)
-                return size, h.hexdigest(), r.headers.get('ETag')
-        except urllib.error.HTTPError as e:
-            if e.code == 304:
-                return None
-            raise GitHubError(e.code, url) from None
-
     def read(self, url, limit):
         """An asset's bytes, up to limit (ValueError past it)."""
         req = self._request(url, {'Accept': 'application/octet-stream'})

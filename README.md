@@ -7,7 +7,8 @@ The store doesn't host apps and nobody approves them. A developer registers a re
 every release the repository publishes is checked and listed by the store's workflow, within half an hour. The store
 also lists the apps of xenosworks's [Homebrew App Catalogue](https://github.com/xenosworks/homebrew-app-catalogue)
 ([FORMAT.md](FORMAT.md), "Catalogues"), and of the [ConsoleMods.org](https://consolemods.org/wiki/Xbox_360:Homebrew_Store)
-lists that Derf's Xbox 360 Homebrew Store installs from, with Derf's agreement ([FORMAT.md](FORMAT.md), "Feeds"). The
+lists that Derf's Xbox 360 Homebrew Store installs from, with Derf's agreement ([FORMAT.md](FORMAT.md), "Feeds"):
+those are listed as the lists give them, without the store downloading or checking their packages. The
 store publishes what it found as one file, `index.json`, on GitHub Pages. Silverdash reads that file, and downloads
 apps from the releases themselves.
 
@@ -92,7 +93,6 @@ store's owner can take any repository, release or account off the store (`blockl
 | `store/crawl.py` | Checks each registered repository's latest release and writes the site: `index.json`, `status.json`, `index.html`. |
 | `store/catalogue.py` | Reads a catalogue into store entries. |
 | `store/feeds.py` | Reads an INI feed (ConsoleMods.org's lists) into store entries. |
-| `store/sevenzip.py` | Reads and checks 7z packages, with the standard library only. |
 | `store/register.py` | Handles "Add my app" and "Remove my app" issues. |
 | `store/checks.py` | The manifest, package and picture checks. |
 | `.github/workflows/crawl.yml` | Builds the store every 30 minutes, when registration asks, and when the lists change, and publishes it on the `gh-pages` branch. |

@@ -548,67 +548,9 @@ class CatalogueTests(Folder):
         self.assertEqual(listed[0]['version'], '2.0.0.0')
 
 
-class SevenZipTests(unittest.TestCase):
-    def setUp(self):
-        self.dir = tempfile.mkdtemp()
-
-    def tearDown(self):
-        shutil.rmtree(self.dir, ignore_errors=True)
-
-    def path(self, data):
-        p = os.path.join(self.dir, 'p.7z')
-        with open(p, 'wb') as f:
-            f.write(data)
-        return p
-
-    def test_reads_names_sizes_and_heads(self):
-        from store import sevenzip
-        for coder in ('lzma2', 'copy'):
-            info = sevenzip.read(self.path(fake.sevenzip_of({'A/a.xex': b'XEX2' + b'\0' * 50, 'A/b/c.txt': b'hi'},
-                                                            dirs=['A/d'], coder=coder)), want=['A/a.xex'])
-            self.assertEqual(info['files'], [('A/a.xex', 54, False), ('A/b/c.txt', 2, False), ('A/d', 0, True)])
-            self.assertEqual((info['unpacked'], info['heads']), (56, {'A/a.xex': b'XEX2'}))
-
-    def test_damage_is_found(self):
-        from store import sevenzip
-        data = bytearray(fake.sevenzip_of({'a.xex': b'XEX2' * 100}, coder='copy'))
-        data[40] ^= 1
-        with self.assertRaisesRegex(sevenzip.Error, 'CRC'):
-            sevenzip.read(self.path(bytes(data)))
-        with self.assertRaisesRegex(sevenzip.Error, 'isn\'t a 7z'):
-            sevenzip.read(self.path(fake.xex_package()))
-
-    def test_size_limit(self):
-        from store import sevenzip
-        with self.assertRaisesRegex(sevenzip.Error, 'larger'):
-            sevenzip.read(self.path(fake.sevenzip_of({'a.xex': b'XEX2' * 1000})), max_unpacked=100)
-
-    def test_folder_sizes_count_too(self):
-        from store import sevenzip
-        data = fake.sevenzip_of({'a.xex': b'XEX2' * 1000}, hidden=True)
-        self.assertEqual(sevenzip.read(self.path(data))['files'], [])
-        with self.assertRaisesRegex(sevenzip.Error, 'larger'):
-            sevenzip.read(self.path(data), max_unpacked=100)
-
-    def check(self, files, folder='Game'):
-        return checks.check_7z_package(self.path(fake.sevenzip_of(files)), folder)
-
-    def test_launch_is_found(self):
-        x = b'XEX2' + b'\0' * 8
-        self.assertEqual(self.check({'default.xex': x, 'other.xex': x})[0]['launch'], 'default.xex')
-        self.assertEqual(self.check({'Top/game.xex': x, 'Top/data.bin': b'1'})[0]['launch'], 'game.xex')
-        self.assertEqual(self.check({'Game.xex': x, 'Game-boot.xex': x})[0]['launch'], 'Game.xex')
-        info, problems = self.check({'a.xex': x, 'b.xex': x})
-        self.assertIn('several executables', problems[0])
-        info, problems = self.check({'One/default.xex': x, 'Two/default.xex': x})
-        self.assertIn('no executable at its root', problems[0])
-        self.assertIn('XEX2', self.check({'game.xex': b'ELF!'})[1][0])
-
-    def test_name_problems_are_counted_past_three(self):
-        x = b'XEX2'
-        files = {'default.xex': x}
-        files.update({'%02d' % i + 'x' * 45: b'1' for i in range(6)})
-        problems = self.check(files)[1]
+class NameProblemTests(unittest.TestCase):
+    def test_counted_past_three(self):
+        problems = checks.name_problems(['ok.xex'] + ['%02d' % i + 'x' * 45 for i in range(6)])
         self.assertEqual(len(problems), 4)
         self.assertIn('3 more of its names', problems[3])
 
@@ -630,23 +572,30 @@ class FeedParseTests(unittest.TestCase):
 
 
 class FeedTests(Folder):
-    X = b'XEX2' + b'\0' * 30
-
     def setUp(self):
         super().setUp()
         self.write('sources.json', {'feeds': [{
             'id': 'mods', 'name': 'Mods (Someone\'s store)', 'url': fake.FEED_MAIN, 'page': fake.FEED_HOST + '/store',
-            'userAgent': fake.FEED_AGENT, 'types': {'App': 'apps', 'Homebrew': 'games'},
+            'userAgent': fake.FEED_AGENT, 'types': {'App': 'apps', 'Homebrew': 'games', 'PublicProfile': 'apps',
+                                                    'Other': 'apps'},
             'exclude': {'games/theirs': 'it is someone else\'s'}}]})
-        self.snake = fake.sevenzip_of({'Snake/snake.xex': self.X, 'Snake/data.bin': b'1'})
         self.games = fake.feed_list(self.gh, 'games', [
-            ('snake', {'itemTitle': 'Snake', 'itemVersion': '1.0', 'itemAuthor': 'Ann',
+            ('snake', {'itemTitle': 'Snake', 'itemVersion': '1.0', 'itemAuthor': 'Ann', 'itemSize': '2MB',
                        'itemDescription': 'A snake game.\\n\\nREQUIRES PURCHASED GAME FILES', 'path': 'Snake\\',
-                       'package': self.snake}),
+                       'package': b'7z'}),
         ])
-        self.other = fake.feed_list(self.gh, 'other', [('plugin', {'itemTitle': 'P', 'path': 'Usb0:\\P\\',
-                                                                     'package': self.snake})])
-        fake.feed_main(self.gh, [('games', self.games, 'Homebrew'), ('other', self.other, 'Other')])
+        self.live = fake.feed_list(self.gh, 'live', [('dash', {'itemTitle': 'Dash', 'path': 'C0DE7777\\00080000\\',
+                                                              'package': b'7z'})])
+        self.other = fake.feed_list(self.gh, 'other', [
+            ('plugin', {'itemTitle': 'P', 'path': 'Usb0:\\Plugins\\P\\', 'package': b'7z'}),
+            ('patch', {'itemTitle': 'Patch', 'path': 'Usb0:\\Plugins\\Patch\\Patch.xex',
+                       'dataurl': fake.FEED_HOST + '/wiki/images/2/27/Patch.xex', 'package': b'XEX2'}),
+            ('restore', {'itemTitle': 'Restore', 'path': 'Game:\\Scripts\\',
+                         'dataurl': 'https://raw.example/Repos.ini', 'package': b'[x]'}),
+        ])
+        self.weird = fake.feed_list(self.gh, 'weird', [])
+        fake.feed_main(self.gh, [('games', self.games, 'Homebrew'), ('live', self.live, 'PublicProfile'),
+                                 ('other', self.other, 'Other'), ('weird', self.weird, 'Strange')])
 
     def statuses(self):
         return [s for s in self.site_file('status.json')['repos'] if s.get('via') == 'mods']
@@ -654,32 +603,54 @@ class FeedTests(Folder):
     def problems(self):
         return {s['catalogueId']: s['problems'] for s in self.statuses()}
 
-    def test_lists_feed_apps(self):
-        listed, _ = self.crawl()
-        self.assertEqual(len(listed), 1)
-        a = listed[0]
+    def listed(self):
+        return {a['id'].split('/', 1)[1]: a for a in self.crawl()[0]}
+
+    def test_lists_feed_items_without_downloading(self):
         from store import feeds
-        self.assertEqual((a['id'], a['repoId'], a['category'], a['install'], a['launch'], a['version']),
-                         ('mods.example/games/snake', feeds.key_id('mods.example/games/snake'), 'games',
-                          'Apps/Snake', 'snake.xex', '1.0'))
-        self.assertEqual(a['package']['sha256'], hashlib.sha256(self.snake).hexdigest())
-        self.assertEqual((a['package']['archive'], a['package']['size'], a['package']['unpacked']),
-                         ('7z', len(self.snake), len(self.X) + 1))
+        apps = self.listed()
+        self.assertEqual(sorted(apps), ['games/snake', 'live/dash', 'other/patch', 'other/plugin', 'other/restore'])
+        a = apps['games/snake']
+        self.assertEqual((a['id'], a['repoId'], a['category'], a['format'], a['install'], a['version']),
+                         ('mods.example/games/snake', feeds.key_id('mods.example/games/snake'), 'games', 'files',
+                          'Apps/Snake', '1.0'))
+        self.assertEqual(a['package'], {'url': fake.FEED_HOST + '/wiki/images/1/11/snake.7z', 'path': 'Snake\\',
+                                        'archive': '7z', 'userAgent': fake.FEED_AGENT})
+        self.assertEqual(a['target'], {'type': 'Homebrew', 'path': 'Snake\\'})
         self.assertEqual(a['via'], {'id': 'mods', 'name': 'Mods (Someone\'s store)', 'url': fake.FEED_HOST + '/store'})
-        self.assertEqual((a['author'], a['needs'], a['source']), ('Ann', 'Your own copy of the game\'s files',
-                                                                  fake.FEED_HOST + '/store'))
+        self.assertEqual((a['author'], a['needs'], a['sizeText'], a['source']),
+                         ('Ann', 'Your own copy of the game\'s files', '2MB', fake.FEED_HOST + '/store'))
         self.assertIn('\n\nREQUIRES', a['description'])
-        cat = self.site_file('status.json')['catalogues'][0]
-        self.assertIn('other', ' '.join(cat['problems']))
+        self.assertNotIn('launch', a)
+        self.assertNotIn('sha256', a['package'])
+        # Nothing but the lists is asked for.
+        self.assertEqual({u for u, _ in self.gh.agents},
+                         {fake.FEED_MAIN, self.games, self.live, self.other})
+        self.assertEqual(self.gh.downloads, [])
+        self.assertIn('Strange', ' '.join(self.site_file('status.json')['catalogues'][0]['problems']))
+
+    def test_other_places_are_left_to_silverdash(self):
+        apps = self.listed()
+        self.assertEqual(apps['live/dash']['target'], {'type': 'PublicProfile', 'path': 'C0DE7777\\00080000\\'})
+        self.assertNotIn('install', apps['live/dash'])
+        patch = apps['other/patch']
+        self.assertEqual((patch['target']['type'], 'archive' in patch['package'], 'install' in patch),
+                         ('Other', False, False))
+        # A file elsewhere is listed, but gets no User-Agent from the feed: it isn't the feed's host.
+        self.assertNotIn('userAgent', apps['other/restore']['package'])
+
+    def test_parts(self):
+        fake.feed_list(self.gh, 'games', [('big', {
+            'itemTitle': 'Big', 'path': 'Big\\', 'package': b'7z',
+            'dataurlpart2': fake.FEED_HOST + '/wiki/images/b2.7z',
+            'dataurlpart3': fake.FEED_HOST + '/wiki/images/b3.7z', 'part3path': 'Big\\Data\\'})])
+        a = self.listed()['games/big']
+        self.assertEqual([(p['url'][-6:], p['path']) for p in a['parts']], [('/b2.7z', 'Big\\'), ('/b3.7z', 'Big\\Data\\')])
+        self.assertNotIn('install', a)
 
     def test_user_agent_only_for_the_feed(self):
         self.crawl()
-        feed = [agent for url, agent in self.gh.agents if url.startswith(fake.FEED_HOST)]
-        self.assertTrue(feed)
-        self.assertEqual(set(feed), {fake.FEED_AGENT})
-        self.assertEqual({agent for url, agent in self.gh.agents if not url.startswith(fake.FEED_HOST)}, set())
-
-    def test_user_agent_never_reaches_github_api(self):
+        self.assertEqual({agent for url, agent in self.gh.agents}, {fake.FEED_AGENT})
         from store.github import Api
         r = Api(token='t')._request('https://api.github.com/repos/a/b', {}, 'X (Aurora)')
         self.assertEqual(r.get_header('User-agent'), 'Silverdash360-Store')
@@ -688,60 +659,48 @@ class FeedTests(Folder):
         self.assertIsNone(r.get_header('Authorization'))
 
     def test_refusals_say_why(self):
-        bad = fake.feed_list(self.gh, 'games', [
-            ('parts', {'itemTitle': 'Parts', 'path': 'Parts\\', 'package': self.snake,
-                       'dataurlpart2': fake.FEED_HOST + '/wiki/images/x.7z'}),
-            ('usb', {'itemTitle': 'Usb', 'path': 'Copy to USB Drive\\Usb\\', 'package': self.snake}),
-            ('page', {'itemTitle': 'Page', 'path': 'Page\\', 'dataurl': fake.FEED_HOST + '/wiki/File:Page.7z'}),
-            ('elsewhere', {'itemTitle': 'Else', 'path': 'Else\\', 'package': self.snake,
-                           'dataurl': 'https://elsewhere.example/wiki/images/e.7z'}),
-            ('notxex', {'itemTitle': 'NotXex', 'path': 'NotXex\\',
-                        'package': fake.sevenzip_of({'a/default.xex': self.X, 'b/default.xex': self.X})}),
-            ('zip', {'itemTitle': 'Zip', 'path': 'Zip\\', 'package': fake.xex_package(),
-                     'dataurl': fake.FEED_HOST + '/wiki/images/z.7z'}),
-            ('theirs', {'itemTitle': 'Theirs', 'path': 'Theirs\\', 'package': self.snake}),
-        ])
-        self.assertEqual(bad, self.games)
-        listed, _ = self.crawl()
-        self.assertEqual(listed, [])
-        p = self.problems()
-        self.assertIn('several parts', p['games/parts'][0])
-        self.assertIn('folder of its own', p['games/usb'][0])
-        self.assertIn('isn\'t a file on mods.example', p['games/page'][0])
-        self.assertIn('isn\'t a file on mods.example', p['games/elsewhere'][0])
-        self.assertIn('no executable at its root', p['games/notxex'][0])
-        self.assertIn('isn\'t a 7z archive', p['games/zip'][0])
-        self.assertIn('someone else', p['games/theirs'][0])
-        self.assertNotIn('https://elsewhere.example/wiki/images/e.7z', self.gh.downloads)
-
-    def test_folders_first_come(self):
         fake.feed_list(self.gh, 'games', [
-            ('snake', {'itemTitle': 'Snake', 'path': 'Snake\\', 'package': self.snake}),
-            ('snake2', {'itemTitle': 'Snake 2', 'path': 'Snake\\', 'package': self.snake,
-                        'dataurl': fake.FEED_HOST + '/wiki/images/s2.7z'}),
+            ('page', {'itemTitle': 'Page', 'path': 'Page\\', 'dataurl': fake.FEED_HOST + '/wiki/File:Page.7z'}),
+            ('broken', {'itemTitle': 'Broken', 'dataurl': '\\n\\nSource: x', 'path': 'https://x'}),
+            ('nopath', {'itemTitle': 'NoPath', 'package': b'7z'}),
+            ('notitle', {'path': 'X\\', 'package': b'7z'}),
+            ('theirs', {'itemTitle': 'Theirs', 'path': 'Theirs\\', 'package': b'7z'}),
         ])
-        listed, _ = self.crawl()
-        self.assertEqual([a['name'] for a in listed], ['Snake'])
-        self.assertIn('belongs to', self.problems()['games/snake2'][0])
+        self.crawl()
+        p = self.problems()
+        self.assertIn('web page', p['games/page'][0])
+        self.assertIn('isn\'t an https address', p['games/broken'][0])
+        self.assertIn('no path', p['games/nopath'][0])
+        self.assertIn('itemTitle', p['games/notitle'][0])
+        self.assertIn('someone else', p['games/theirs'][0])
+
+    def test_same_folder_both_listed(self):
+        fake.feed_list(self.gh, 'games', [
+            ('snake', {'itemTitle': 'Snake', 'path': 'Snake\\', 'package': b'7z'}),
+            ('snake2', {'itemTitle': 'Snake 2', 'path': 'Snake\\', 'package': b'7z',
+                        'dataurl': fake.FEED_HOST + '/wiki/images/s2.7z'})])
+        apps = self.listed()
+        self.assertEqual((apps['games/snake']['install'], apps['games/snake2']['install']), ('Apps/Snake', 'Apps/Snake'))
 
     def test_github_source_is_keyed_by_its_repository(self):
         rid = self.gh.add_repo('ann/snake')
+        x = b'XEX2' + b'\0' * 30
         fake.feed_list(self.gh, 'games', [
             ('snake', {'itemTitle': 'Snake', 'itemDescription': 'A game. Source: https://github.com/ann/snake',
-                       'path': 'Snake\\', 'package': self.snake})])
+                       'path': 'Snake\\', 'package': b'7z'})])
         listed, _ = self.crawl()
-        a = listed[0]
-        self.assertEqual((a['id'], a['repoId'], a['source']), ('ann/snake', rid, 'https://github.com/ann/snake'))
+        a = [a for a in listed if a['repoId'] == rid][0]
+        self.assertEqual((a['id'], a['source']), ('ann/snake', 'https://github.com/ann/snake'))
         # The owner's own registration replaces it, in the same folder.
         self.gh.release(rid, 'v2', manifest(name='Snake', category='games', fmt='xex', version='2.0',
-                                            launch='snake.xex'),
-                        {'app.zip': fake.zip_of({'snake.xex': self.X})})
+                                            launch='snake.xex'), {'app.zip': fake.zip_of({'snake.xex': x})})
         status, reply = register.run('add', 'ann', '### Repository\n\nann/snake', self.site, self.gh, root=self.root)
         self.assertEqual(status, 0, reply)
         with open(os.path.join(self.root, 'apps.json')) as f:
             self.registered = json.load(f)['apps']
         listed, _ = self.crawl()
-        self.assertEqual([(a['version'], a.get('via'), a['install']) for a in listed], [('2.0', None, 'Apps/Snake')])
+        mine = [(a['version'], a.get('via'), a['install']) for a in listed if a['repoId'] == rid]
+        self.assertEqual(mine, [('2.0', None, 'Apps/Snake')])
         # And "Remove my app" takes the feed's listing off too.
         status, reply = register.run('remove', 'ann', '### Repository\n\nann/snake', self.site, self.gh,
                                      root=self.root)
@@ -750,71 +709,30 @@ class FeedTests(Folder):
         with open(os.path.join(self.root, 'apps.json')) as f:
             self.registered = json.load(f)['apps']
         listed, _ = self.crawl()
-        self.assertEqual(listed, [])
+        self.assertEqual([a for a in listed if a['repoId'] == rid], [])
         self.assertIn('took it off', self.problems()['games/snake'][0])
 
-    def test_blocklist_names_a_feed_app(self):
+    def test_blocklist_names_a_feed_item(self):
         self.write('blocklist.json', {'repos': ['mods.example/games/snake']})
-        listed, _ = self.crawl()
-        self.assertEqual(listed, [])
+        self.assertNotIn('games/snake', self.listed())
         self.assertIn('owner has taken it off', self.problems()['games/snake'][0])
 
-    def test_unchanged_runs_download_nothing(self):
+    def test_unchanged_runs_change_nothing(self):
         self.crawl()
-        before = (len(self.gh.downloads), self.site_bytes('index.json', 'status.json'))
+        before = self.site_bytes('index.json', 'status.json')
         self.crawl()
-        self.assertEqual((len(self.gh.downloads), self.site_bytes('index.json', 'status.json')), before)
+        self.assertEqual(self.site_bytes('index.json', 'status.json'), before)
 
     def test_unreadable_list_keeps_the_last_good(self):
         self.crawl()
         self.gh.files[self.games] = b'<!DOCTYPE html><html><title>Just a moment...</title></html>'
-        listed, _ = self.crawl()
-        self.assertEqual([a['name'] for a in listed], ['Snake'])
+        self.assertIn('games/snake', self.listed())
         self.assertIn('CloudFlare', ' '.join(self.site_file('status.json')['catalogues'][0]['problems']))
         del self.gh.files[fake.FEED_MAIN]
-        listed, _ = self.crawl()
-        self.assertEqual([a['name'] for a in listed], ['Snake'])
+        self.assertIn('games/snake', self.listed())
 
-    def test_a_replaced_package_is_checked_again(self):
-        from store import feeds
-        self.crawl()
-        url = fake.FEED_HOST + '/wiki/images/1/11/snake.7z'
-        self.gh.files[url] = fake.sevenzip_of({'Snake/snake.xex': self.X + b'v2'})
-        self.assertEqual(self.crawl()[0][0]['package']['sha256'], hashlib.sha256(self.snake).hexdigest())
-        cache = self.site_file('cache.json')
-        cache['feeds']['mods']['packages'][url]['checked'] -= feeds.REVALIDATE + 1
-        with open(os.path.join(self.site, 'cache.json'), 'w') as f:
-            json.dump(cache, f)
-        self.assertEqual(self.crawl()[0][0]['package']['sha256'], hashlib.sha256(self.gh.files[url]).hexdigest())
-
-    def test_a_failed_download_keeps_the_last_good(self):
+    def test_a_changed_list_changes_the_listing(self):
         self.crawl()
         fake.feed_list(self.gh, 'games', [('snake', {'itemTitle': 'Snake', 'itemVersion': '2.0', 'path': 'Snake\\',
-                                                     'package': fake.sevenzip_of({'snake.xex': self.X + b'2'})})])
-        real = self.gh.download_changed
-        self.gh.download_changed = lambda *a, **k: (_ for _ in ()).throw(OSError('reset'))
-        self.assertEqual(self.crawl()[0][0]['version'], '1.0')
-        self.gh.download_changed = real
-        self.assertEqual(self.crawl()[0][0]['version'], '2.0')
-
-    def test_a_gone_package_is_not_asked_about_each_run(self):
-        url = fake.FEED_HOST + '/wiki/images/1/11/snake.7z'
-        del self.gh.files[url]
-        self.crawl()
-        self.assertIn('isn\'t there (404)', self.problems()['games/snake'][0])
-        asked = len([u for u, _ in self.gh.agents if u == url])
-        self.crawl()
-        self.assertEqual(len([u for u, _ in self.gh.agents if u == url]), asked)
-
-    def test_downloads_per_run_are_limited(self):
-        from store import feeds
-        fake.feed_list(self.gh, 'games', [
-            ('snake', {'itemTitle': 'Snake', 'path': 'Snake\\', 'package': self.snake}),
-            ('worm', {'itemTitle': 'Worm', 'path': 'Worm\\', 'package': fake.sevenzip_of({'worm.xex': self.X})})])
-        old, feeds.DOWNLOADS_PER_RUN = feeds.DOWNLOADS_PER_RUN, 1
-        try:
-            self.assertEqual([a['name'] for a in self.crawl()[0]], ['Snake'])
-            self.assertIn('waits its turn', self.problems()['games/worm'][0])
-            self.assertEqual(sorted(a['name'] for a in self.crawl()[0]), ['Snake', 'Worm'])
-        finally:
-            feeds.DOWNLOADS_PER_RUN = old
+                                                     'package': b'7z'})])
+        self.assertEqual(self.listed()['games/snake']['version'], '2.0')

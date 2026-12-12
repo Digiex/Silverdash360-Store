@@ -158,16 +158,10 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`id`** is the repository's `owner/name`, and `repoId` GitHub's number for it, which stays the same when the
   repository is renamed or moves. Silverdash keys what it installed by `repoId`.
 - **`release`** is the release's number, for an app listed from its own releases.
-- **An update** is a different `package.sha256`: Silverdash compares that, as it is there for every app.
+- **An update** is a different `package.sha256`: Silverdash compares that. A feed's item (the `files` format, below)
+  has no hash: for it, an update is a different `version` or package `url`.
 - **`install`** is where it goes, from the folder Silverdash runs from: `Apps/<folder>`, `Plugins/<id>` or
   `Shells/<id>.dll`.
-- **`package.archive`** is `"7z"` for a package that is a 7-Zip archive (from a feed, below). Without it, the package
-  is a zip. A 7z package follows the zip's rules: its files at its root or in one folder there, names that suit the
-  console. The store accepts only the 7z coders it can check, all of which SharpCompress, the reader Silverdash is to
-  use for these packages, decodes:
-  Copy, LZMA, LZMA2, Delta, the branch filters (x86, PowerPC, IA-64, ARM, ARM Thumb, SPARC), BZip2 and Deflate. It
-  refuses the others, including BCJ2, PPMd and encryption. A Silverdash that doesn't know `archive` can't install
-  these apps.
 - **`package.sha256`** is the package's hash, taken by the store when it checked the package. Silverdash refuses a download
   whose hash differs.
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
@@ -213,59 +207,89 @@ The catalogue's apps are keyed by their repository, as registered apps are, so t
 
 ## Feeds: ConsoleMods.org
 
-The store also lists the apps of the INI feeds `sources.json` names under `feeds`. Today that's
+The store also lists the items of the INI feeds `sources.json` names under `feeds`. Today that's
 [ConsoleMods.org](https://consolemods.org/wiki/Xbox_360:Homebrew_Store)'s lists, which **Derf**'s **Xbox 360 Homebrew
 Store** (an Aurora script) installs from. Derf agreed to the store reading them. The store lists them with `via` named
 "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)". ConsoleMods.org's CloudFlare challenges automated requests that
 don't say "Aurora" in their User-Agent, so this source's requests send the source's `userAgent`. GitHub API requests
 never send it.
 
-The feed's main file (`ConsoleModsRepo.ini`) names its lists, each with a `type` that says where Aurora installs it.
-The store takes the lists whose `type` puts each app in a folder of its own, and maps them to its categories with
-`sources.json`'s `types`:
+**The store lists the feed's items as the feed gives them, without downloading their packages.** It reads only the
+lists, through their ETags. So it checks nothing inside a package, and knows no hash, size or executable: Silverdash
+installs these items as Aurora's script does, and the store's rules for developers' own releases (no Microsoft
+software, the console's name limits, first come for folders) aren't applied to them. The store doesn't host them.
 
-| `type` | Category | |
+The feed's main file (`ConsoleModsRepo.ini`) names its lists, each with a `type` that says where Aurora installs its
+items. `sources.json`'s `types` maps each to a category:
+
+| `type` | Category | Where Aurora puts an item's files |
 |---|---|---|
-| `App` | `apps` | the Apps and Dashboards lists |
-| `Emulator` | `apps` | |
-| `Homebrew`, `Game` | `games` | |
-| `PublicProfile`, `Profile` | not taken | console content (STFS packages) for profiles' content folders |
-| `Other` | not taken | files for paths of their own: USB drives, Aurora scripts, DashLaunch plugins |
+| `App`, `Emulator` | `apps` | the Applications or Emulators folder, or `\Apps\`, `\Emulators\`, then `path` |
+| `Homebrew`, `Game` | `games` | the Homebrew folder or `\Homebrew\`; `\Games\`; then `path` |
+| `PublicProfile` | `apps` | `\Content\0000000000000000\` then `path`: packages the console's own dashboard shows |
+| `Profile` | `apps` | `\Content\<the signed-in profile>\` then `path` |
+| `Other` | `apps` | `path` itself, a full path such as `Usb0:\Plugins\` or `Game:\...` |
 
-A list is an INI file of sections, one an app: `itemTitle`, optional `itemVersion`, `itemAuthor` and
-`itemDescription`, `dataurl` (the package) and `path` (its folder). From each section the store makes an `xex` app:
+A list is an INI file of sections, one an item: `itemTitle`, and optionally `itemVersion`, `itemAuthor`, `itemSize`
+and `itemDescription`; `dataurl` and `path`, and optionally `dataurlpart2`, `part2path` and so on. A section's name is
+unique within its list.
 
-| Store | From the feed |
+### The `files` format
+
+Each item becomes an entry of the format `files`:
+
+```json
+{
+  "id": "consolemods.org/games/360sweeper",
+  "repoId": -123456789012345,
+  "name": "360sweeper",
+  "version": "1.0.1",
+  "category": "games",
+  "format": "files",
+  "summary": "An open-source port of Minesweeper.",
+  "author": "Wojtan",
+  "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+  "target": {"type": "Homebrew", "path": "360sweeper\\"},
+  "install": "Apps/360sweeper",
+  "package": {"url": "https://consolemods.org/wiki/images/0/04/360sweeperv1.0.1.7z", "path": "360sweeper\\",
+              "archive": "7z", "userAgent": "Silverdash360-Store/1 (Aurora-compatible; ...)"},
+  "sizeText": "2.5MB",
+  "attested": false,
+  "via": {"id": "consolemods", "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+          "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"}
+}
+```
+
+| Field | |
 |---|---|
-| `id`, `repoId` | see "Keys", below |
-| `name`, `version`, `author` | `itemTitle`, `itemVersion` (`-` when there's none), `itemAuthor` |
-| `summary` | `itemDescription`, cut at a word to 80 characters; the whole goes in `description` |
-| `needs` | "Your own copy of the game's files", when the description says it requires purchased game files |
-| `install` | `Apps/<path>` |
-| `launch` | found in the package: `default.xex` at its root, or else its root's only `.xex`, or else the root `.xex` named as `path` is |
-| `package` | `dataurl`, with the size and SHA-256 the store measured when it downloaded it, and `"archive": "7z"` |
-| `source` | the GitHub repository, or a `Source: https://...` the description names, or the feed's page |
+| `target` | The list's `type` and the item's `path`, as the feed gives them (`\` separators). |
+| `install` | `Apps/<path>`, when the type is `App`, `Emulator`, `Homebrew` or `Game`, `path` is one folder and there's one file. Otherwise there's none, and Silverdash chooses a place from `target`: a drive that's there for `Usb0:`, a valid folder for the rest. |
+| `package` | The first file: its `url`, the `path` it goes to, `archive: "7z"` when it is a 7z archive to extract there keeping its folders (otherwise the file is copied there as it is), and `userAgent` when the file is on the feed's host, which wants it sent. |
+| `parts` | The other files, in order (`dataurlpart2`...), each as `package`. Absent when there's one. |
+| `sizeText` | `itemSize`, as the feed writes it. |
+| `summary`, `description`, `needs` | From `itemDescription`: cut at a word to 80 characters, the whole when cut, and "Your own copy of the game's files" when it says it requires purchased game files. |
+| `source` | The GitHub repository, or a `Source: https://...` the description names, or the feed's page. |
 
-Each package is downloaded and decoded, every file's CRC checked, and the app checked as an `xex` package is. The
-store refuses, and `status.json` says why:
-- a package in several parts (`dataurlpart2`...), or not a 7z archive, or not a file on the feed's own host;
-- a `path` that isn't one folder name: a drive (`Hdd1:\`), or folders inside folders (`Copy to USB Drive\...`);
-- a package with no executable at its root, or several and none chosen by the rule above;
-- what `sources.json`'s `exclude` names: Microsoft's own retail dashboards.
+There's no `launch`, `package.sha256` or `package.size`. What Silverdash does with them:
+- **No hash, no check:** it downloads from the feed's address and trusts it, as Aurora does.
+- **The executable:** after extracting, it looks for `.xex` files; when there are several, it shows them all for the
+  player to pick (`default.xex` first).
+- **Long names:** it shortens names longer than the console's 42 characters as it extracts.
+- **The same folder:** two items may name the same folder (an official and a fixed version, say). Each is listed;
+  installing one over the other is the player's choice.
 
-The store downloads at most 30 new packages a run, so the first runs fill the list gradually. A package is asked about
-again (with its ETag) when its list changes, and once a day. When a list or a package can't be had, the last good
-listing stays.
+The store refuses only items it can't describe: no `itemTitle`, no `path`, or a file address that isn't an `https`
+address or is a wiki page rather than a file. `status.json` says why. When a list can't be read, its last good copy
+stays.
 
 ### Keys
 
-- **An app whose description names its GitHub repository** (`Source: https://github.com/owner/name`) is keyed by that
-  repository, as a catalogue's app is. Its developer decides: registering the repository replaces the feed's listing
-  with their own, in the same `Apps` folder, and "Remove my app" takes the feed's listing off too (`optedOut`).
-- **Any other app** is keyed by its place in the feed. Its `id` is `<host>/<list>/<section>`, such as
-  `consolemods.org/games/360sweeper`. A section's name is unique within its list, by the feed's own rules. Its `repoId`
-  is a negative number made from that `id` (the first 6 bytes of its SHA-256, negated), so it can never be a GitHub
-  repository's, and it stays the same while the section keeps its name. Silverdash must read `repoId` as a signed
-  64-bit number. A section the feed renames is a new app.
-  These apps have no developer the store can check, so it is the store's owner who takes one off: `blocklist.json`'s
-  `repos` takes its `id`.
+- **An item whose description names its GitHub repository** (`Source: https://github.com/owner/name`) is keyed by
+  that repository, as a catalogue's app is. Its developer decides: registering the repository replaces the feed's
+  listing with their own, in the same `Apps` folder, and "Remove my app" takes the feed's listing off too (`optedOut`).
+- **Any other item** is keyed by its place in the feed. Its `id` is `<host>/<list>/<section>`, such as
+  `consolemods.org/games/360sweeper`. Its `repoId` is a negative number made from that `id` (the first 6 bytes of its
+  SHA-256, negated), so it can never be a GitHub repository's, and it stays the same while the section keeps its name.
+  Silverdash must read `repoId` as a signed 64-bit number. A section the feed renames is a new item. These items have
+  no developer the store can check, so it is the store's owner who takes one off: `blocklist.json`'s `repos` takes
+  its `id`.

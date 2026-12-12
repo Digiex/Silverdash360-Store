@@ -225,7 +225,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
                                              'repos': statuses})
     keep = {rel.asset_key(a) for s in cache.get('repos', {}).values() for a in s.get('release', {}).get('assets', [])}
     keep |= {'sha256:%s:%s' % (c['entry']['package']['sha256'], c['entry']['launch'])
-             for _, cs in read for c in cs if c.get('entry')}
+             for _, cs in read for c in cs if c.get('entry') and 'sha256' in c['entry']['package']}
     cache['assets'] = {k: v for k, v in cache.get('assets', {}).items() if k in keep}
     save(os.path.join(site, 'cache.json'), cache)
     with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
