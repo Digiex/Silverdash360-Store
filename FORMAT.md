@@ -163,7 +163,8 @@ later release fails one, the app keeps its last good release in the index, and `
   `Shells/<id>.dll`.
 - **`package.archive`** is `"7z"` for a package that is a 7-Zip archive (from a feed, below). Without it, the package
   is a zip. A 7z package follows the zip's rules: its files at its root or in one folder there, names that suit the
-  console. The store accepts only the 7z coders it can check, which Silverdash's reader (SharpCompress) also decodes:
+  console. The store accepts only the 7z coders it can check, all of which SharpCompress, the reader Silverdash is to
+  use for these packages, decodes:
   Copy, LZMA, LZMA2, Delta, the branch filters (x86, PowerPC, IA-64, ARM, ARM Thumb, SPARC), BZip2 and Deflate. It
   refuses the others, including BCJ2, PPMd and encryption. A Silverdash that doesn't know `archive` can't install
   these apps.
@@ -264,6 +265,7 @@ listing stays.
 - **Any other app** is keyed by its place in the feed. Its `id` is `<host>/<list>/<section>`, such as
   `consolemods.org/games/360sweeper`. A section's name is unique within its list, by the feed's own rules. Its `repoId`
   is a negative number made from that `id` (the first 6 bytes of its SHA-256, negated), so it can never be a GitHub
-  repository's, and it stays the same while the section keeps its name. A section the feed renames is a new app.
+  repository's, and it stays the same while the section keeps its name. Silverdash must read `repoId` as a signed
+  64-bit number. A section the feed renames is a new app.
   These apps have no developer the store can check, so it is the store's owner who takes one off: `blocklist.json`'s
   `repos` takes its `id`.

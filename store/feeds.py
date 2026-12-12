@@ -284,13 +284,15 @@ def package_facts(api, source, url, folder, packages, workdir, budget, changed, 
             facts = {'problems': ['Its package is %s.' % e]}
             packages[url] = {'checked': time.time(), 'folder': folder, 'facts': facts}
             return facts
+        except GitHubError as e:
+            if e.status not in (404, 410):
+                return transient_facts(known, changed, e)
+            # Gone: a definite answer, kept for the day, so its list isn't asked about again each run.
+            facts = {'problems': ['Its package isn\'t there (%d).' % e.status]}
+            packages[url] = {'checked': time.time(), 'folder': folder, 'facts': facts}
+            return dict(facts, problems=list(facts['problems']))
         except Exception as e:  # noqa: BLE001 - its host didn't answer: ask again next time
-            if known and not changed:
-                # Its list is as it was: what was found still describes it.
-                return dict(known['facts'], problems=list(known['facts']['problems']), transient=True)
-            # Its list changed: the last good listing stays (store/crawl.py) until the package can be checked.
-            return {'problems': ['Its package couldn\'t be downloaded (%s); tried again next time.' % e],
-                    'transient': True}
+            return transient_facts(known, changed, e)
         if got is None:
             known['checked'] = time.time()
             return dict(known['facts'], problems=list(known['facts']['problems']))
@@ -311,3 +313,11 @@ def package_facts(api, source, url, folder, packages, workdir, budget, changed, 
         return dict(facts, problems=list(problems))
     finally:
         shutil.rmtree(folder_tmp, ignore_errors=True)
+
+
+def transient_facts(known, changed, e):
+    if known and not changed:
+        # Its list is as it was: what was found still describes it.
+        return dict(known['facts'], problems=list(known['facts']['problems']), transient=True)
+    # Its list changed: the last good listing stays (store/crawl.py) until the package can be checked.
+    return {'problems': ['Its package couldn\'t be downloaded (%s); tried again next time.' % e], 'transient': True}

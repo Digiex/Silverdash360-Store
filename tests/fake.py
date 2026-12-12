@@ -162,8 +162,9 @@ def _bits(flags):
     return bytes(out)
 
 
-def sevenzip_of(files, dirs=(), coder='lzma2'):
-    """A 7z archive of files (name -> bytes, "/" in names) and empty folders, in one solid LZMA2 (or Copy) folder."""
+def sevenzip_of(files, dirs=(), coder='lzma2', hidden=False):
+    """A 7z archive of files (name -> bytes, "/" in names) and empty folders, in one solid LZMA2 (or Copy) folder.
+    hidden: the folder's data belongs to no file, as a bomb's might."""
     names = list(files)
     data = b''.join(files[n] for n in names)
     if coder == 'copy':
@@ -177,8 +178,12 @@ def sevenzip_of(files, dirs=(), coder='lzma2'):
     h += b'\x07\x0b' + _number(1) + b'\x00' + _number(1)
     h += bytes([len(cid) | (0x20 if props else 0)]) + cid + ((_number(len(props)) + props) if props else b'')
     h += b'\x0c' + _number(len(data)) + b'\x00'
-    h += b'\x08\x0d' + _number(len(names)) + b'\x09' + b''.join(_number(len(files[n])) for n in names[:-1])
-    h += b'\x0a\x01' + b''.join(struct.pack('<I', zlib.crc32(files[n])) for n in names) + b'\x00'
+    if hidden:
+        h += b'\x08\x0d' + _number(0) + b'\x00'
+        names = []
+    else:
+        h += b'\x08\x0d' + _number(len(names)) + b'\x09' + b''.join(_number(len(files[n])) for n in names[:-1])
+        h += b'\x0a\x01' + b''.join(struct.pack('<I', zlib.crc32(files[n])) for n in names) + b'\x00'
     h += b'\x00'                                               # end of MainStreamsInfo
     every = names + list(dirs)
     h += b'\x05' + _number(len(every))

@@ -2,8 +2,7 @@
 the first bytes of one file, after decoding every stream and checking every CRC.
 
 Only the coders Python's lzma, bz2 and zlib modules decode are taken: Copy, LZMA, LZMA2, Delta, the branch filters
-(x86, PowerPC, IA-64, ARM, ARM Thumb, SPARC), BZip2 and Deflate. Silverdash's 7z reader (SharpCompress) decodes all of
-them. An archive using anything else (BCJ2, PPMd, encryption) is refused, as the store couldn't check what's inside."""
+(x86, PowerPC, IA-64, ARM, ARM Thumb, SPARC), BZip2 and Deflate; so does SharpCompress, the 7z reader Silverdash is to use. An archive using anything else (BCJ2, PPMd, encryption) is refused, as the store couldn't check what's inside."""
 import bz2
 import lzma
 import struct
@@ -420,6 +419,8 @@ def read(path, want=(), max_unpacked=None):
                 files.append((name, streams[si][1][0], False))
                 total += streams[si][1][0]
                 si += 1
+        # Folders are decoded whole, whatever their files say, so their own sizes count too.
+        total = max(total, sum(fo.unpack_size() for fo in main['folders']))
         if max_unpacked is not None and total > max_unpacked:
             raise Error('it is larger than %d MB unpacked' % (max_unpacked >> 20))
         if not callable(want):

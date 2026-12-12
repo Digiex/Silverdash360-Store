@@ -583,6 +583,13 @@ class SevenZipTests(unittest.TestCase):
         with self.assertRaisesRegex(sevenzip.Error, 'larger'):
             sevenzip.read(self.path(fake.sevenzip_of({'a.xex': b'XEX2' * 1000})), max_unpacked=100)
 
+    def test_folder_sizes_count_too(self):
+        from store import sevenzip
+        data = fake.sevenzip_of({'a.xex': b'XEX2' * 1000}, hidden=True)
+        self.assertEqual(sevenzip.read(self.path(data))['files'], [])
+        with self.assertRaisesRegex(sevenzip.Error, 'larger'):
+            sevenzip.read(self.path(data), max_unpacked=100)
+
     def check(self, files, folder='Game'):
         return checks.check_7z_package(self.path(fake.sevenzip_of(files)), folder)
 
@@ -789,6 +796,15 @@ class FeedTests(Folder):
         self.assertEqual(self.crawl()[0][0]['version'], '1.0')
         self.gh.download_changed = real
         self.assertEqual(self.crawl()[0][0]['version'], '2.0')
+
+    def test_a_gone_package_is_not_asked_about_each_run(self):
+        url = fake.FEED_HOST + '/wiki/images/1/11/snake.7z'
+        del self.gh.files[url]
+        self.crawl()
+        self.assertIn('isn\'t there (404)', self.problems()['games/snake'][0])
+        asked = len([u for u, _ in self.gh.agents if u == url])
+        self.crawl()
+        self.assertEqual(len([u for u, _ in self.gh.agents if u == url]), asked)
 
     def test_downloads_per_run_are_limited(self):
         from store import feeds
