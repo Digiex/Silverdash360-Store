@@ -137,6 +137,20 @@ def picture_problem(data, what, png_only, max_size, square=False):
     return '%s must be a PNG%s.' % (what, '' if png_only else ' or JPEG')
 
 
+def name_problems(rels, shown=3):
+    """Every name in the package that doesn't suit the console's drives, as problems: the first few, and a count."""
+    bad = []
+    for rel in rels:
+        for part in rel.split('/'):
+            p = fatx_name_problem(part)
+            if p:
+                bad.append('The package\'s name %s %s.' % (rel, p))
+                break
+    if len(bad) > shown:
+        bad = bad[:shown] + ['%d more of its names don\'t suit the console\'s drives either.' % (len(bad) - shown)]
+    return bad
+
+
 def strip_root(names):
     """The zip's file names -> (prefix to drop, problem): files sit at the root or in one folder there."""
     files = [n for n in names if not n.endswith('/')]
@@ -160,20 +174,17 @@ def check_package(path, fmt, manifest_version, launch='default.xex'):
             if n.startswith('/') or re.match(r'^[A-Za-z]:', n) or '..' in n.split('/'):
                 return info, ['The package has a path outside its folder: %s.' % n]
         prefix, _ = strip_root(names)
-        files = {}
+        files, rels = {}, []
         unpacked = 0
         for e, n in zip(entries, names):
             if n.endswith('/'):
                 continue
             unpacked += e.file_size
             rel = n[len(prefix):]
-            for part in rel.split('/'):
-                p = fatx_name_problem(part)
-                if p:
-                    problems.append('The package\'s name %s %s.' % (rel, p))
-                    break
+            rels.append(rel)
             files[rel.lower()] = (rel, e)
         info['unpacked'] = unpacked
+        problems += name_problems(rels)
         if unpacked > MAX_UNPACKED:
             problems.append('The package is larger than 1 GB unpacked.')
         if not files:
@@ -280,12 +291,7 @@ def check_7z_package(path, folder=None, max_unpacked=MAX_UNPACKED):
     prefix, _ = strip_root(names)
     problems = []
     rels = [n[len(prefix):] for n in names]
-    for rel in rels:
-        for part in rel.split('/'):
-            p = fatx_name_problem(part)
-            if p:
-                problems.append('The package\'s name %s %s.' % (rel, p))
-                break
+    problems += name_problems(rels)
     roots = [r for r in rels if '/' not in r and r.lower().endswith('.xex')]
     by_lower = {r.lower(): r for r in roots}
     launch = by_lower.get('default.xex')

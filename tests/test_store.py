@@ -597,6 +597,14 @@ class SevenZipTests(unittest.TestCase):
         self.assertIn('no executable at its root', problems[0])
         self.assertIn('XEX2', self.check({'game.xex': b'ELF!'})[1][0])
 
+    def test_name_problems_are_counted_past_three(self):
+        x = b'XEX2'
+        files = {'default.xex': x}
+        files.update({'%02d' % i + 'x' * 45: b'1' for i in range(6)})
+        problems = self.check(files)[1]
+        self.assertEqual(len(problems), 4)
+        self.assertIn('3 more of its names', problems[3])
+
 
 class FeedParseTests(unittest.TestCase):
     def test_parse(self):
