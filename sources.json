@@ -26,6 +26,11 @@
     "PublicProfile": "apps",
     "Profile": "apps",
     "Other": "apps"
+   },
+   "section": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org Homebrew Store",
+    "credit": "Derf's Xbox 360 Homebrew Store, from ConsoleMods.org's wiki"
    }
   }
  ]

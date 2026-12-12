@@ -216,11 +216,23 @@ def crawl(site, api, only=None, log=print, root=ROOT):
         same = old is not None and {k: v for k, v in old.items() if k != 'checked'} == \
             {k: v for k, v in s.items() if k != 'checked'}
         s['checked'] = old['checked'] if same and 'checked' in old else s.get('checked') or now()
+    # A source with a section of its own (sources.json's "section") has its apps listed apart, under its name: the
+    # web page's heading and Silverdash's category. Set here, so a source's kept or cached entries have it too.
+    sections, section_of = [], {}
+    for source, _ in sources:
+        if source.get('section'):
+            sections.append(dict(source['section'], url=source.get('page') or source['url']))
+            section_of[source['id']] = source['section']['id']
+    for a in listed:
+        a.pop('section', None)
+        if a.get('via') and a['via']['id'] in section_of:
+            a['section'] = section_of[a['via']['id']]
     old_files = (load(os.path.join(site, 'index.json'), {}), old_status_file)
     changed = old_files[0].get('apps') != listed or old_files[1].get('repos') != statuses or \
-        old_files[1].get('catalogues', []) != catalogue_statuses
+        old_files[1].get('catalogues', []) != catalogue_statuses or old_files[0].get('sections', []) != sections
     generated = now() if changed or 'generated' not in old_files[0] else old_files[0]['generated']
-    save(os.path.join(site, 'index.json'), {'schema': 1, 'generated': generated, 'apps': listed})
+    save(os.path.join(site, 'index.json'), {'schema': 1, 'generated': generated, 'sections': sections,
+                                            'apps': listed})
     save(os.path.join(site, 'status.json'), {'schema': 1, 'generated': generated, 'catalogues': catalogue_statuses,
                                              'repos': statuses})
     keep = {rel.asset_key(a) for s in cache.get('repos', {}).values() for a in s.get('release', {}).get('assets', [])}
@@ -229,7 +241,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
     cache['assets'] = {k: v for k, v in cache.get('assets', {}).items() if k in keep}
     save(os.path.join(site, 'cache.json'), cache)
     with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(page(listed, statuses, generated))
+        f.write(page(listed, statuses, generated, sections))
     open(os.path.join(site, '.nojekyll'), 'w').close()
     return listed, statuses
 
@@ -296,22 +308,33 @@ def status_changed(old):
     return old is not None and bool(old.get('problems'))
 
 
-def page(listed, statuses, generated):
-    """A plain page of what's in the store, for browsers."""
+def page(listed, statuses, generated, sections=()):
+    """A plain page of what's in the store, for browsers: the store's own categories, then each section's."""
     e = html.escape
     rows = []
-    for cat in ('apps', 'games', 'plugins', 'shells'):
-        items = sorted((a for a in listed if a['category'] == cat), key=lambda a: a['name'].lower())
-        rows.append('<h2>%s</h2>' % cat.capitalize())
-        if not items:
+    groups = [('h2', cat.capitalize(), [a for a in listed if a['category'] == cat and not a.get('section')], True)
+              for cat in ('apps', 'games', 'plugins', 'shells')]
+    for s in sections:
+        mine = [a for a in listed if a.get('section') == s['id']]
+        groups.append(('section', s, None, False))
+        groups += [('h3', cat.capitalize(), [a for a in mine if a['category'] == cat], False)
+                   for cat in ('apps', 'games', 'plugins', 'shells') if any(a['category'] == cat for a in mine)]
+    for level, title, items, always in groups:
+        if level == 'section':
+            rows.append('<h2 class="section">%s</h2><p>%s. <a href="%s">%s</a></p>'
+                        % (e(title['name']), e(title.get('credit', '')), e(title['url']), e(title['url'])))
+            continue
+        rows.append('<%s>%s</%s>' % (level, title, level))
+        if not items and always:
             rows.append('<p class="none">Nothing yet.</p>')
-        for a in items:
+        for a in sorted(items, key=lambda a: a['name'].lower()):
             icon = '<img src="%s" alt="" width="64" height="64">' % e(a['icon']) if a.get('icon') else \
                 '<div class="noicon"></div>'
             rows.append('<div class="app">%s<div><a href="%s"><b>%s</b></a> %s%s<br>%s<br><small>by %s, %s</small>'
                         '</div></div>' % (icon, e(a['source']), e(a['name']), e(a['version']),
                                           (' <span class="badge">built from source</span>' if a.get('attested') else '') +
-                                          (' <small>(from %s)</small>' % e(a['via']['name']) if a.get('via') else ''),
+                                          (' <small>(from %s)</small>' % e(a['via']['name'])
+                                           if a.get('via') and not a.get('section') else ''),
                                           e(a['summary']), e(a['author']), e(a['format'])))
     problems = [s for s in statuses if s['problems']]
     if problems:
@@ -325,6 +348,7 @@ def page(listed, statuses, generated):
 <style>
 body{font-family:system-ui,sans-serif;max-width:860px;margin:2em auto;padding:0 1em;color:#222}
 .app{display:flex;gap:1em;align-items:center;margin:.8em 0}.noicon{width:64px;height:64px;background:#ddd}
+h2.section{margin-top:2em;border-top:2px solid #ccc;padding-top:1em}
 .badge{background:#2a7d2a;color:#fff;border-radius:3px;padding:0 .4em;font-size:.8em}.none{color:#777}
 img{border-radius:6px}
 </style></head><body>

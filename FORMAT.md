@@ -120,6 +120,11 @@ later release fails one, the app keeps its last good release in the index, and `
 {
   "schema": 1,
   "generated": "2026-12-13T10:00:00Z",
+  "sections": [
+    {"id": "consolemods", "name": "ConsoleMods.org Homebrew Store",
+     "credit": "Derf's Xbox 360 Homebrew Store, from ConsoleMods.org's wiki",
+     "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"}
+  ],
   "apps": [
     {
       "id": "someone/starfall",
@@ -170,6 +175,11 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`launch`** (the `xex` format) is the executable to start in the app's folder.
 - **`via`** is there for an app listed from a catalogue or a feed (below): its `id`, `name` and `url`. Silverdash shows
   `name` as where the app came from.
+- **`section`** is there for an app of a source listed apart from the store's own apps: the `id` of one of the
+  index's `sections`, each with its `name`, `credit` and `url`. Silverdash shows a section as a category of its own,
+  with the section's apps and games in it, and the web page gives it a heading of its own after the store's
+  categories. Today ConsoleMods.org's items are the one section, "ConsoleMods.org Homebrew Store". A source gets a
+  section with `section` in `sources.json`.
 - `pluginId` and `assembly` (the plugin format) or `shellId` (shells) are there for those formats only, as are the
   optional fields the manifest gave.
 

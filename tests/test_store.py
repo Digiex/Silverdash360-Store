@@ -736,3 +736,29 @@ class FeedTests(Folder):
         fake.feed_list(self.gh, 'games', [('snake', {'itemTitle': 'Snake', 'itemVersion': '2.0', 'path': 'Snake\\',
                                                      'package': b'7z'})])
         self.assertEqual(self.listed()['games/snake']['version'], '2.0')
+
+    def test_a_section_lists_its_apps_apart(self):
+        with open(os.path.join(self.root, 'sources.json')) as f:
+            sources = json.load(f)
+        sources['feeds'][0]['section'] = {'id': 'mods', 'name': 'Mods Store', 'credit': 'Someone\'s store'}
+        self.write('sources.json', sources)
+        own = self.gh.add_repo('ann/own')
+        self.gh.release(own, 'v1', manifest(category='games', fmt='xex'), {'app.zip': fake.xex_package()})
+        self.register(own)
+        listed, _ = self.crawl()
+        index = self.site_file('index.json')
+        self.assertEqual(index['sections'], [{'id': 'mods', 'name': 'Mods Store', 'credit': 'Someone\'s store',
+                                              'url': fake.FEED_HOST + '/store'}])
+        self.assertTrue(all(a.get('section') == 'mods' for a in listed if a.get('via')))
+        self.assertNotIn('section', [a for a in listed if a['id'] == 'ann/own'][0])
+        with open(os.path.join(self.site, 'index.html'), encoding='utf-8') as f:
+            page = f.read()
+        self.assertLess(page.index('<h2>Games</h2>'), page.index('<h2 class="section">'))
+        self.assertIn('<h2 class="section">Mods Store</h2>', page)
+        self.assertLess(page.index('<h2 class="section">Mods Store</h2>'), page.index('Snake'))
+        # Without the section, the same apps are back among the store's own.
+        del sources['feeds'][0]['section']
+        self.write('sources.json', sources)
+        listed, _ = self.crawl()
+        self.assertEqual(self.site_file('index.json')['sections'], [])
+        self.assertFalse(any('section' in a for a in listed))
