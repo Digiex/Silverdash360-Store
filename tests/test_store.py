@@ -1,0 +1,335 @@
+import json
+import os
+import shutil
+import tempfile
+import unittest
+
+from store import checks, crawl, register
+from store import release as rel
+from tests import fake
+from tests.fake import FakeGitHub, manifest
+
+
+class Folder(unittest.TestCase):
+    """A store checkout (apps.json and the rest) and its site, in a temporary folder."""
+
+    def setUp(self):
+        # No real attestation check: gh would ask GitHub.
+        self.attested, rel.attested = rel.attested, lambda path, repo: False
+        self.root = tempfile.mkdtemp()
+        self.site = os.path.join(self.root, 'site')
+        os.makedirs(self.site)
+        self.gh = FakeGitHub()
+        self.registered = []
+        self.write('blocklist.json', {})
+        self.write('reserved.json', {})
+        self.write_apps()
+
+    def tearDown(self):
+        rel.attested = self.attested
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def site_bytes(self, *names):
+        out = {}
+        for n in names:
+            with open(os.path.join(self.site, n), 'rb') as f:
+                out[n] = f.read()
+        return out
+
+    def write(self, name, data):
+        with open(os.path.join(self.root, name), 'w', encoding='utf-8') as f:
+            json.dump(data, f)
+
+    def write_apps(self):
+        self.write('apps.json', {'schema': 1, 'apps': self.registered})
+
+    def register(self, repo_id):
+        self.registered.append({'repoId': repo_id, 'repo': self.gh.repos[repo_id]['full_name']})
+        self.write_apps()
+
+    def crawl(self, **kw):
+        return crawl.crawl(self.site, self.gh, log=lambda *_: None, root=self.root, **kw)
+
+    def site_file(self, name):
+        with open(os.path.join(self.site, name), encoding='utf-8') as f:
+            return json.load(f)
+
+
+class ManifestTests(unittest.TestCase):
+    def test_good(self):
+        m, problems = checks.check_manifest(json.dumps(manifest(icon='i.png')).encode(), {'app.zip': 1, 'i.png': 1})
+        self.assertEqual(problems, [])
+        self.assertEqual((m['category'], m['format'], m['icon']), ('games', 'plugin', 'i.png'))
+
+    def test_category_takes_its_formats(self):
+        for cat, fmt, ok in (('apps', 'xex', True), ('games', 'plugin', True), ('plugins', 'xex', False),
+                             ('shells', 'plugin', False), ('shells', 'shell', True), ('tools', 'xex', False)):
+            _, problems = checks.check_manifest(json.dumps(manifest(category=cat, fmt=fmt)).encode(), {'app.zip': 1})
+            self.assertEqual(problems == [], ok, (cat, fmt, problems))
+
+    def test_assets_are_the_release_own(self):
+        m = manifest(package='other.zip', screenshots=['a.png', 'https://example.com/b.png'])
+        _, problems = checks.check_manifest(json.dumps(m).encode(), {'a.png': 1})
+        self.assertEqual(len(problems), 2, problems)
+
+    def test_not_json(self):
+        _, problems = checks.check_manifest(b'{nope', {})
+        self.assertIn('valid JSON', problems[0])
+
+    def test_lengths_and_lines(self):
+        m = manifest(name='x' * 41, summary='two\nlines', homepage='http://example.com')
+        _, problems = checks.check_manifest(json.dumps(m).encode(), {'app.zip': 1})
+        self.assertEqual(len(problems), 3, problems)
+
+
+class PackageTests(unittest.TestCase):
+    def check(self, data, fmt, version='1.0.0'):
+        with tempfile.NamedTemporaryFile(suffix='.zip', delete=False) as f:
+            f.write(data)
+        try:
+            return checks.check_package(f.name, fmt, version)
+        finally:
+            os.unlink(f.name)
+
+    def test_xex(self):
+        info, problems = self.check(fake.xex_package(), 'xex')
+        self.assertEqual(problems, [])
+        self.assertGreater(info['unpacked'], 0)
+
+    def test_xex_in_a_folder(self):
+        _, problems = self.check(fake.zip_of({'MyApp/default.xex': b'XEX2', 'MyApp/a.dll': b'MZ'}), 'xex')
+        self.assertEqual(problems, [])
+
+    def test_xex_needs_its_executable(self):
+        _, problems = self.check(fake.zip_of({'game.xex': b'XEX2'}), 'xex')
+        self.assertIn('default.xex', problems[0])
+        _, problems = self.check(fake.zip_of({'default.xex': b'ELF.'}), 'xex')
+        self.assertIn('XEX2', problems[0])
+
+    def test_paths_stay_inside(self):
+        _, problems = self.check(fake.zip_of({'../evil.xex': b'XEX2'}), 'xex')
+        self.assertIn('outside', problems[0])
+
+    def test_console_names(self):
+        _, problems = self.check(fake.zip_of({'default.xex': b'XEX2', 'a' * 43 + '.dll': b'MZ',
+                                              'what?.txt': b''}), 'xex')
+        self.assertEqual(len(problems), 2, problems)
+
+    def test_plugin(self):
+        info, problems = self.check(fake.plugin_package(), 'plugin')
+        self.assertEqual(problems, [])
+        self.assertEqual((info['pluginId'], info['assembly']), ('starfall', 'Someone.Starfall'))
+
+    def test_plugin_version_and_assembly(self):
+        _, problems = self.check(fake.plugin_package(version='0.9'), 'plugin')
+        self.assertIn('differs', problems[0])
+        _, problems = self.check(fake.zip_of({'plugin.json': json.dumps({'id': 'x', 'version': '1.0.0', 'api': 1}),
+                                              'plugin.dll': b'MZ'}), 'plugin')
+        self.assertIn('assembly', problems[0])
+
+    def test_shell(self):
+        info, problems = self.check(fake.shell_package('glass'), 'shell')
+        self.assertEqual((problems, info.get('shellId')), ([], 'glass'))
+        _, problems = self.check(fake.zip_of({'glass.dll': b'MZ', 'extra.txt': b''}), 'shell')
+        self.assertIn('one assembly', problems[0])
+        _, problems = self.check(fake.zip_of({'Glass.dll': b'MZ'}), 'shell')
+        self.assertIn('lower-case', problems[0])
+
+    def test_not_a_zip(self):
+        _, problems = self.check(b'not a zip', 'xex')
+        self.assertIn('zip', problems[0])
+
+
+class PictureTests(unittest.TestCase):
+    def test_icon(self):
+        self.assertIsNone(checks.picture_problem(fake.PNG_128, 'The icon', True, 1 << 20, True))
+        tall = fake.PNG_128[:16] + (128).to_bytes(4, 'big') + (64).to_bytes(4, 'big') + fake.PNG_128[24:]
+        self.assertIn('square', checks.picture_problem(tall, 'The icon', True, 1 << 20, True))
+        self.assertIn('PNG', checks.picture_problem(b'\xff\xd8\xff\xe0', 'The icon', True, 1 << 20, True))
+        self.assertIsNone(checks.picture_problem(b'\xff\xd8\xff\xe0', 'A shot', False, 1 << 20))
+
+
+class CrawlTests(Folder):
+    def publish(self, full_name, m, package, extra=None, tag='v1.0.0'):
+        repo_id = next((i for i, r in self.gh.repos.items() if r['full_name'] == full_name), None) or \
+            self.gh.add_repo(full_name)
+        assets = {m['package']: package}
+        assets.update(extra or {})
+        self.gh.release(repo_id, tag, m, assets)
+        return repo_id
+
+    def test_lists_a_good_release(self):
+        r = self.publish('someone/starfall', manifest(icon='icon.png'), fake.plugin_package(),
+                         {'icon.png': fake.PNG_128})
+        self.register(r)
+        listed, statuses = self.crawl()
+        self.assertEqual(statuses[0]['problems'], [])
+        a = listed[0]
+        self.assertEqual((a['id'], a['install'], a['pluginId']), ('someone/starfall', 'Plugins/starfall', 'starfall'))
+        self.assertEqual(len(a['package']['sha256']), 64)
+        self.assertTrue(a['icon'].endswith('/icon.png'))
+        self.assertTrue(os.path.exists(os.path.join(self.site, 'index.html')))
+
+    def test_xex_folders_are_unique_and_kept(self):
+        a = self.publish('alice/Emu', manifest(category='apps', fmt='xex'), fake.xex_package())
+        b = self.publish('bob/emu', manifest(category='apps', fmt='xex'), fake.xex_package())
+        self.register(a)
+        self.register(b)
+        listed, _ = self.crawl()
+        self.assertEqual([x['install'] for x in listed], ['Apps/Emu', 'Apps/emu-2'])
+        self.publish('bob/emu', manifest(category='apps', fmt='xex', version='1.1'), fake.xex_package(), tag='v1.1')
+        listed, _ = self.crawl()
+        self.assertEqual(listed[1]['install'], 'Apps/emu-2')
+
+    def test_names_first_come(self):
+        a = self.publish('alice/stars', manifest(), fake.plugin_package('stars', assembly='Alice.Stars'))
+        b = self.publish('bob/stars', manifest(), fake.plugin_package('stars', assembly='Bob.Stars'))
+        c = self.publish('carol/hub', manifest(category='shells', fmt='shell'), fake.shell_package('hub'))
+        d = self.publish('dave/sys', manifest(), fake.plugin_package('sys', assembly='System.Fun'))
+        for r in (a, b, c, d):
+            self.register(r)
+        listed, statuses = self.crawl()
+        self.assertEqual([x['id'] for x in listed], ['alice/stars'])
+        self.assertIn('belongs to alice/stars', statuses[1]['problems'][0])
+        self.assertIn('Silverdash\'s own', statuses[2]['problems'][0])
+        self.assertIn('starts with', statuses[3]['problems'][0])
+
+    def test_a_bad_release_keeps_the_last_good(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.crawl()
+        self.publish('someone/starfall', manifest(version='2.0'), fake.plugin_package(version='1.9'), tag='v2.0')
+        listed, statuses = self.crawl()
+        self.assertEqual(listed[0]['version'], '1.0.0')
+        self.assertIn('differs', statuses[0]['problems'][0])
+        self.assertIn('listedRelease', statuses[0])
+        self.publish('someone/starfall', manifest(version='2.1'), fake.plugin_package(version='2.1'), tag='v2.1')
+        listed, statuses = self.crawl()
+        self.assertEqual((listed[0]['version'], statuses[0]['problems']), ('2.1', []))
+
+    def test_no_manifest_isnt_listed(self):
+        r = self.gh.add_repo('someone/thing')
+        self.gh.release(r, 'v1', None, {'thing.zip': fake.xex_package()})
+        self.register(r)
+        listed, statuses = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('silverdash-app.json', statuses[0]['problems'][0])
+
+    def test_blocklist(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.assertEqual(len(self.crawl()[0]), 1)
+        self.write('blocklist.json', {'repos': ['Someone/Starfall']})
+        listed, statuses = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('owner', statuses[0]['problems'][0])
+
+    def test_renamed_repository_stays_the_same_app(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.crawl()
+        self.gh.repos[r]['full_name'] = 'someone/starfall2'
+        self.gh.repos[r]['html_url'] = 'https://github.com/someone/starfall2'
+        listed, _ = self.crawl()
+        self.assertEqual((listed[0]['id'], listed[0]['repoId']), ('someone/starfall2', r))
+
+    def test_unchanged_runs_change_nothing(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.crawl()
+        before = self.site_bytes('index.json', 'status.json')
+        downloads = len(self.gh.downloads)
+        self.crawl()
+        after = self.site_bytes('index.json', 'status.json')
+        self.assertEqual(before, after)
+        self.assertEqual(len(self.gh.downloads), downloads)
+
+    def test_gone_repository_is_delisted(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.crawl()
+        del self.gh.repos[r]
+        listed, statuses = self.crawl()
+        self.assertEqual(listed, [])
+        self.assertIn('gone', statuses[0]['problems'][0])
+
+
+class RegisterTests(Folder):
+    BODY = '### Repository\n\n%s\n\n### The store\'s rules\n\n- [X] I may distribute'
+
+    def setUp(self):
+        super().setUp()
+        self.repo = self.gh.add_repo('someone/starfall')
+        self.gh.release(self.repo, 'v1.0.0', manifest(), {'app.zip': fake.plugin_package()})
+
+    def run_it(self, action, author, repo='someone/starfall'):
+        return register.run(action, author, self.BODY % repo, self.site, self.gh, root=self.root)
+
+    def registry(self):
+        with open(os.path.join(self.root, 'apps.json')) as f:
+            return json.load(f)['apps']
+
+    def test_owner_registers(self):
+        status, reply = self.run_it('add', 'someone')
+        self.assertEqual(status, 0, reply)
+        self.assertEqual(self.registry()[0]['repoId'], self.repo)
+        status, reply = self.run_it('add', 'someone', 'https://github.com/Someone/starfall')
+        self.assertEqual(status, 2, reply)
+
+    def test_release_publisher_registers(self):
+        self.gh.users['helper'] = {'login': 'helper', 'created_at': '2021-01-01T00:00:00Z'}
+        self.gh.release(self.repo, 'v1.0.1', manifest(version='1.0.1'),
+                        {'app.zip': fake.plugin_package(version='1.0.1')}, author='helper')
+        self.assertEqual(self.run_it('add', 'helper')[0], 0)
+
+    def test_others_cant(self):
+        self.gh.users['mallory'] = {'login': 'mallory', 'created_at': '2021-01-01T00:00:00Z'}
+        status, reply = self.run_it('add', 'mallory')
+        self.assertEqual(status, 1)
+        self.assertIn('Only', reply)
+        self.assertEqual(self.registry(), [])
+
+    def test_new_accounts_wait(self):
+        self.gh.users['someone']['created_at'] = crawl.now()
+        status, reply = self.run_it('add', 'someone')
+        self.assertEqual(status, 1)
+        self.assertIn('30 days', reply)
+
+    def test_failing_release_refused(self):
+        self.gh.release(self.repo, 'v2', manifest(category='shells'), {'app.zip': fake.plugin_package()})
+        status, reply = self.run_it('add', 'someone')
+        self.assertEqual(status, 1)
+        self.assertIn('format', reply)
+
+    def test_taken_name_refused(self):
+        other = self.gh.add_repo('alice/stars')
+        self.gh.release(other, 'v1', manifest(), {'app.zip': fake.plugin_package()})
+        self.register(other)
+        self.crawl()
+        status, reply = self.run_it('add', 'someone')
+        self.assertEqual(status, 1)
+        self.assertIn('belongs to alice/stars', reply)
+
+    def test_remove(self):
+        self.run_it('add', 'someone')
+        self.gh.users['mallory'] = {'login': 'mallory', 'created_at': '2021-01-01T00:00:00Z'}
+        self.assertEqual(self.run_it('remove', 'mallory')[0], 1)
+        self.assertEqual(self.run_it('remove', 'someone')[0], 0)
+        self.assertEqual(self.registry(), [])
+        self.assertEqual(self.run_it('remove', 'someone')[0], 2)
+
+    def test_unreadable_body(self):
+        status, reply = register.run('add', 'someone', 'please add my app!', self.site, self.gh, root=self.root)
+        self.assertEqual(status, 1)
+
+    def test_parse_repo(self):
+        for text, want in (('someone/starfall', ('someone', 'starfall')),
+                           ('https://github.com/someone/star.fall.git', ('someone', 'star.fall')),
+                           ('`someone/starfall`', ('someone', 'starfall')),
+                           ('https://evil.com/someone/starfall', None),
+                           ('someone/starfall; rm -rf /', None)):
+            self.assertEqual(register.parse_repo('### Repository\n\n%s\n' % text), want, text)
+
+
+if __name__ == '__main__':
+    unittest.main()

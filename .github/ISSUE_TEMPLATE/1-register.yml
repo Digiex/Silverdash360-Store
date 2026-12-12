@@ -1,0 +1,31 @@
+name: Add my app
+description: Put your app, game, plugin or shell in the store. Checked and answered by the store's workflow, in minutes.
+title: "Add my app"
+labels: [register]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The store lists your repository's latest GitHub release and picks up every later one by itself, so this is
+        the only step. Before opening this issue, publish a release with a `silverdash-app.json` asset and your
+        package, as [FORMAT.md](https://github.com/Digiex/Silverdash360-Store/blob/main/FORMAT.md) describes.
+
+        You must own the repository or have published its latest release, and your account must be at least 30 days
+        old. The workflow answers on this issue and closes it; to try again after fixing something, reopen it.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: owner/name, or its GitHub address.
+      placeholder: someone/starfall
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: The store's rules
+      options:
+        - label: I may distribute what my releases hold, and they hold nothing taken from Microsoft's software, art or sounds.
+          required: true
+        - label: My app doesn't harm consoles or their owners' data, and doesn't hide what it does.
+          required: true

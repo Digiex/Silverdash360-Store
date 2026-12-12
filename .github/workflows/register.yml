@@ -1,0 +1,76 @@
+# Adds a repository to the store, or takes it off, from an issue opened with the "Add my app" or "Remove my app" form.
+# No one reviews it: store/register.py checks who asked and the latest release, answers on the issue, and closes it.
+name: Registration
+
+on:
+  issues:
+    types: [opened, reopened]
+
+concurrency:
+  group: store
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  register:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'register') ||
+      contains(github.event.issue.labels.*.name, 'remove')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the published site
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add site FETCH_HEAD
+          else
+            mkdir site
+          fi
+
+      - name: Check the request
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          # Anyone's text: read from the environment, never put into a command.
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ACTION: ${{ contains(github.event.issue.labels.*.name, 'remove') && 'remove' || 'add' }}
+        run: |
+          set +e
+          python3 -m store.register "$ACTION" --site site --reply "$RUNNER_TEMP/reply.md"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Save the list
+        if: steps.check.outputs.status == '0'
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git add apps.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "apps.json: from issue #$ISSUE"
+          git push origin HEAD:main
+
+      - name: Build the store
+        if: steps.check.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run crawl.yml --ref main
+
+      - name: Answer and close the issue
+        if: always() && steps.check.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+          if [ "$STATUS" = 1 ]; then reason="not planned"; else reason="completed"; fi
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "$reason"

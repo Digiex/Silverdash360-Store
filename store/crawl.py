@@ -1,0 +1,249 @@
+"""Builds the store's site from the registered repositories' latest releases:
+
+    python -m store.crawl [--site site] [--only REPO_ID]
+
+Reads apps.json, blocklist.json and reserved.json beside this folder, and the site's last index.json and cache.json
+(the published branch, checked out as the site folder). Writes index.json, status.json, cache.json and index.html
+there. An app whose new release fails a check keeps its last good release in the index; status.json says why."""
+import argparse
+import datetime
+import html
+import json
+import os
+import sys
+
+from . import release as rel
+from .github import Api, GitHubError
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load(path, default):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save(path, data):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    os.replace(tmp, path)
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+
+
+class Blocklist:
+    def __init__(self, data):
+        self.repos = {str(r).lower() for r in data.get('repos', [])}
+        self.users = {u.lower() for u in data.get('users', [])}
+        self.releases = {int(r) for r in data.get('releases', [])}
+
+    def repo(self, repo_id, full_name, owner):
+        return str(repo_id) in self.repos or full_name.lower() in self.repos or owner.lower() in self.users
+
+    def release(self, release_id):
+        return release_id in self.releases
+
+
+def fetch(api, repo_id, cache):
+    """repoId -> (repo, latest release or None, problem or None), through the ETag cache."""
+    seen = cache.setdefault('repos', {}).setdefault(str(repo_id), {})
+    try:
+        repo, etag = api.get('/repositories/%d' % repo_id, seen.get('repoEtag'))
+        if repo is not None:
+            seen['repo'] = {k: repo[k] for k in ('id', 'full_name', 'name', 'html_url', 'private', 'archived',
+                                                 'disabled', 'fork')}
+            seen['repo']['owner'] = {'login': repo['owner']['login'], 'id': repo['owner']['id']}
+            seen['repoEtag'] = etag
+        repo = seen.get('repo')
+    except GitHubError as e:
+        if e.status == 404:
+            return None, None, 'The repository is gone or private.'
+        raise
+    try:
+        latest, etag = api.get('/repositories/%d/releases/latest' % repo_id, seen.get('releaseEtag'))
+        if latest is not None:
+            seen['release'] = {k: latest.get(k) for k in ('id', 'tag_name', 'html_url', 'published_at')}
+            seen['release']['assets'] = [{k: a.get(k) for k in ('id', 'name', 'size', 'updated_at', 'state',
+                                                                   'browser_download_url')}
+                                         for a in latest.get('assets', [])]
+            seen['releaseEtag'] = etag
+        return repo, seen.get('release'), None
+    except GitHubError as e:
+        if e.status == 404:
+            seen.pop('release', None)
+            seen.pop('releaseEtag', None)
+            return repo, None, 'The repository has no release (drafts and pre-releases don\'t count).'
+        raise
+
+
+def crawl(site, api, only=None, log=print, root=ROOT):
+    apps = load(os.path.join(root, 'apps.json'), {'apps': []})['apps']
+    blocked = Blocklist(load(os.path.join(root, 'blocklist.json'), {}))
+    reserved = load(os.path.join(root, 'reserved.json'), {})
+    cache = load(os.path.join(site, 'cache.json'), {})
+    old_index = {a['repoId']: a for a in load(os.path.join(site, 'index.json'), {'apps': []})['apps']}
+    old_status = {s['repoId']: s for s in load(os.path.join(site, 'status.json'), {'repos': []})['repos']}
+    claims = rel.Claims(reserved.get('ids', ()), reserved.get('assemblyPrefixes', ()))
+    names = {a['repoId']: a['repo'] for a in apps}
+    listed, statuses = [], []
+    workdir = os.path.join(site, '..', '.crawl-tmp')
+    os.makedirs(workdir, exist_ok=True)
+
+    for app in apps:
+        repo_id = app['repoId']
+        previous = old_index.get(repo_id)
+        status = {'repoId': repo_id, 'repo': app['repo'], 'listed': False, 'problems': []}
+        if only is not None and repo_id != only:
+            # Not crawled this time: as it was.
+            if previous and not claims.conflicts(previous, repo_id, names):
+                claims.take(previous, repo_id)
+                listed.append(previous)
+            statuses.append(old_status.get(repo_id, status))
+            continue
+        try:
+            repo, latest, problem = fetch(api, repo_id, cache)
+        except GitHubError as e:
+            # GitHub didn't answer: keep what was listed, try again next time.
+            log('%s: %s' % (app['repo'], e))
+            status['problems'] = ['GitHub didn\'t answer (%s); checked again next time.' % e]
+            if previous and not claims.conflicts(previous, repo_id, names):
+                claims.take(previous, repo_id)
+                listed.append(previous)
+                status['listed'] = True
+                status['release'] = previous['release']
+            statuses.append(status)
+            continue
+        if repo:
+            names[repo_id] = repo['full_name']
+            status['repo'] = repo['full_name']
+        if repo and blocked.repo(repo_id, repo['full_name'], repo['owner']['login']):
+            status['problems'] = ['The store\'s owner has taken it off the store.']
+            statuses.append(status)
+            continue
+        candidate, problems = None, []
+        if problem:
+            problems = [problem]
+        elif repo.get('disabled'):
+            problems = ['The repository is disabled.']
+        elif blocked.release(latest['id']):
+            problems = ['The store\'s owner has taken release %s off the store.' % latest.get('tag_name')]
+        elif previous and previous['release'] == latest['id'] and not status_changed(old_status.get(repo_id)):
+            candidate = dict(previous, id=repo['full_name'], source=repo['html_url'],
+                             author=repo['owner']['login'])
+        else:
+            candidate, problems = rel.check(api, repo, latest, cache, workdir)
+            if problems:
+                candidate = None
+        if latest:
+            status['release'] = latest['id']
+            status['tag'] = latest.get('tag_name')
+
+        chosen = None
+        if candidate:
+            folders = {k[1] for k in claims.owner if k[0] == 'folder' and claims.owner[k] != repo_id}
+            rel.place(candidate, repo['name'], folders, previous and previous.get('install'))
+            clash = claims.conflicts(candidate, repo_id, names)
+            if clash:
+                problems += clash
+            else:
+                chosen = candidate
+        if chosen is None and previous and repo and not problem and not blocked.release(previous['release']):
+            # Keep the last good release, if it still fits among the others.
+            if not claims.conflicts(previous, repo_id, names):
+                chosen = dict(previous, id=repo['full_name'], source=repo['html_url'],
+                              author=repo['owner']['login'])
+                status['listedRelease'] = previous['release']
+        if chosen:
+            claims.take(chosen, repo_id)
+            listed.append(chosen)
+            status['listed'] = True
+        status['problems'] = problems
+        statuses.append(status)
+        log('%s: %s%s' % (status['repo'], 'listed' if status['listed'] else 'not listed',
+                          ''.join('\n  - ' + p for p in problems)))
+
+    # The time changes only with what's listed or found, so a run that finds nothing new changes no file but the
+    # cache, and the site isn't published again.
+    for s in statuses:
+        old = old_status.get(s['repoId'])
+        same = old is not None and {k: v for k, v in old.items() if k != 'checked'} == \
+            {k: v for k, v in s.items() if k != 'checked'}
+        s['checked'] = old['checked'] if same and 'checked' in old else s.get('checked') or now()
+    old_files = (load(os.path.join(site, 'index.json'), {}), load(os.path.join(site, 'status.json'), {}))
+    changed = old_files[0].get('apps') != listed or old_files[1].get('repos') != statuses
+    generated = now() if changed or 'generated' not in old_files[0] else old_files[0]['generated']
+    save(os.path.join(site, 'index.json'), {'schema': 1, 'generated': generated, 'apps': listed})
+    save(os.path.join(site, 'status.json'), {'schema': 1, 'generated': generated, 'repos': statuses})
+    keep = {rel.asset_key(a) for s in cache.get('repos', {}).values() for a in s.get('release', {}).get('assets', [])}
+    cache['assets'] = {k: v for k, v in cache.get('assets', {}).items() if k in keep}
+    save(os.path.join(site, 'cache.json'), cache)
+    with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(page(listed, statuses, generated))
+    open(os.path.join(site, '.nojekyll'), 'w').close()
+    return listed, statuses
+
+
+def status_changed(old):
+    # A release that failed before is checked again: the store's own checks may have changed.
+    return old is not None and bool(old.get('problems'))
+
+
+def page(listed, statuses, generated):
+    """A plain page of what's in the store, for browsers."""
+    e = html.escape
+    rows = []
+    for cat in ('apps', 'games', 'plugins', 'shells'):
+        items = sorted((a for a in listed if a['category'] == cat), key=lambda a: a['name'].lower())
+        rows.append('<h2>%s</h2>' % cat.capitalize())
+        if not items:
+            rows.append('<p class="none">Nothing yet.</p>')
+        for a in items:
+            icon = '<img src="%s" alt="" width="64" height="64">' % e(a['icon']) if a.get('icon') else \
+                '<div class="noicon"></div>'
+            rows.append('<div class="app">%s<div><a href="%s"><b>%s</b></a> %s%s<br>%s<br><small>by %s, %s</small>'
+                        '</div></div>' % (icon, e(a['source']), e(a['name']), e(a['version']),
+                                          ' <span class="badge">built from source</span>' if a.get('attested') else '',
+                                          e(a['summary']), e(a['author']), e(a['format'])))
+    problems = [s for s in statuses if s['problems']]
+    if problems:
+        rows.append('<h2>Problems</h2><ul>')
+        for s in problems:
+            rows.append('<li><b>%s</b>: %s</li>' % (e(s['repo']), ' '.join(e(p) for p in s['problems'])))
+        rows.append('</ul>')
+    return '''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silverdash360 store</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2em auto;padding:0 1em;color:#222}
+.app{display:flex;gap:1em;align-items:center;margin:.8em 0}.noicon{width:64px;height:64px;background:#ddd}
+.badge{background:#2a7d2a;color:#fff;border-radius:3px;padding:0 .4em;font-size:.8em}.none{color:#777}
+img{border-radius:6px}
+</style></head><body>
+<h1>Silverdash360 store</h1>
+<p>Homebrew for Silverdash360, from its developers' GitHub releases. <a href="index.json">index.json</a> is what
+Silverdash reads; <a href="status.json">status.json</a> has every registered repository's last check.
+Updated %s.</p>
+%s
+</body></html>
+''' % (e(generated), '\n'.join(rows))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--site', default='site')
+    p.add_argument('--only', type=int)
+    a = p.parse_args()
+    os.makedirs(a.site, exist_ok=True)
+    listed, statuses = crawl(a.site, Api(), a.only)
+    print('%d listed of %d registered' % (len(listed), len(statuses)))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

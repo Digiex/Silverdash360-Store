@@ -1,0 +1,234 @@
+"""Checks a release's manifest, package and pictures against FORMAT.md. Every check returns problems as sentences a
+developer can act on; an empty list means it passed."""
+import json
+import re
+import struct
+import zipfile
+
+MANIFEST = 'silverdash-app.json'
+CATEGORIES = {'apps': ('xex', 'plugin'), 'games': ('xex', 'plugin'), 'plugins': ('plugin',), 'shells': ('shell',)}
+MAX_UNPACKED = 1 << 30
+MAX_ICON = 1 << 20
+MAX_SCREENSHOT = 2 << 20
+MAX_SCREENSHOTS = 6
+MAX_MANIFEST = 64 << 10
+ID = re.compile(r'^[a-z0-9][a-z0-9._-]{0,39}$')
+ASSEMBLY = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$')
+# What the console's drives (FATX) take in a name: up to 42 characters, none of these.
+FATX_BAD = set('\\/:*?"<>|') | {chr(c) for c in range(32)} | {chr(127)}
+FATX_MAX = 42
+
+
+def fatx_name_problem(name):
+    if not name or name in ('.', '..'):
+        return 'is empty or "." or ".."'
+    if len(name) > FATX_MAX:
+        return 'is longer than %d characters' % FATX_MAX
+    bad = sorted(set(name) & FATX_BAD)
+    if bad:
+        return 'has a character the console can\'t store (%s)' % ' '.join(repr(c) for c in bad)
+    if name != name.strip() or name.endswith('.'):
+        return 'starts or ends with a space, or ends with "."'
+    return None
+
+
+def text(m, key, limit, required, problems, one_line=False):
+    v = m.get(key)
+    if v is None:
+        if required:
+            problems.append('The manifest has no "%s".' % key)
+        return None
+    if not isinstance(v, str) or not v.strip():
+        problems.append('The manifest\'s "%s" isn\'t text.' % key)
+        return None
+    if len(v) > limit:
+        problems.append('The manifest\'s "%s" is longer than %d characters.' % (key, limit))
+    if one_line and ('\n' in v or '\r' in v):
+        problems.append('The manifest\'s "%s" must be one line.' % key)
+    return v.strip()
+
+
+def check_manifest(data, assets):
+    """The manifest's bytes and the release's asset names -> (the manifest's fields we use, problems)."""
+    problems = []
+    if len(data) > MAX_MANIFEST:
+        return None, ['%s is larger than %d KB.' % (MANIFEST, MAX_MANIFEST >> 10)]
+    try:
+        m = json.loads(data.decode('utf-8-sig'))
+    except (UnicodeDecodeError, ValueError) as e:
+        return None, ['%s isn\'t valid JSON: %s.' % (MANIFEST, e)]
+    if not isinstance(m, dict):
+        return None, ['%s must be a JSON object.' % MANIFEST]
+    if m.get('schema') != 1:
+        problems.append('The manifest\'s "schema" must be 1.')
+    out = {
+        'name': text(m, 'name', 40, True, problems, True),
+        'version': text(m, 'version', 32, True, problems, True),
+        'summary': text(m, 'summary', 80, True, problems, True),
+        'description': text(m, 'description', 4000, False, problems),
+        'minSilverdash': text(m, 'minSilverdash', 16, False, problems, True),
+        'license': text(m, 'license', 64, False, problems, True),
+        'homepage': text(m, 'homepage', 300, False, problems, True),
+    }
+    if out['minSilverdash'] and not re.match(r'^\d+(\.\d+){0,3}$', out['minSilverdash']):
+        problems.append('The manifest\'s "minSilverdash" must be a version such as 1.0.')
+    if out['homepage'] and not re.match(r'^https://[^\s/]+\S*$', out['homepage']):
+        problems.append('The manifest\'s "homepage" must be an https:// address.')
+    category, fmt = m.get('category'), m.get('format')
+    if category not in CATEGORIES:
+        problems.append('The manifest\'s "category" must be one of %s.' % ', '.join(CATEGORIES))
+    elif fmt not in CATEGORIES[category]:
+        problems.append('A "%s" app\'s "format" must be %s.' % (category, ' or '.join(CATEGORIES[category])))
+    out['category'], out['format'] = category, fmt
+    for key in ('package', 'icon'):
+        v = m.get(key)
+        if v is None:
+            if key == 'package':
+                problems.append('The manifest has no "package".')
+        elif not isinstance(v, str) or v not in assets:
+            problems.append('The manifest\'s "%s" (%s) isn\'t an asset of the release.' % (key, v))
+        out[key] = v if isinstance(v, str) and v in assets else None
+    if out['package'] and not out['package'].lower().endswith('.zip'):
+        problems.append('The package must be a .zip.')
+    shots = m.get('screenshots', [])
+    if not isinstance(shots, list) or not all(isinstance(s, str) for s in shots):
+        problems.append('The manifest\'s "screenshots" must be a list of asset names.')
+        shots = []
+    if len(shots) > MAX_SCREENSHOTS:
+        problems.append('The manifest lists more than %d screenshots.' % MAX_SCREENSHOTS)
+    for s in shots:
+        if s not in assets:
+            problems.append('The screenshot %s isn\'t an asset of the release.' % s)
+    out['screenshots'] = [s for s in shots[:MAX_SCREENSHOTS] if s in assets]
+    return out, problems
+
+
+def picture_problem(data, what, png_only, max_size, square=False):
+    """A picture's first bytes (the whole file for its size) -> a problem, or None."""
+    if len(data) > max_size:
+        return '%s is larger than %d MB.' % (what, max_size >> 20)
+    if data[:8] == b'\x89PNG\r\n\x1a\n' and data[12:16] == b'IHDR':
+        w, h = struct.unpack('>II', data[16:24])
+        if square and (w != h or not 64 <= w <= 512):
+            return '%s must be square, 64 to 512 pixels on a side (it is %dx%d).' % (what, w, h)
+        return None
+    if not png_only and data[:3] == b'\xff\xd8\xff':
+        return None
+    return '%s must be a PNG%s.' % (what, '' if png_only else ' or JPEG')
+
+
+def strip_root(names):
+    """The zip's file names -> (prefix to drop, problem): files sit at the root or in one folder there."""
+    files = [n for n in names if not n.endswith('/')]
+    tops = {n.split('/', 1)[0] for n in files}
+    if len(tops) == 1 and all('/' in n for n in files):
+        return next(iter(tops)) + '/', None
+    return '', None
+
+
+def check_package(path, fmt, manifest_version):
+    """The downloaded zip -> (facts for the index, problems)."""
+    problems, info = [], {}
+    try:
+        z = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, OSError) as e:
+        return info, ['The package isn\'t a zip file it can open: %s.' % e]
+    with z:
+        entries = z.infolist()
+        names = [e.filename.replace('\\', '/') for e in entries]
+        for n in names:
+            if n.startswith('/') or re.match(r'^[A-Za-z]:', n) or '..' in n.split('/'):
+                return info, ['The package has a path outside its folder: %s.' % n]
+        prefix, _ = strip_root(names)
+        files = {}
+        unpacked = 0
+        for e, n in zip(entries, names):
+            if n.endswith('/'):
+                continue
+            unpacked += e.file_size
+            rel = n[len(prefix):]
+            for part in rel.split('/'):
+                p = fatx_name_problem(part)
+                if p:
+                    problems.append('The package\'s name %s %s.' % (rel, p))
+                    break
+            files[rel.lower()] = (rel, e)
+        info['unpacked'] = unpacked
+        if unpacked > MAX_UNPACKED:
+            problems.append('The package is larger than 1 GB unpacked.')
+        if not files:
+            return info, problems + ['The package is empty.']
+
+        def read(name, limit):
+            rel, e = files[name]
+            if e.file_size > limit:
+                raise ValueError('%s is too large' % rel)
+            return z.read(e)
+
+        try:
+            if fmt == 'xex':
+                if 'default.xex' not in files:
+                    problems.append('An xex package needs default.xex at its root.')
+                elif read('default.xex', MAX_UNPACKED)[:4] != b'XEX2':
+                    problems.append('default.xex isn\'t an Xbox 360 executable (XEX2).')
+            elif fmt == 'plugin':
+                for need in ('plugin.json', 'plugin.dll'):
+                    if need not in files:
+                        problems.append('A plugin package needs %s at its root.' % need)
+                if 'plugin.dll' in files and read('plugin.dll', MAX_UNPACKED)[:2] != b'MZ':
+                    problems.append('plugin.dll isn\'t a .NET assembly.')
+                if 'plugin.json' in files:
+                    problems += check_plugin_json(read('plugin.json', MAX_MANIFEST), manifest_version, info)
+            elif fmt == 'shell':
+                dlls = [f for f in files if f.endswith('.dll')]
+                if len(files) != 1 or len(dlls) != 1 or '/' in dlls[0]:
+                    problems.append('A shell package holds one assembly, <id>.dll, and nothing else.')
+                else:
+                    rel = files[dlls[0]][0]
+                    shell_id = rel[:-4]
+                    if not ID.match(shell_id):
+                        problems.append('The shell\'s id (%s, from its file name) must be 1 to 40 lower-case letters, '
+                                        'digits, ".", "_" or "-".' % shell_id)
+                    elif read(dlls[0], MAX_UNPACKED)[:2] != b'MZ':
+                        problems.append('%s isn\'t a .NET assembly.' % rel)
+                    else:
+                        info['shellId'] = shell_id
+        except (ValueError, zipfile.BadZipFile, OSError, RuntimeError) as e:
+            problems.append('The package couldn\'t be read: %s.' % e)
+    return info, problems
+
+
+def check_plugin_json(data, manifest_version, info):
+    try:
+        p = json.loads(data.decode('utf-8-sig'))
+    except (UnicodeDecodeError, ValueError) as e:
+        return ['plugin.json isn\'t valid JSON: %s.' % e]
+    if not isinstance(p, dict):
+        return ['plugin.json must be a JSON object.']
+    problems = []
+    pid, assembly = p.get('id'), p.get('assembly')
+    if not isinstance(pid, str) or not ID.match(pid):
+        problems.append('plugin.json\'s "id" must be 1 to 40 lower-case letters, digits, ".", "_" or "-".')
+    else:
+        info['pluginId'] = pid
+    if not isinstance(assembly, str) or not ASSEMBLY.match(assembly):
+        problems.append('plugin.json needs "assembly", the plugin\'s assembly name, such as Someone.Retro.')
+    else:
+        info['assembly'] = assembly
+    if not isinstance(p.get('api'), int) or isinstance(p.get('api'), bool):
+        problems.append('plugin.json\'s "api" must be a whole number.')
+    if p.get('version') != manifest_version:
+        problems.append('plugin.json\'s "version" (%s) differs from the manifest\'s (%s).' % (p.get('version'),
+                                                                                           manifest_version))
+    return problems
+
+
+def install_folder(repo_name, taken):
+    """An xex app's folder under Apps: the repository's name made fit for the console, unique among the listed."""
+    base = ''.join(c if c not in FATX_BAD else '_' for c in repo_name).strip(' .')[:FATX_MAX] or 'app'
+    name, n = base, 2
+    while name.lower() in taken:
+        suffix = '-%d' % n
+        name = base[:FATX_MAX - len(suffix)] + suffix
+        n += 1
+    return name

@@ -1,0 +1,17 @@
+name: Remove my app
+description: Take your repository off the store.
+title: "Remove my app"
+labels: [remove]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The repository's owner, whoever published its latest release, or whoever registered it can take it off the
+        store. Consoles that installed it keep it.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: owner/name, or its GitHub address.
+    validations:
+      required: true

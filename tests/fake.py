@@ -1,0 +1,128 @@
+"""A GitHub of a few repositories, in memory, answering as store.github.Api does."""
+import hashlib
+import io
+import json
+import zipfile
+
+from store.github import GitHubError
+
+PNG_128 = b'\x89PNG\r\n\x1a\n' + b'\x00\x00\x00\x0dIHDR' + (128).to_bytes(4, 'big') * 2 + b'\x08\x06\x00\x00\x00' + \
+    b'\x00' * 32
+
+
+def zip_of(files):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+    return b.getvalue()
+
+
+def xex_package():
+    return zip_of({'default.xex': b'XEX2' + b'\x00' * 60, 'Data/readme.txt': b'hi'})
+
+
+def plugin_package(pid='starfall', version='1.0.0', assembly='Someone.Starfall'):
+    meta = {'id': pid, 'name': pid, 'version': version, 'api': 1, 'assembly': assembly}
+    return zip_of({'%s/plugin.json' % pid: json.dumps(meta), '%s/plugin.dll' % pid: b'MZ' + b'\x00' * 60,
+                   '%s/Assets/icon.png' % pid: PNG_128})
+
+
+def shell_package(sid='glass'):
+    return zip_of({'%s.dll' % sid: b'MZ' + b'\x00' * 60})
+
+
+class FakeGitHub:
+    def __init__(self):
+        self.repos = {}        # id -> repo
+        self.releases = {}     # repo id -> latest release
+        self.files = {}        # url -> bytes
+        self.users = {}        # login -> user
+        self.calls = []
+        self.downloads = []
+        self.next_id = 1000
+
+    def add_repo(self, full_name, repo_id=None):
+        owner, name = full_name.split('/')
+        repo_id = repo_id or self.new_id()
+        self.repos[repo_id] = {'id': repo_id, 'full_name': full_name, 'name': name, 'private': False,
+                               'archived': False, 'disabled': False, 'fork': False,
+                               'html_url': 'https://github.com/' + full_name,
+                               'owner': {'login': owner, 'id': self.new_id()}}
+        self.users.setdefault(owner, {'login': owner, 'created_at': '2020-01-01T00:00:00Z'})
+        return repo_id
+
+    def new_id(self):
+        self.next_id += 1
+        return self.next_id
+
+    def release(self, repo_id, tag, manifest, assets, author=None):
+        """Publishes a release with silverdash-app.json (manifest, a dict, or bytes) and assets (name -> bytes)."""
+        repo = self.repos[repo_id]
+        rid = self.new_id()
+        base = 'https://github.com/%s/releases/download/%s/' % (repo['full_name'], tag)
+        files = dict(assets)
+        if manifest is not None:
+            files['silverdash-app.json'] = manifest if isinstance(manifest, bytes) else json.dumps(manifest).encode()
+        rel = {'id': rid, 'tag_name': tag, 'html_url': repo['html_url'] + '/releases/tag/' + tag,
+               'published_at': '2026-12-12T18:00:00Z', 'author': {'login': author or repo['owner']['login']},
+               'assets': []}
+        for name, data in files.items():
+            url = base + name
+            self.files[url] = data
+            rel['assets'].append({'id': self.new_id(), 'name': name, 'size': len(data), 'state': 'uploaded',
+                                  'updated_at': '2026-12-12T18:00:00Z', 'browser_download_url': url})
+        self.releases[repo_id] = rel
+        return rel
+
+    # The Api's methods.
+    def get(self, path, etag=None):
+        self.calls.append(path)
+        data = self._answer(path)
+        tag = '"%s"' % hashlib.sha1(json.dumps(data, sort_keys=True).encode()).hexdigest()
+        if etag == tag:
+            return None, etag
+        return json.loads(json.dumps(data)), tag
+
+    def _answer(self, path):
+        parts = path.strip('/').split('/')
+        by_name = {r['full_name'].lower(): r for r in self.repos.values()}
+        if parts[0] == 'repositories':
+            repo = self.repos.get(int(parts[1]))
+        elif parts[0] == 'repos':
+            repo = by_name.get(('%s/%s' % (parts[1], parts[2])).lower())
+        elif parts[0] == 'users':
+            if parts[1] in self.users:
+                return self.users[parts[1]]
+            raise GitHubError(404, 'no user')
+        else:
+            raise GitHubError(404, 'unknown')
+        if repo is None:
+            raise GitHubError(404, 'not found')
+        if parts[-2:] == ['releases', 'latest']:
+            if repo['id'] not in self.releases:
+                raise GitHubError(404, 'no release')
+            return self.releases[repo['id']]
+        return repo
+
+    def read(self, url, limit):
+        data = self.files[url]
+        if len(data) > limit:
+            raise ValueError('larger than %d KB' % (limit >> 10))
+        return data
+
+    def download(self, url, dest, limit):
+        self.downloads.append(url)
+        data = self.files[url]
+        if len(data) > limit:
+            raise ValueError('too large')
+        with open(dest, 'wb') as f:
+            f.write(data)
+        return len(data), hashlib.sha256(data).hexdigest()
+
+
+def manifest(name='Starfall', category='games', fmt='plugin', package='app.zip', version='1.0.0', **more):
+    m = {'schema': 1, 'name': name, 'version': version, 'category': category, 'format': fmt, 'package': package,
+         'summary': 'A summary.'}
+    m.update(more)
+    return m

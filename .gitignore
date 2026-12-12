@@ -1,0 +1,4 @@
+/site/
+/.crawl-tmp/
+__pycache__/
+*.pyc

@@ -1,0 +1,114 @@
+# Silverdash360 store
+
+Homebrew for [Silverdash360](https://github.com/Digiex/Silverdash360): apps, games, plugins and dashboard shells,
+straight from their developers' GitHub releases.
+
+The store doesn't host apps and nobody approves them. A developer registers a repository once, and from then on
+every release the repository publishes is checked and listed by the store's workflow, within half an hour. The
+store publishes what it found as one file, `index.json`, on GitHub Pages. Silverdash reads that file, and downloads
+apps from the releases themselves.
+
+## Listing your app
+
+1. **Publish a release** with two assets:
+   - `silverdash-app.json`, the manifest: name, version, category, format, a summary, and optionally an icon,
+     screenshots and a description;
+   - your package, a zip.
+
+   [FORMAT.md](FORMAT.md) describes both. There are four categories, `apps`, `games`, `plugins` and `shells`, and
+   three formats:
+   - `xex`: an app that runs on its own (`default.xex` and its files);
+   - `plugin`: a Silverdash plugin, which runs inside Silverdash;
+   - `shell`: a Silverdash dashboard shell.
+
+   Apps and games can be either an `xex` or a `plugin`.
+2. **Open an "Add my app" issue** here, naming your repository. The store's workflow checks the request and the
+   release, answers on the issue and closes it, usually within a couple of minutes. It needs:
+   - you to own the repository, or to have published its latest release;
+   - your GitHub account to be at least 30 days old;
+   - the latest release to pass every check in [FORMAT.md](FORMAT.md).
+
+   If something fails, the answer says what. Fix it, publish a new release and reopen the issue.
+
+That's all. **Updates need nothing more:** publish a release and the store picks it up. If a release fails a check,
+the store keeps your last good release listed and says what failed on its
+[status page](https://digiex.github.io/Silverdash360-Store/status.json).
+
+To take your app off the store, open a "Remove my app" issue.
+
+### Built from source
+
+The store marks an app "built from source" when its package has a GitHub build provenance attestation from the app's
+own repository. That proves the release's zip came from that repository's workflow, not from someone's PC. Add this
+to the workflow that builds your release:
+
+```yaml
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+steps:
+  # ... build the package ...
+  - uses: actions/attest-build-provenance@v2
+    with:
+      subject-path: MyApp-1.0.0.zip
+```
+
+### The rules
+
+- Only list what you may distribute. Nothing taken from Microsoft's software, art or sounds.
+- Nothing that harms consoles or their owners' data, or hides what it does.
+
+Apps run with the console's full access: Silverdash can't sandbox them. The store checks a package's shape, not
+what its code does. Silverdash's store page is to show who published each app and whether it was built from source,
+and to refuse a download whose hash differs from the one the store recorded. To report an app, open a "Report an app" issue. The
+store's owner can take any repository, release or account off the store (`blocklist.json`).
+
+## How it works
+
+| Part | What it does |
+|---|---|
+| `apps.json` | The registered repositories, in registration order. Only the registration workflow changes it. |
+| `blocklist.json` | Repositories (`owner/name` or GitHub's number for them), accounts, and releases taken off the store. |
+| `reserved.json` | More plugin and shell ids, and assembly name prefixes, kept from everyone. |
+| `store/crawl.py` | Checks each registered repository's latest release and writes the site: `index.json`, `status.json`, `index.html`. |
+| `store/register.py` | Handles "Add my app" and "Remove my app" issues. |
+| `store/checks.py` | The manifest, package and picture checks. |
+| `.github/workflows/crawl.yml` | Builds the store every 30 minutes, when registration asks, and when the lists change, and publishes it on the `gh-pages` branch. |
+| `.github/workflows/register.yml` | Runs registration on new and reopened issues with the `register` or `remove` label. |
+
+Some details:
+- **Requests cost no rate limit when nothing changed.** The crawler asks GitHub with the last answer's ETag, so an
+  unchanged repository or release comes back as 304, which isn't counted. A package is downloaded once per asset, to
+  take its hash and check it; `cache.json` on the site remembers what was found.
+- **The site changes only with what's listed.** A run that finds nothing new publishes nothing. The `gh-pages`
+  branch is one commit, replaced each time.
+- **Issues are untrusted text.** The workflows pass an issue's author and body to Python through the environment,
+  never into a shell command.
+- **Names are first come, first served.** Plugin ids, plugin assembly names, shell ids and `Apps` folders are shared by
+  everything on a console, so each belongs to the first repository registered with it (FORMAT.md).
+
+## Running the store
+
+Once, after creating the repository on GitHub:
+1. **Labels:** create `register`, `remove` and `report`. The issue forms add them, but only labels that exist.
+2. **Pages:** after the first build has made the `gh-pages` branch, set Settings → Pages → Source to "Deploy from a
+   branch", `gh-pages`, `/ (root)`.
+3. **Actions:** under Settings → Actions → General, allow workflows read and write permissions. If `main` is
+   protected, let GitHub Actions push to it: the registration workflow commits `apps.json` there.
+
+To take something off the store, add it to `blocklist.json` and push. The next build drops it.
+
+To work on the store:
+
+```sh
+python -m unittest discover -s tests -t .      # the checks, crawler and registration against a fake GitHub
+GITHUB_TOKEN=... python -m store.crawl --site site
+```
+
+It needs Python 3.10 or later and nothing else.
+
+## License
+
+The store's code, workflows and documentation are under the PolyForm Noncommercial License 1.0.0
+([LICENSE.md](LICENSE.md)). The apps it lists are their developers', under their own licenses.

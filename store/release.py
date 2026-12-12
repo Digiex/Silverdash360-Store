@@ -1,0 +1,176 @@
+"""Checks one repository's latest release and makes its index entry. The crawler and registration both use it."""
+import os
+import shutil
+import subprocess
+import tempfile
+
+from . import checks
+
+# Ids Silverdash uses itself: the built-in shell and the sections plugins' shelves can't take.
+BUILT_IN_IDS = ('hub', 'home', 'games', 'apps', 'media', 'me', 'settings', 'shells', 'plugins')
+RESERVED_ASSEMBLY_PREFIXES = ('System', 'Microsoft', 'Avalonia', 'Adk360', 'Silverdash360', 'SkiaSharp',
+                              'HarfBuzzSharp', 'mscorlib', 'netstandard', 'WindowsBase')
+
+
+def asset_key(a):
+    return '%s:%s:%s' % (a['id'], a.get('updated_at'), a['size'])
+
+
+def attested(path, repo):
+    """True when gh verifies a build provenance attestation for the file from repo's own workflows."""
+    gh = shutil.which('gh')
+    if not gh:
+        return False
+    try:
+        r = subprocess.run([gh, 'attestation', 'verify', path, '--repo', repo], capture_output=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return r.returncode == 0
+
+
+class Claims:
+    """Names shared by everything on a console, each owned by one repository (FORMAT.md, "first come")."""
+
+    def __init__(self, extra_ids=(), extra_prefixes=()):
+        self.owner = {}
+        self.ids = set(BUILT_IN_IDS) | set(extra_ids)
+        self.prefixes = tuple(RESERVED_ASSEMBLY_PREFIXES) + tuple(extra_prefixes)
+
+    def conflicts(self, entry, repo_id, names):
+        """Problems if entry takes a name another repository owns. names: repoId -> repository name, for messages."""
+        problems = []
+        for kind, key in self.keys(entry):
+            what = {'plugin': 'plugin id', 'assembly': 'assembly name', 'shell': 'shell id', 'folder': 'Apps folder'}[kind]
+            if kind in ('plugin', 'shell') and key in self.ids:
+                problems.append('The %s %s is Silverdash\'s own.' % (what, key))
+            elif kind == 'assembly' and any(key == p.lower() or key.startswith(p.lower() + '.')
+                                            for p in self.prefixes):
+                problems.append('The assembly name %s starts with a name the console\'s own assemblies use.'
+                                % entry.get('assembly'))
+            elif self.owner.get((kind, key), repo_id) != repo_id:
+                other = self.owner[(kind, key)]
+                problems.append('The %s %s belongs to %s, listed before it.' % (what, key, names.get(other, other)))
+        return problems
+
+    def take(self, entry, repo_id):
+        for k in self.keys(entry):
+            self.owner.setdefault(k, repo_id)
+
+    @staticmethod
+    def keys(entry):
+        # A plugin id and a shell id can't be the same, as both name things on the same console's lists of ids.
+        out = []
+        if entry.get('pluginId'):
+            out.append(('plugin', entry['pluginId'].lower()))
+        if entry.get('assembly'):
+            out.append(('assembly', entry['assembly'].lower()))
+        if entry.get('shellId'):
+            out.append(('shell', entry['shellId'].lower()))
+        if entry.get('format') == 'xex' and entry.get('install'):
+            out.append(('folder', entry['install'].split('/', 1)[1].lower()))
+        return out
+
+
+def check(api, repo, release, cache, workdir=None):
+    """repo and release as the API gives them -> (entry without its install folder, problems). cache['assets'] keeps
+    what was learnt from each asset, by id, time and size, so a release is downloaded once."""
+    problems = []
+    assets = {a['name']: a for a in release.get('assets', []) if a.get('state', 'uploaded') == 'uploaded'}
+    if checks.MANIFEST not in assets:
+        return None, ['The latest release (%s) has no %s asset.' % (release.get('tag_name'), checks.MANIFEST)]
+    try:
+        data = api.read(assets[checks.MANIFEST]['browser_download_url'], checks.MAX_MANIFEST)
+    except Exception as e:  # noqa: BLE001 - any failure is the developer's to see
+        return None, ['%s couldn\'t be downloaded: %s.' % (checks.MANIFEST, e)]
+    m, problems = checks.check_manifest(data, assets)
+    if m is None:
+        return None, problems
+    entry = {
+        'id': repo['full_name'],
+        'repoId': repo['id'],
+        'name': m['name'],
+        'version': m['version'],
+        'category': m['category'],
+        'format': m['format'],
+        'summary': m['summary'],
+        'author': repo['owner']['login'],
+        'source': repo['html_url'],
+        'release': release['id'],
+        'releaseUrl': release['html_url'],
+        'published': release.get('published_at'),
+    }
+    for key in ('description', 'minSilverdash', 'license', 'homepage'):
+        if m.get(key):
+            entry[key] = m[key]
+
+    store = cache.setdefault('assets', {})
+    if m['package'] and not problems:
+        a = assets[m['package']]
+        facts = store.get(asset_key(a))
+        if facts is None or facts.get('format') != m['format'] or facts.get('version') != m['version']:
+            facts = package_facts(api, repo, a, m, workdir)
+            store[asset_key(a)] = facts
+        problems += facts['problems']
+        entry['package'] = {'url': a['browser_download_url'], 'size': facts.get('size'),
+                            'unpacked': facts.get('unpacked'), 'sha256': facts.get('sha256')}
+        entry['attested'] = bool(facts.get('attested'))
+        for key in ('pluginId', 'assembly', 'shellId'):
+            if facts.get(key):
+                entry[key] = facts[key]
+
+    pictures = ([(m['icon'], 'The icon', True, checks.MAX_ICON, True)] if m.get('icon') else []) + \
+        [(s, 'The screenshot %s' % s, False, checks.MAX_SCREENSHOT, False) for s in m['screenshots']]
+    for name, what, png_only, limit, square in pictures:
+        a = assets[name]
+        key = asset_key(a)
+        if key not in store:
+            try:
+                data = api.read(a['browser_download_url'], limit)
+                store[key] = {'problems': [p for p in [checks.picture_problem(data, what, png_only, limit, square)]
+                                           if p]}
+            except ValueError:
+                store[key] = {'problems': ['%s is larger than %d MB.' % (what, limit >> 20)]}
+            except Exception as e:  # noqa: BLE001
+                return entry, problems + ['%s couldn\'t be downloaded: %s.' % (what, e)]
+        problems += store[key]['problems']
+    if m.get('icon'):
+        entry['icon'] = assets[m['icon']]['browser_download_url']
+    if m['screenshots']:
+        entry['screenshots'] = [assets[s]['browser_download_url'] for s in m['screenshots']]
+    return entry, problems
+
+
+def package_facts(api, repo, asset, manifest, workdir):
+    facts = {'format': manifest['format'], 'version': manifest['version'], 'problems': []}
+    if asset['size'] > checks.MAX_UNPACKED:
+        facts['problems'].append('The package is larger than 1 GB.')
+        return facts
+    folder = tempfile.mkdtemp(dir=workdir)
+    path = os.path.join(folder, 'package.zip')
+    try:
+        try:
+            facts['size'], facts['sha256'] = api.download(asset['browser_download_url'], path, checks.MAX_UNPACKED)
+        except Exception as e:  # noqa: BLE001
+            facts['problems'].append('The package couldn\'t be downloaded: %s.' % e)
+            return facts
+        info, problems = checks.check_package(path, manifest['format'], manifest['version'])
+        facts.update(info)
+        facts['problems'] += problems
+        facts['attested'] = not problems and attested(path, repo['full_name'])
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    return facts
+
+
+def place(entry, repo_name, folders, previous_install=None):
+    """Sets entry['install']. An xex app keeps the folder it had; a new one gets a free one (folders: taken, lower)."""
+    if entry['format'] == 'plugin':
+        entry['install'] = 'Plugins/' + entry.get('pluginId', '')
+    elif entry['format'] == 'shell':
+        entry['install'] = 'Shells/%s.dll' % entry.get('shellId', '')
+    else:
+        if previous_install and previous_install.startswith('Apps/') and \
+                previous_install[5:].lower() not in folders:
+            entry['install'] = previous_install
+        else:
+            entry['install'] = 'Apps/' + checks.install_folder(repo_name, folders)
