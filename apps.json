@@ -1,5 +1,12 @@
 {
  "schema": 1,
- "apps": [],
+ "apps": [
+  {
+   "repoId": 1494331033,
+   "repo": "jessenic/Silverdash-Starfall",
+   "registeredBy": "jessenic",
+   "registered": "2026-12-12T20:26:34Z"
+  }
+ ],
  "optedOut": []
 }
