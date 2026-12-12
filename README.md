@@ -46,8 +46,13 @@ catalogue's listing off the store too, and it stays off unless you register it a
 ### Built from source
 
 The store marks an app "built from source" when its package has a GitHub build provenance attestation from the app's
-own repository. That proves the release's zip came from that repository's workflow, not from someone's PC. Add this
-to the workflow that builds your release:
+own repository. That proves the release's zip came from that repository's workflow, not from someone's PC.
+
+**An app made with the Xbox 360 Homebrew App Development Kit** has it all: `dotnet new xbox360app` makes the
+manifest and a release workflow, and pushing a tag builds, attests and publishes a release
+([the kit's store page](https://digiex.github.io/Xbox360ADK/store/)).
+
+Otherwise, add this to the workflow that builds your release:
 
 ```yaml
 permissions:
