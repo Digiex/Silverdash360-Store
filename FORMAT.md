@@ -165,8 +165,9 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`release`** is the release's number, for an app listed from its own releases.
 - **An update** is a different `package.sha256`: Silverdash compares that. A feed's item (the `files` format, below)
   has no hash: for it, an update is a different `version` or package `url`.
-- **`install`** is where it goes, from the folder Silverdash runs from: `Apps/<folder>`, `Plugins/<id>` or
-  `Shells/<id>.dll`.
+- **`install`** is where it goes. `Apps/<folder>` is a folder on the drive the player picks: an app goes in that
+  drive's `Apps\<folder>` and a game (`category` `games`) in its `Games\<folder>`, where Silverdash lists them.
+  `Plugins/<id>` and `Shells/<id>.dll` are in the folder Silverdash runs from.
 - **`package.sha256`** is the package's hash, taken by the store when it checked the package. Silverdash refuses a download
   whose hash differs.
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
@@ -182,6 +183,11 @@ later release fails one, the app keeps its last good release in the index, and `
   section with `section` in `sources.json`.
 - `pluginId` and `assembly` (the plugin format) or `shellId` (shells) are there for those formats only, as are the
   optional fields the manifest gave.
+
+**What Silverdash keeps.** When it installs or updates an app, Silverdash saves the app's entry from the index, as it
+was, in the app's folder as `silverdash-store.json`, with `installed`, the time, added. That's how it knows the version
+installed on any drive, and compares it with the index for updates. It finds an app it installed by `repoId`, then
+`id`. An update's files replace the old ones and leave the rest of the folder (an emulator's saves, say) as it is.
 
 `status.json` has an entry for every registered repository and every catalogue and feed entry: whether it is listed,
 the release it was last checked at, and the problems found, if any. Its `catalogues` say how each catalogue and feed
