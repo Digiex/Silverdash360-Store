@@ -1,0 +1,1460 @@
+{
+ "schema": 1,
+ "generated": "2026-12-14T00:45:30Z",
+ "catalogues": [
+  {
+   "id": "homebrew-app-catalogue",
+   "name": "Homebrew App Catalogue",
+   "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json",
+   "problems": [],
+   "serial": 8
+  },
+  {
+   "id": "consolemods",
+   "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+   "url": "https://consolemods.org/wiki/images/0/0a/ConsoleModsRepo.ini",
+   "problems": [
+    "games: The section [quadcarnage] is there twice; the first is taken."
+   ]
+  }
+ ],
+ "repos": [
+  {
+   "repoId": 1494331033,
+   "repo": "jessenic/Silverdash-Starfall",
+   "listed": true,
+   "problems": [],
+   "release": 479809757,
+   "tag": "v1.0.0",
+   "checked": "2026-12-12T20:26:51Z"
+  },
+  {
+   "repoId": 1494359811,
+   "repo": "jessenic/Adk360-StoreTest",
+   "listed": true,
+   "problems": [],
+   "release": 479843273,
+   "tag": "v1.0.0",
+   "checked": "2026-12-12T21:16:36Z"
+  },
+  {
+   "repoId": 1432843927,
+   "repo": "xenosworks/swanstation-xenon",
+   "via": "homebrew-app-catalogue",
+   "catalogueId": "swanstation",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T20:15:15Z"
+  },
+  {
+   "repoId": 1413587636,
+   "repo": "dougieprishpreed/balatro360",
+   "via": "homebrew-app-catalogue",
+   "catalogueId": "balatro360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T20:15:15Z"
+  },
+  {
+   "repoId": 1416086285,
+   "repo": "xenosworks/dusklight-xenon",
+   "via": "homebrew-app-catalogue",
+   "catalogueId": "dusklight",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T20:15:15Z"
+  },
+  {
+   "repoId": 1430229589,
+   "repo": "xenosworks/starship-xenon",
+   "via": "homebrew-app-catalogue",
+   "catalogueId": "starship",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T20:15:15Z"
+  },
+  {
+   "repoId": 1413112524,
+   "repo": "dougieprishpreed/ctr360",
+   "via": "homebrew-app-catalogue",
+   "catalogueId": "ctr360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T20:15:15Z"
+  },
+  {
+   "repoId": 1432704293,
+   "repo": "xenosworks/homebrew-app-store",
+   "via": "homebrew-app-catalogue",
+   "catalogueId": "homebrew-app-store",
+   "listed": false,
+   "problems": [
+    "Its package couldn't be downloaded (HTTP Error 404: Not Found); tried again next time."
+   ],
+   "checked": "2026-12-12T20:15:15Z"
+  },
+  {
+   "repoId": -183282463313311,
+   "repo": "consolemods.org/apps/dashlaunch",
+   "via": "consolemods",
+   "catalogueId": "apps/dashlaunch",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -241889439680481,
+   "repo": "consolemods.org/apps/dashlaunchbu",
+   "via": "consolemods",
+   "catalogueId": "apps/dashlaunchbu",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -150837323596222,
+   "repo": "consolemods.org/apps/fakeanim",
+   "via": "consolemods",
+   "catalogueId": "apps/fakeanim",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -76579910257703,
+   "repo": "consolemods.org/apps/ffplay",
+   "via": "consolemods",
+   "catalogueId": "apps/ffplay",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -123868894345750,
+   "repo": "consolemods.org/apps/lightshow",
+   "via": "consolemods",
+   "catalogueId": "apps/lightshow",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -257907765042504,
+   "repo": "consolemods.org/apps/gamepad36ster",
+   "via": "consolemods",
+   "catalogueId": "apps/gamepad36ster",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -278143565837752,
+   "repo": "consolemods.org/apps/godunlcocker",
+   "via": "consolemods",
+   "catalogueId": "apps/godunlcocker",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -207648775961272,
+   "repo": "consolemods.org/apps/hddcompatfixer",
+   "via": "consolemods",
+   "catalogueId": "apps/hddcompatfixer",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -235085094576964,
+   "repo": "consolemods.org/apps/milkytracker",
+   "via": "consolemods",
+   "catalogueId": "apps/milkytracker",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -181564583999513,
+   "repo": "consolemods.org/apps/nxe2god",
+   "via": "consolemods",
+   "catalogueId": "apps/nxe2god",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -121326675017645,
+   "repo": "consolemods.org/apps/parentalcontrolremover",
+   "via": "consolemods",
+   "catalogueId": "apps/parentalcontrolremover",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -93164967276769,
+   "repo": "consolemods.org/apps/simple360nandflasher",
+   "via": "consolemods",
+   "catalogueId": "apps/simple360nandflasher",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -113512357275005,
+   "repo": "consolemods.org/apps/xdon",
+   "via": "consolemods",
+   "catalogueId": "apps/xdon",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -3763125857397,
+   "repo": "consolemods.org/apps/timefixer",
+   "via": "consolemods",
+   "catalogueId": "apps/timefixer",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -8154395278284,
+   "repo": "consolemods.org/apps/xelllaunch",
+   "via": "consolemods",
+   "catalogueId": "apps/xelllaunch",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -163803421029504,
+   "repo": "consolemods.org/apps/xelllaunch2",
+   "via": "consolemods",
+   "catalogueId": "apps/xelllaunch2",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -174051839242228,
+   "repo": "consolemods.org/apps/xelllaunch2dev",
+   "via": "consolemods",
+   "catalogueId": "apps/xelllaunch2dev",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -197004185596449,
+   "repo": "consolemods.org/apps/xenondumper",
+   "via": "consolemods",
+   "catalogueId": "apps/xenondumper",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -160757477873135,
+   "repo": "consolemods.org/apps/xm360",
+   "via": "consolemods",
+   "catalogueId": "apps/xm360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -168314962173729,
+   "repo": "consolemods.org/apps/xna40offline",
+   "via": "consolemods",
+   "catalogueId": "apps/xna40offline",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -84871389071989,
+   "repo": "consolemods.org/apps/xpgchameleon",
+   "via": "consolemods",
+   "catalogueId": "apps/xpgchameleon",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": 1187517710,
+   "repo": "XenonWojtan/360sweeper",
+   "via": "consolemods",
+   "catalogueId": "games/360sweeper",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -249392660227466,
+   "repo": "consolemods.org/games/alittlemoreintensesnake",
+   "via": "consolemods",
+   "catalogueId": "games/alittlemoreintensesnake",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -111404992384864,
+   "repo": "consolemods.org/games/anarch360",
+   "via": "consolemods",
+   "catalogueId": "games/anarch360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -218493697484919,
+   "repo": "consolemods.org/games/bor",
+   "via": "consolemods",
+   "catalogueId": "games/bor",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -128080499682775,
+   "repo": "consolemods.org/games/clawmachine",
+   "via": "consolemods",
+   "catalogueId": "games/clawmachine",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -23781314198628,
+   "repo": "consolemods.org/games/clonehero",
+   "via": "consolemods",
+   "catalogueId": "games/clonehero",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -186807253609920,
+   "repo": "consolemods.org/games/exult360",
+   "via": "consolemods",
+   "catalogueId": "games/exult360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -211106908602225,
+   "repo": "consolemods.org/games/exult360-fr",
+   "via": "consolemods",
+   "catalogueId": "games/exult360-fr",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -98764936433688,
+   "repo": "consolemods.org/games/flappybird",
+   "via": "consolemods",
+   "catalogueId": "games/flappybird",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -59385549614071,
+   "repo": "consolemods.org/games/quadcarnage",
+   "via": "consolemods",
+   "catalogueId": "games/quadcarnage",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -128484002907602,
+   "repo": "consolemods.org/games/wowjay",
+   "via": "consolemods",
+   "catalogueId": "games/wowjay",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -273983915957618,
+   "repo": "consolemods.org/games/nestbound",
+   "via": "consolemods",
+   "catalogueId": "games/nestbound",
+   "listed": false,
+   "problems": [
+    "Its file address (https://consolemods.org/wiki/File:NestBoud.7z) is a web page, not a file."
+   ],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -153296022855362,
+   "repo": "consolemods.org/games/fursanalaqsa",
+   "via": "consolemods",
+   "catalogueId": "games/fursanalaqsa",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -132638211838753,
+   "repo": "consolemods.org/games/openbor360",
+   "via": "consolemods",
+   "catalogueId": "games/openbor360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -280632654189981,
+   "repo": "consolemods.org/games/openjazz360",
+   "via": "consolemods",
+   "catalogueId": "games/openjazz360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -103975667739153,
+   "repo": "consolemods.org/games/pacmancolors",
+   "via": "consolemods",
+   "catalogueId": "games/pacmancolors",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -258367461329352,
+   "repo": "consolemods.org/games/paddlemeyhem",
+   "via": "consolemods",
+   "catalogueId": "games/paddlemeyhem",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -228978111881847,
+   "repo": "consolemods.org/games/quake3",
+   "via": "consolemods",
+   "catalogueId": "games/quake3",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -219377472194784,
+   "repo": "consolemods.org/games/raw360",
+   "via": "consolemods",
+   "catalogueId": "games/raw360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -4079399030588,
+   "repo": "consolemods.org/games/redpill",
+   "via": "consolemods",
+   "catalogueId": "games/redpill",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -63871602035123,
+   "repo": "consolemods.org/games/reminiscene360",
+   "via": "consolemods",
+   "catalogueId": "games/reminiscene360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -134749520088136,
+   "repo": "consolemods.org/games/rick360",
+   "via": "consolemods",
+   "catalogueId": "games/rick360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -264496682279877,
+   "repo": "consolemods.org/games/sdlquake",
+   "via": "consolemods",
+   "catalogueId": "games/sdlquake",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -34837103638306,
+   "repo": "consolemods.org/games/smw1804r3",
+   "via": "consolemods",
+   "catalogueId": "games/smw1804r3",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -112071108449036,
+   "repo": "consolemods.org/games/smw1804r2",
+   "via": "consolemods",
+   "catalogueId": "games/smw1804r2",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -135830946796919,
+   "repo": "consolemods.org/games/smw1804r1",
+   "via": "consolemods",
+   "catalogueId": "games/smw1804r1",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -24367101148909,
+   "repo": "consolemods.org/games/smw01beta",
+   "via": "consolemods",
+   "catalogueId": "games/smw01beta",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -186508310946493,
+   "repo": "consolemods.org/games/supramayrokratt",
+   "via": "consolemods",
+   "catalogueId": "games/supramayrokratt",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -184645417876936,
+   "repo": "consolemods.org/games/tank360",
+   "via": "consolemods",
+   "catalogueId": "games/tank360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -198084047055994,
+   "repo": "consolemods.org/games/xbermuda360",
+   "via": "consolemods",
+   "catalogueId": "games/xbermuda360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -170707823613033,
+   "repo": "consolemods.org/games/xboxinvaders",
+   "via": "consolemods",
+   "catalogueId": "games/xboxinvaders",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -81296683268055,
+   "repo": "consolemods.org/live/netflix",
+   "via": "consolemods",
+   "catalogueId": "live/netflix",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -13671990812789,
+   "repo": "consolemods.org/live/viper360demo",
+   "via": "consolemods",
+   "catalogueId": "live/viper360demo",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -171445037193364,
+   "repo": "consolemods.org/live/xdon",
+   "via": "consolemods",
+   "catalogueId": "live/xdon",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -88746077197201,
+   "repo": "consolemods.org/live/xnatu",
+   "via": "consolemods",
+   "catalogueId": "live/xnatu",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:47:35Z"
+  },
+  {
+   "repoId": -160505646922410,
+   "repo": "consolemods.org/live/xnaofflinedemo",
+   "via": "consolemods",
+   "catalogueId": "live/xnaofflinedemo",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -102846037399286,
+   "repo": "consolemods.org/live/xexmenu11demo",
+   "via": "consolemods",
+   "catalogueId": "live/xexmenu11demo",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -15698829213511,
+   "repo": "consolemods.org/live/xelllaunch",
+   "via": "consolemods",
+   "catalogueId": "live/xelllaunch",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -3429549637443,
+   "repo": "consolemods.org/live/xexdashdemo",
+   "via": "consolemods",
+   "catalogueId": "live/xexdashdemo",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -94297051744359,
+   "repo": "consolemods.org/emulators/retroarch",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarch",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -65382676222197,
+   "repo": "consolemods.org/emulators/retroarch360v3",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarch360v3",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -15049070146657,
+   "repo": "consolemods.org/emulators/3d0x",
+   "via": "consolemods",
+   "catalogueId": "emulators/3d0x",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -115511877608436,
+   "repo": "consolemods.org/emulators/amiga360",
+   "via": "consolemods",
+   "catalogueId": "emulators/amiga360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -5827575489205,
+   "repo": "consolemods.org/emulators/amiga360rf",
+   "via": "consolemods",
+   "catalogueId": "emulators/amiga360rf",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -52011937551799,
+   "repo": "consolemods.org/emulators/cpx3",
+   "via": "consolemods",
+   "catalogueId": "emulators/cpx3",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -236818358318369,
+   "repo": "consolemods.org/emulators/dosxbox360",
+   "via": "consolemods",
+   "catalogueId": "emulators/dosxbox360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -227587145510907,
+   "repo": "consolemods.org/emulators/dosbox",
+   "via": "consolemods",
+   "catalogueId": "emulators/dosbox",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -184555862793194,
+   "repo": "consolemods.org/emulators/xeboyadvance04",
+   "via": "consolemods",
+   "catalogueId": "emulators/xeboyadvance04",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -72805261956000,
+   "repo": "consolemods.org/emulators/vba360",
+   "via": "consolemods",
+   "catalogueId": "emulators/vba360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -58044691815605,
+   "repo": "consolemods.org/emulators/mame360",
+   "via": "consolemods",
+   "catalogueId": "emulators/mame360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -249017139185252,
+   "repo": "consolemods.org/emulators/fbneo",
+   "via": "consolemods",
+   "catalogueId": "emulators/fbneo",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -40004832518328,
+   "repo": "consolemods.org/emulators/fbneo2021",
+   "via": "consolemods",
+   "catalogueId": "emulators/fbneo2021",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -67497804709790,
+   "repo": "consolemods.org/emulators/fbanext",
+   "via": "consolemods",
+   "catalogueId": "emulators/fbanext",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -271352415386234,
+   "repo": "consolemods.org/emulators/dson360",
+   "via": "consolemods",
+   "catalogueId": "emulators/dson360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -269204888995537,
+   "repo": "consolemods.org/emulators/fce360",
+   "via": "consolemods",
+   "catalogueId": "emulators/fce360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -11071650993931,
+   "repo": "consolemods.org/emulators/pce360",
+   "via": "consolemods",
+   "catalogueId": "emulators/pce360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -241732470369625,
+   "repo": "consolemods.org/emulators/freepsx",
+   "via": "consolemods",
+   "catalogueId": "emulators/freepsx",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -246468931549926,
+   "repo": "consolemods.org/emulators/pcsxr-360",
+   "via": "consolemods",
+   "catalogueId": "emulators/pcsxr-360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -280883223023735,
+   "repo": "consolemods.org/emulators/genesis360",
+   "via": "consolemods",
+   "catalogueId": "emulators/genesis360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -159481929579582,
+   "repo": "consolemods.org/emulators/segagenesisplus",
+   "via": "consolemods",
+   "catalogueId": "emulators/segagenesisplus",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -34726723933974,
+   "repo": "consolemods.org/emulators/sms360",
+   "via": "consolemods",
+   "catalogueId": "emulators/sms360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -264789292192851,
+   "repo": "consolemods.org/emulators/snes360",
+   "via": "consolemods",
+   "catalogueId": "emulators/snes360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -160185307043871,
+   "repo": "consolemods.org/emulators/snes360patched",
+   "via": "consolemods",
+   "catalogueId": "emulators/snes360patched",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -245708379125618,
+   "repo": "consolemods.org/emulators/scummvm",
+   "via": "consolemods",
+   "catalogueId": "emulators/scummvm",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -193239334091114,
+   "repo": "consolemods.org/emulators/vecx-360",
+   "via": "consolemods",
+   "catalogueId": "emulators/vecx-360",
+   "listed": false,
+   "problems": [
+    "Its file address (\\n\\nSource: https://github.com/chemone/Vecx-360) isn't an https address."
+   ],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -29229796008141,
+   "repo": "consolemods.org/emulators/virtualjaguarx",
+   "via": "consolemods",
+   "catalogueId": "emulators/virtualjaguarx",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -130978785523135,
+   "repo": "consolemods.org/emulators/ppsspp",
+   "via": "consolemods",
+   "catalogueId": "emulators/ppsspp",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -228562009355079,
+   "repo": "consolemods.org/emulators/retroarchGameboyAdvance",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchGameboyAdvance",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -272243779804606,
+   "repo": "consolemods.org/emulators/retroarchMame2003",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchMame2003",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -131974812746115,
+   "repo": "consolemods.org/emulators/retroarchNeoGeoPocket",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchNeoGeoPocket",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -139692447733903,
+   "repo": "consolemods.org/emulators/retroarchNintendo_FCEUltra",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchNintendo_FCEUltra",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -29513821993182,
+   "repo": "consolemods.org/emulators/retroarchNintendo_Nestopia",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchNintendo_Nestopia",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -259433329986327,
+   "repo": "consolemods.org/emulators/retroarchNintendoVirtualBoy",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchNintendoVirtualBoy",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -6825468134013,
+   "repo": "consolemods.org/emulators/retroarchQuake",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchQuake",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -133853594726647,
+   "repo": "consolemods.org/emulators/retroarchSegaGenesis",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchSegaGenesis",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -163578600614291,
+   "repo": "consolemods.org/emulators/retroarchSuperNintendo",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchSuperNintendo",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -251661418594743,
+   "repo": "consolemods.org/emulators/retroarchTurboGrafx16",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchTurboGrafx16",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -114332577987837,
+   "repo": "consolemods.org/emulators/retroarchWonderswan",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchWonderswan",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -27761189902761,
+   "repo": "consolemods.org/emulators/retroarchCaveStoryEngine",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchCaveStoryEngine",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -191926410061604,
+   "repo": "consolemods.org/emulators/retroarchDoom",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchDoom",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -71630432662108,
+   "repo": "consolemods.org/emulators/retroarchFinalBurnAlpha",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchFinalBurnAlpha",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -76858497620423,
+   "repo": "consolemods.org/emulators/retroarchGameBoy",
+   "via": "consolemods",
+   "catalogueId": "emulators/retroarchGameBoy",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -95891152842086,
+   "repo": "consolemods.org/dashboards/emeralddash",
+   "via": "consolemods",
+   "catalogueId": "dashboards/emeralddash",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -102034496443222,
+   "repo": "consolemods.org/dashboards/freestyledash3fixed",
+   "via": "consolemods",
+   "catalogueId": "dashboards/freestyledash3fixed",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -73125742184217,
+   "repo": "consolemods.org/dashboards/freestyledash3",
+   "via": "consolemods",
+   "catalogueId": "dashboards/freestyledash3",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -253346476569110,
+   "repo": "consolemods.org/dashboards/freestyledash2",
+   "via": "consolemods",
+   "catalogueId": "dashboards/freestyledash2",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -2286892891948,
+   "repo": "consolemods.org/dashboards/ingenioux",
+   "via": "consolemods",
+   "catalogueId": "dashboards/ingenioux",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -111226036072042,
+   "repo": "consolemods.org/dashboards/retailblades",
+   "via": "consolemods",
+   "catalogueId": "dashboards/retailblades",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:47:35Z"
+  },
+  {
+   "repoId": -39218633066031,
+   "repo": "consolemods.org/dashboards/retailnxe",
+   "via": "consolemods",
+   "catalogueId": "dashboards/retailnxe",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:47:35Z"
+  },
+  {
+   "repoId": -131202816813695,
+   "repo": "consolemods.org/dashboards/retailkinect",
+   "via": "consolemods",
+   "catalogueId": "dashboards/retailkinect",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:47:35Z"
+  },
+  {
+   "repoId": -72885181967577,
+   "repo": "consolemods.org/dashboards/xexdash",
+   "via": "consolemods",
+   "catalogueId": "dashboards/xexdash",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -18740878930942,
+   "repo": "consolemods.org/dashboards/xexloader",
+   "via": "consolemods",
+   "catalogueId": "dashboards/xexloader",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -212994594063786,
+   "repo": "consolemods.org/dashboards/xexmenu11xex",
+   "via": "consolemods",
+   "catalogueId": "dashboards/xexmenu11xex",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -277688549500262,
+   "repo": "consolemods.org/dashboards/viper360",
+   "via": "consolemods",
+   "catalogueId": "dashboards/viper360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -167916842034843,
+   "repo": "consolemods.org/scripts/update",
+   "via": "consolemods",
+   "catalogueId": "scripts/update",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -33092579208030,
+   "repo": "consolemods.org/scripts/discripper",
+   "via": "consolemods",
+   "catalogueId": "scripts/discripper",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -88049704889665,
+   "repo": "consolemods.org/scripts/gameplaytimetracker",
+   "via": "consolemods",
+   "catalogueId": "scripts/gameplaytimetracker",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -170235310806837,
+   "repo": "consolemods.org/scripts/xefuspoofer",
+   "via": "consolemods",
+   "catalogueId": "scripts/xefuspoofer",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -11589780055947,
+   "repo": "consolemods.org/scripts/dbmanager",
+   "via": "consolemods",
+   "catalogueId": "scripts/dbmanager",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -143674582125762,
+   "repo": "consolemods.org/scripts/exportgameslist",
+   "via": "consolemods",
+   "catalogueId": "scripts/exportgameslist",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -159014650755469,
+   "repo": "consolemods.org/scripts/fixcloneddrive",
+   "via": "consolemods",
+   "catalogueId": "scripts/fixcloneddrive",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -218559857739585,
+   "repo": "consolemods.org/scripts/skindownloader",
+   "via": "consolemods",
+   "catalogueId": "scripts/skindownloader",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -179277953129730,
+   "repo": "consolemods.org/scripts/networkspeedcheck",
+   "via": "consolemods",
+   "catalogueId": "scripts/networkspeedcheck",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -200144138196240,
+   "repo": "consolemods.org/scripts/hltb",
+   "via": "consolemods",
+   "catalogueId": "scripts/hltb",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -262084332156583,
+   "repo": "consolemods.org/scripts/weather",
+   "via": "consolemods",
+   "catalogueId": "scripts/weather",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -216051875448031,
+   "repo": "consolemods.org/other/hacked_xefus",
+   "via": "consolemods",
+   "catalogueId": "other/hacked_xefus",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -28977307944897,
+   "repo": "consolemods.org/other/hacked_xefus_hud",
+   "via": "consolemods",
+   "catalogueId": "other/hacked_xefus_hud",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -69439617021913,
+   "repo": "consolemods.org/other/retail_xefus",
+   "via": "consolemods",
+   "catalogueId": "other/retail_xefus",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:47:35Z"
+  },
+  {
+   "repoId": -232829436704159,
+   "repo": "consolemods.org/other/connectx",
+   "via": "consolemods",
+   "catalogueId": "other/connectx",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -194193038226012,
+   "repo": "consolemods.org/other/debugger",
+   "via": "consolemods",
+   "catalogueId": "other/debugger",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -145927705633035,
+   "repo": "consolemods.org/other/hiddriver",
+   "via": "consolemods",
+   "catalogueId": "other/hiddriver",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -147637908555713,
+   "repo": "consolemods.org/other/hiddriverkbm",
+   "via": "consolemods",
+   "catalogueId": "other/hiddriverkbm",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -87483005573231,
+   "repo": "consolemods.org/other/hvp2",
+   "via": "consolemods",
+   "catalogueId": "other/hvp2",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -183580038379270,
+   "repo": "consolemods.org/other/mupen64",
+   "via": "consolemods",
+   "catalogueId": "other/mupen64",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -89565360966343,
+   "repo": "consolemods.org/other/nova",
+   "via": "consolemods",
+   "catalogueId": "other/nova",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -265218410880797,
+   "repo": "consolemods.org/other/netiso",
+   "via": "consolemods",
+   "catalogueId": "other/netiso",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -24718647860672,
+   "repo": "consolemods.org/other/nulldc",
+   "via": "consolemods",
+   "catalogueId": "other/nulldc",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -196549471188589,
+   "repo": "consolemods.org/other/repobrowserupdate",
+   "via": "consolemods",
+   "catalogueId": "other/repobrowserupdate",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -181536454504059,
+   "repo": "consolemods.org/other/repobrowser",
+   "via": "consolemods",
+   "catalogueId": "other/repobrowser",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -211439472929544,
+   "repo": "consolemods.org/other/sdlquake",
+   "via": "consolemods",
+   "catalogueId": "other/sdlquake",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -105223083404704,
+   "repo": "consolemods.org/other/snes9xgx",
+   "via": "consolemods",
+   "catalogueId": "other/snes9xgx",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -201574505434246,
+   "repo": "consolemods.org/other/smsplus",
+   "via": "consolemods",
+   "catalogueId": "other/smsplus",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -9964315954876,
+   "repo": "consolemods.org/other/tank360",
+   "via": "consolemods",
+   "catalogueId": "other/tank360",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -169831531303678,
+   "repo": "consolemods.org/other/ubuntu1010",
+   "via": "consolemods",
+   "catalogueId": "other/ubuntu1010",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -68447763406193,
+   "repo": "consolemods.org/other/usbdsecpatch",
+   "via": "consolemods",
+   "catalogueId": "other/usbdsecpatch",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -244131127942036,
+   "repo": "consolemods.org/other/dvdregionpatch",
+   "via": "consolemods",
+   "catalogueId": "other/dvdregionpatch",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -254965895208461,
+   "repo": "consolemods.org/other/xenu",
+   "via": "consolemods",
+   "catalogueId": "other/xenu",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -70410596154728,
+   "repo": "consolemods.org/other/xmplayer",
+   "via": "consolemods",
+   "catalogueId": "other/xmplayer",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -82885152895662,
+   "repo": "consolemods.org/other/xell",
+   "via": "consolemods",
+   "catalogueId": "other/xell",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  },
+  {
+   "repoId": -251408387940,
+   "repo": "consolemods.org/other/xell2",
+   "via": "consolemods",
+   "catalogueId": "other/xell2",
+   "listed": true,
+   "problems": [],
+   "checked": "2026-12-12T21:26:34Z"
+  }
+ ]
+}

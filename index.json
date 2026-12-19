@@ -1,0 +1,4590 @@
+{
+ "schema": 1,
+ "generated": "2026-12-14T00:45:30Z",
+ "sections": [
+  {
+   "id": "consolemods",
+   "name": "ConsoleMods.org Homebrew Store",
+   "credit": "Derf's Xbox 360 Homebrew Store, from ConsoleMods.org's wiki",
+   "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+  }
+ ],
+ "apps": [
+  {
+   "id": "jessenic/Silverdash-Starfall",
+   "repoId": 1494331033,
+   "name": "Starfall",
+   "version": "1.0.0",
+   "category": "games",
+   "format": "plugin",
+   "summary": "Catch the falling stars and dodge the rocks.",
+   "author": "jessenic",
+   "source": "https://github.com/jessenic/Silverdash-Starfall",
+   "release": 479809757,
+   "releaseUrl": "https://github.com/jessenic/Silverdash-Starfall/releases/tag/v1.0.0",
+   "published": "2026-12-12T20:25:49Z",
+   "description": "A small arcade game that plays inside Silverdash360. Move with the left stick or the d-pad, catch the stars and keep away from the rocks. Its page can have the game play itself.",
+   "minSilverdash": "1.0",
+   "license": "PolyForm-Noncommercial-1.0.0",
+   "homepage": "https://github.com/jessenic/Silverdash-Starfall",
+   "package": {
+    "url": "https://github.com/jessenic/Silverdash-Starfall/releases/download/v1.0.0/starfall-1.0.0.zip",
+    "size": 27416,
+    "unpacked": 56465,
+    "sha256": "885f5b934a28561eaf8eb989d006e227c37e6cbf12fc48aa6b77d5685ea63cf1"
+   },
+   "attested": false,
+   "pluginId": "starfall",
+   "assembly": "Jessenic.Starfall",
+   "icon": "https://github.com/jessenic/Silverdash-Starfall/releases/download/v1.0.0/icon.png",
+   "install": "Plugins/starfall"
+  },
+  {
+   "id": "jessenic/Adk360-StoreTest",
+   "repoId": 1494359811,
+   "name": "ADK Store Test",
+   "version": "1.0.0",
+   "category": "apps",
+   "format": "xex",
+   "summary": "A test app for the Silverdash360 store, made with dotnet new xbox360app.",
+   "author": "jessenic",
+   "source": "https://github.com/jessenic/Adk360-StoreTest",
+   "release": 479843273,
+   "releaseUrl": "https://github.com/jessenic/Adk360-StoreTest/releases/tag/v1.0.0",
+   "published": "2026-12-12T21:15:21Z",
+   "description": "HelloApp's tiles and controller, as the Xbox 360 Homebrew App Development Kit's template makes it. Its releases are built, attested and published by the template's workflow.",
+   "license": "PolyForm-Noncommercial-1.0.0",
+   "homepage": "https://github.com/jessenic/Adk360-StoreTest",
+   "launch": "default.xex",
+   "package": {
+    "url": "https://github.com/jessenic/Adk360-StoreTest/releases/download/v1.0.0/adk-store-test-1.0.0.zip",
+    "size": 18580134,
+    "unpacked": 47482347,
+    "sha256": "b7f425ead1319e1fae6b6ecb1022ff5c427ee4e84c028e56f71947ec0382f69a"
+   },
+   "attested": true,
+   "icon": "https://github.com/jessenic/Adk360-StoreTest/releases/download/v1.0.0/icon.png",
+   "install": "Apps/Adk360-StoreTest"
+  },
+  {
+   "id": "xenosworks/swanstation-xenon",
+   "repoId": 1432843927,
+   "name": "SwanStation",
+   "version": "0.1.2.0",
+   "category": "apps",
+   "format": "xex",
+   "summary": "A PlayStation emulator with a recompiler, playing your own disc images at full…",
+   "author": "xenosworks",
+   "source": "https://github.com/xenosworks/swanstation-xenon",
+   "install": "Apps/swanstation",
+   "launch": "swanstation.xex",
+   "package": {
+    "url": "https://github.com/xenosworks/swanstation-xenon/releases/download/xenon-0.1.2.0/swanstation-0.1.2.0.zip",
+    "size": 2202752,
+    "unpacked": 5032381,
+    "sha256": "9eae76effddb10a1c1b4c7e5f852b64018842b01eea7c00a3c31c993a51a0d25"
+   },
+   "attested": false,
+   "via": {
+    "id": "homebrew-app-catalogue",
+    "name": "Homebrew App Catalogue",
+    "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json"
+   },
+   "description": "A PlayStation emulator with a recompiler, playing your own disc images at full speed.\n\nWhat's new: Long sessions no longer run memory down: large freed blocks go back to the console.",
+   "needs": "A PS1 BIOS beside it, disc images in games\\",
+   "license": "GPL-3.0",
+   "releaseUrl": "https://github.com/xenosworks/swanstation-xenon/releases/tag/xenon-0.1.2.0",
+   "screenshots": [
+    "https://xenosworks.github.io/homebrew-app-catalogue/shots/swanstation.png"
+   ]
+  },
+  {
+   "id": "dougieprishpreed/balatro360",
+   "repoId": 1413587636,
+   "name": "Balatro360",
+   "version": "1.0.0.0",
+   "category": "games",
+   "format": "xex",
+   "summary": "The poker roguelike, run from your own copy of the PC game at 1280x720.",
+   "author": "dougieprishpreed",
+   "source": "https://github.com/dougieprishpreed/balatro360",
+   "install": "Apps/balatro360",
+   "launch": "default.xex",
+   "package": {
+    "url": "https://github.com/dougieprishpreed/balatro360/releases/download/v1.0.0/balatro360-1.0.0.0.zip",
+    "size": 2329666,
+    "unpacked": 5653126,
+    "sha256": "b938c69e389e63c1ef02cdc44186717ff396f912630b769b232d53fa628941d4"
+   },
+   "attested": false,
+   "via": {
+    "id": "homebrew-app-catalogue",
+    "name": "Homebrew App Catalogue",
+    "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json"
+   },
+   "description": "What's new: The first release.",
+   "needs": "Your Balatro.exe from Steam beside it",
+   "license": "MIT",
+   "releaseUrl": "https://github.com/dougieprishpreed/balatro360/releases/tag/v1.0.0",
+   "screenshots": [
+    "https://xenosworks.github.io/homebrew-app-catalogue/shots/balatro360.png"
+   ]
+  },
+  {
+   "id": "xenosworks/dusklight-xenon",
+   "repoId": 1416086285,
+   "name": "Dusklight",
+   "version": "0.1.2.0",
+   "category": "games",
+   "format": "xex",
+   "summary": "The PC port of a classic GameCube adventure, at 1280x720 with 4 samples of…",
+   "author": "xenosworks",
+   "source": "https://github.com/xenosworks/dusklight-xenon",
+   "install": "Apps/dusklight",
+   "launch": "dusklight.xex",
+   "package": {
+    "url": "https://github.com/xenosworks/dusklight-xenon/releases/download/xenon-0.1.2.0/dusklight-0.1.2.0.zip",
+    "size": 21383805,
+    "unpacked": 44488749,
+    "sha256": "8d74eacc232e3bb21ce7776e1d58eb4fccdb27cedff9ea1f55b40c38ca0a70cf"
+   },
+   "attested": false,
+   "via": {
+    "id": "homebrew-app-catalogue",
+    "name": "Homebrew App Catalogue",
+    "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json"
+   },
+   "description": "The PC port of a classic GameCube adventure, at 1280x720 with 4 samples of multisampling.\n\nWhat's new: Long play no longer runs memory down and closes the game, and each drawn object takes about a third less work.",
+   "needs": "Your GZ2E01 disc as dusklight.iso beside it",
+   "license": "CC0-1.0",
+   "releaseUrl": "https://github.com/xenosworks/dusklight-xenon/releases/tag/xenon-0.1.2.0",
+   "screenshots": [
+    "https://xenosworks.github.io/homebrew-app-catalogue/shots/dusklight.png"
+   ]
+  },
+  {
+   "id": "xenosworks/starship-xenon",
+   "repoId": 1430229589,
+   "name": "Starship",
+   "version": "0.2.1.0",
+   "category": "games",
+   "format": "xex",
+   "summary": "The PC port of a classic N64 space shooter, at 1280x720 and the game's own 30…",
+   "author": "xenosworks",
+   "source": "https://github.com/xenosworks/starship-xenon",
+   "install": "Apps/starship",
+   "launch": "starship.xex",
+   "package": {
+    "url": "https://github.com/xenosworks/starship-xenon/releases/download/xenon-0.2.1.0/starship-0.2.1.0.zip",
+    "size": 6793785,
+    "unpacked": 16628348,
+    "sha256": "b41c2d8ce53ad5d8386b47c5042114c8b14cc04d0ebd922fb4799c514244eed6"
+   },
+   "attested": false,
+   "via": {
+    "id": "homebrew-app-catalogue",
+    "name": "Homebrew App Catalogue",
+    "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json"
+   },
+   "description": "The PC port of a classic N64 space shooter, at 1280x720 and the game's own 30 fps.\n\nWhat's new: Long sessions no longer run memory down: large freed blocks go back to the console.",
+   "needs": "Your US 1.0 or 1.1 ROM beside it, once",
+   "license": "CC0-1.0",
+   "releaseUrl": "https://github.com/xenosworks/starship-xenon/releases/tag/xenon-0.2.1.0",
+   "screenshots": [
+    "https://xenosworks.github.io/homebrew-app-catalogue/shots/starship.png"
+   ]
+  },
+  {
+   "id": "dougieprishpreed/ctr360",
+   "repoId": 1413112524,
+   "name": "CTR360",
+   "version": "1.0.3.0",
+   "category": "games",
+   "format": "xex",
+   "summary": "The PC port of a classic PlayStation kart racer, at 1280x720 and up to 60 fps.",
+   "author": "dougieprishpreed",
+   "source": "https://github.com/dougieprishpreed/ctr360",
+   "install": "Apps/ctr360",
+   "launch": "default.xex",
+   "package": {
+    "url": "https://github.com/dougieprishpreed/ctr360/releases/download/v1.0.3/ctr360-1.0.3.0.zip",
+    "size": 1104285,
+    "unpacked": 2296563,
+    "sha256": "4b510db3cfc005af24a1a64c95cb5a524ae9075894a471f6d7a768814072d716"
+   },
+   "attested": false,
+   "via": {
+    "id": "homebrew-app-catalogue",
+    "name": "Homebrew App Catalogue",
+    "url": "https://xenosworks.github.io/homebrew-app-catalogue/catalogue.json"
+   },
+   "description": "What's new: In the store, which Back + Start returns to; makes ctr360.ini on its first start.",
+   "needs": "assets\\ctr-u.bin from the PC converter",
+   "license": "GPL-3.0",
+   "releaseUrl": "https://github.com/dougieprishpreed/ctr360/releases/tag/v1.0.3",
+   "screenshots": [
+    "https://xenosworks.github.io/homebrew-app-catalogue/shots/ctr360.png"
+   ]
+  },
+  {
+   "id": "consolemods.org/apps/dashlaunch",
+   "repoId": -183282463313311,
+   "name": "DashLaunch",
+   "version": "3.21",
+   "category": "apps",
+   "format": "files",
+   "summary": "An application used for system configuration and plugin loading. DO NOT…",
+   "author": "cOz",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "DashLaunch\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f4/DashLaunch_v3.21.7z",
+    "path": "DashLaunch\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/DashLaunch",
+   "description": "An application used for system configuration and plugin loading. DO NOT INSTALL TO NAND WITH A BAD UPDATE CONSOLE!!",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/dashlaunchbu",
+   "repoId": -241889439680481,
+   "name": "DashLaunch (Bad Update Safe)",
+   "version": "3.21",
+   "category": "apps",
+   "format": "files",
+   "summary": "An application used for system configuration and plugin loading. This version…",
+   "author": "cOz",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "DashLaunch\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/3/33/Dl30_badupdate.7z",
+    "path": "DashLaunch\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/DashLaunch",
+   "description": "An application used for system configuration and plugin loading. This version of Dashlaunch has been modified with NAND install features disabled, making it safe for XeUnshackle users.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/fakeanim",
+   "repoId": -150837323596222,
+   "name": "Fakeanim",
+   "version": "0.60b",
+   "category": "apps",
+   "format": "files",
+   "summary": "Replace your boot animation. Instructions on ConsoleMods.org.",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "Fakeanim\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f6/FakeAnim_v0.60b.7z",
+    "path": "Fakeanim\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Fakeanim",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/ffplay",
+   "repoId": -76579910257703,
+   "name": "FFPlay",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A FFmpeg-based media player. 1080p, Fast Forward, and Rewind may be unstable.",
+   "author": "Cancerous / JQE",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "FFPlay\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/9c/FFPlay.7z",
+    "path": "FFPlay\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FFPlay",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/lightshow",
+   "repoId": -123868894345750,
+   "name": "Lightshow",
+   "version": "2.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A Ring of Light (ROL) and power LED tester and boot animation lightshow maker.",
+   "author": "Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "Lightshow\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/9e/Lightshow_v2.7z",
+    "path": "Lightshow\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Lightshow",
+   "sizeText": "2.5MB",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/gamepad36ster",
+   "repoId": -257907765042504,
+   "name": "GamePad 36ster",
+   "version": "3.0.1 / requires latest dash/sys",
+   "category": "apps",
+   "format": "files",
+   "summary": "A Gamepad Tester app for Xbox 360 that allows you to test all controller…",
+   "author": "Mr.SuS.60",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "GamePad 36ster\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/af/GamePad36ster_v3.0.1.7z",
+    "path": "GamePad 36ster\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/GamePad 36ster",
+   "sizeText": "8.96MB",
+   "description": "A Gamepad Tester app for Xbox 360 that allows you to test all controller inputs and rumbles, With a complete UI.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/godunlcocker",
+   "repoId": -278143565837752,
+   "name": "GOD Unlocker XB360",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A tool to unlock any SVOD content fron the Xbox 360 Marketplace (either Games…",
+   "author": "Byrom",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "GOD Unlocker\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2c/GOD_Unlocker.7z",
+    "path": "GOD Unlocker\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/GOD Unlocker",
+   "description": "A tool to unlock any SVOD content fron the Xbox 360 Marketplace (either Games on Demand or original Xbox games)",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/hddcompatfixer",
+   "repoId": -207648775961272,
+   "name": "HDD Compatibility Fixer",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to creates the HddX/Partition2 required to install the Xbox…",
+   "author": "Dstruktiv (Team XeDev)",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "HDD Compatibility Fixer\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/0/0e/Hdd_compat_partition_fixer_v1.7z",
+    "path": "HDD Compatibility Fixer\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/HDD Compatibility Fixer",
+   "description": "Allows you to creates the HddX/Partition2 required to install the Xbox backwards compatability emulator on a non-official HDD.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/milkytracker",
+   "repoId": -235085094576964,
+   "name": "MilkyTracker",
+   "version": "r325",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of MilkyTracker music creation software by MAO.",
+   "author": "Lantus",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "MilkyTracker\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/52/MilkyTracker_r325.7z",
+    "path": "MilkyTracker\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/MilkyTracker",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/nxe2god",
+   "repoId": -181564583999513,
+   "name": "NXE2GOD",
+   "version": "1.1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to convert any installed disc games to GOD format (no disc required).",
+   "author": "Dstruktiv (Team XeDev)",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "NXE2GOD\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/b/b0/NXE2GOD_v1.1.7z",
+    "path": "NXE2GOD\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/NXE2GOD",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/parentalcontrolremover",
+   "repoId": -121326675017645,
+   "name": "Parental Control Remover",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to view or remove the Parental Control passcode on your console.",
+   "author": "Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "ParentalControlRemover\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/e1/ParentalControlRemover_by_Derf.7z",
+    "path": "ParentalControlRemover\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/ParentalControlRemover",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/simple360nandflasher",
+   "repoId": -93164967276769,
+   "name": "Simple 360 NAND Flasher",
+   "version": "1.4b",
+   "category": "apps",
+   "format": "files",
+   "summary": "A tool to flash (updflash.bin) or dump (flashdmp.bin) a NAND image.…",
+   "author": "Swizzy",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "Simple 360 NAND Flasher\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/ff/Simple_360_NAND_Flasher.7z",
+    "path": "Simple 360 NAND Flasher\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Simple 360 NAND Flasher",
+   "description": "A tool to flash (updflash.bin) or dump (flashdmp.bin) a NAND image. Instructions in readme.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xdon",
+   "repoId": -113512357275005,
+   "name": "XDON (Xbox Disk Over Network)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "An app that runs on your Xbox that exposes storage devices over the network.",
+   "author": "Eaton",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XDON\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/71/XDON-XEX.7z",
+    "path": "XDON\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XDON",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/timefixer",
+   "repoId": -3763125857397,
+   "name": "TimeFixer",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to set the date past 2025.",
+   "author": "Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "TimeFixer\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/48/TimeFixer_by_Derf.7z",
+    "path": "TimeFixer\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/TimeFixer",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xelllaunch",
+   "repoId": -8154395278284,
+   "name": "XellLaunch",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Launch XeLL from your dashboard. This package will launch XeLL in your flash.",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XellLaunch\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/41/XellLaunch.7z",
+    "path": "XellLaunch\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XellLaunch",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xelllaunch2",
+   "repoId": -163803421029504,
+   "name": "XellLaunch2",
+   "version": "2.2.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Launch XeLL from your dashboard. This package will try to find XeLL in many…",
+   "author": "mitchellwaite",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XellLaunch2\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/7c/XellLaunch2_retail.7z",
+    "path": "XellLaunch2\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XellLaunch2",
+   "description": "Launch XeLL from your dashboard. This package will try to find XeLL in many locations.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xelllaunch2dev",
+   "repoId": -174051839242228,
+   "name": "XellLaunch2 (devkit)",
+   "version": "2.2.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Launch XeLL from your devkit dashboard. This package will try to find XeLL in…",
+   "author": "mitchellwaite",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XellLaunch2\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/cd/XellLaunch2_dev.7z",
+    "path": "XellLaunch2\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XellLaunch2",
+   "description": "Launch XeLL from your devkit dashboard. This package will try to find XeLL in many locations.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xenondumper",
+   "repoId": -197004185596449,
+   "name": "XenonDumper",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Dumps files & data required to use the Xenon Xbox 360 Low Level Emulator",
+   "author": "Byrom",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XenonDumper\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a2/XenonDumper.7z",
+    "path": "XenonDumper\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XenonDumper",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xm360",
+   "repoId": -160757477873135,
+   "name": "XM360",
+   "version": "2.0d",
+   "category": "apps",
+   "format": "files",
+   "summary": "A tool to unlock any STFS content from the Xbox 360 Marketplace such as XBLA…",
+   "author": "node21 (Team XeDev)",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XM360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5f/XM360.7z",
+    "path": "XM360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XM360",
+   "description": "A tool to unlock any STFS content from the Xbox 360 Marketplace such as XBLA demos, DLC, and backup/restore title updates.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xna40offline",
+   "repoId": -168314962173729,
+   "name": "XNA Offline",
+   "version": "4.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to run XNA content offline.",
+   "author": "Natelx",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XNA Offline\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/1a/XNAOffline.7z",
+    "path": "XNA Offline\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XNA Offline",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/apps/xpgchameleon",
+   "repoId": -84871389071989,
+   "name": "XPG Chameleon",
+   "version": "1.30",
+   "category": "apps",
+   "format": "files",
+   "summary": "A cheat database app for Xbox 360 games. Visit XPGamesaves.com for more info.",
+   "author": "Team XPG",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XPG Chameleon\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/e8/XPG_Chameleon.7z",
+    "path": "XPG Chameleon\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XPG Chameleon",
+   "section": "consolemods"
+  },
+  {
+   "id": "XenonWojtan/360sweeper",
+   "repoId": 1187517710,
+   "name": "360sweeper",
+   "version": "1.0.1",
+   "category": "games",
+   "format": "files",
+   "summary": "An open-source port of Minesweeper. Source…",
+   "author": "Wojtan",
+   "source": "https://github.com/XenonWojtan/360sweeper",
+   "target": {
+    "type": "Homebrew",
+    "path": "360sweeper\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/0/04/360sweeperv1.0.1.7z",
+    "path": "360sweeper\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/360sweeper",
+   "description": "An open-source port of Minesweeper. Source: https://github.com/XenonWojtan/360sweeper",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/alittlemoreintensesnake",
+   "repoId": -249392660227466,
+   "name": "A Little More Intense Snake",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A port/upgrade of the classic game Snake.",
+   "author": "Gunz4Hire",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "A Little More Intense Snake\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f8/A_Little_More_Intense_Snake_by_G4H.7z",
+    "path": "A Little More Intense Snake\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/A Little More Intense Snake",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/anarch360",
+   "repoId": -111404992384864,
+   "name": "Anarch360",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "An xbox 360 port of the CC0, public domain, Doom clone Anarch.",
+   "author": "Felix Houghton",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Anarch360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/fa/Anarch360-v1.0.0.7z",
+    "path": "Anarch360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Anarch360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/bor",
+   "repoId": -218493697484919,
+   "name": "Beats of Rage",
+   "version": "1.7",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Beats of Rage.",
+   "author": "Senile Team",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Beats of Rage\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/4c/Beats_of_Rage_v1.7z",
+    "path": "Beats of Rage\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Beats of Rage",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/clawmachine",
+   "repoId": -128080499682775,
+   "name": "Claw Machine",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A claw machine game.",
+   "author": "Gunz4Hire",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "ClawMachine\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/6/6d/Claw_Machine.7z",
+    "path": "ClawMachine\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/ClawMachine",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/clonehero",
+   "repoId": -23781314198628,
+   "name": "Clone Hero",
+   "version": "1.0.1",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Clone Hero.",
+   "author": "RiskiVR & aoiyu_",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "CloneHero\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/0/0f/Xbox_360_Clone_Hero.7z",
+    "path": "CloneHero\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/CloneHero",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/exult360",
+   "repoId": -186807253609920,
+   "name": "Exult 360 (English)",
+   "version": "2010-10-18",
+   "category": "games",
+   "format": "files",
+   "summary": "An open source recreation of Ultima VII by Origin Systems. Source…",
+   "author": "Exult Team",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Exult360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/d/d6/Exult360_%282010-10-18%29_-English-.7z",
+    "path": "Exult360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Exult360",
+   "description": "An open source recreation of Ultima VII by Origin Systems.\n\nSource: http://exult.sourceforge.net",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/exult360-fr",
+   "repoId": -211106908602225,
+   "name": "Exult 360 (French)",
+   "version": "2010-10-18",
+   "category": "games",
+   "format": "files",
+   "summary": "An open source recreation of Ultima VII by Origin Systems translated to…",
+   "author": "Exult Team",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Exult360-Fr\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f9/Exult360_%282010-10-18%29_-French-.7z",
+    "path": "Exult360-Fr\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Exult360-Fr",
+   "description": "An open source recreation of Ultima VII by Origin Systems translated to French.\n\nSource: http://exult.sourceforge.net",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/flappybird",
+   "repoId": -98764936433688,
+   "name": "FlappyBird",
+   "version": "11-12-2020",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of FlappyBird.",
+   "author": "joojoooo",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "FlappyBird\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/24/FlappyBird_11-12-2020.7z",
+    "path": "FlappyBird\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FlappyBird",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/quadcarnage",
+   "repoId": -59385549614071,
+   "name": "QuadCarnage",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A minimalist, chaotic multiplayer shooter where friendship is the ultimate…",
+   "author": "JaredLevi",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "QuadCarnage\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2b/QuadCarnage.7z",
+    "path": "QuadCarnage\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/QuadCarnage",
+   "description": "A minimalist, chaotic multiplayer shooter where friendship is the ultimate battleground.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/wowjay",
+   "repoId": -128484002907602,
+   "name": "WowJay",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A retro arcade game for 360.",
+   "author": "JaredLevi",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "WOWJAY360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/99/WOWJAY360.7z",
+    "path": "WOWJAY360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/WOWJAY360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/fursanalaqsa",
+   "repoId": -153296022855362,
+   "name": "Fursan al-Aqsa: The Knights of the Al-Aq",
+   "version": "0.1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "An original FPS game. Set your resolution to 480p 16:9 if you have issues.",
+   "author": "Nidal Nijm",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Fursan al-Aqsa\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/83/Fursan_al-Aqsa_-_Part_1.7z",
+    "path": "Fursan al-Aqsa\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "parts": [
+    {
+     "url": "https://consolemods.org/wiki/images/f/f1/Fursan_al-Aqsa_-_Part_2.7z",
+     "path": "Fursan al-Aqsa\\",
+     "archive": "7z",
+     "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+    },
+    {
+     "url": "https://consolemods.org/wiki/images/9/9b/Fursan_al-Aqsa_-_Part_3.7z",
+     "path": "Fursan al-Aqsa\\",
+     "archive": "7z",
+     "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+    },
+    {
+     "url": "https://consolemods.org/wiki/images/7/73/Fursan_al-Aqsa_-_Part_4.7z",
+     "path": "Fursan al-Aqsa\\",
+     "archive": "7z",
+     "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+    }
+   ],
+   "sizeText": "1GB",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/openbor360",
+   "repoId": -132638211838753,
+   "name": "OpenBOR 360",
+   "version": "3.0 Build 3688",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Beats of Rage. REQUIRES PURCHASED GAME FILES",
+   "author": "Senile Team",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "OpenBOR360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/9a/OpenBOR360_v3.0_Build_3688.7z",
+    "path": "OpenBOR360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/OpenBOR360",
+   "description": "A port of Beats of Rage.\n\nREQUIRES PURCHASED GAME FILES",
+   "needs": "Your own copy of the game's files",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/openjazz360",
+   "repoId": -280632654189981,
+   "name": "OpenJazz360",
+   "version": "1.0.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Jazz Jackrabbit by Epic MegaGames. Requires purchased game files to…",
+   "author": "LoveMHz",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "OpenJazz360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/3/3d/OpenJazz360_%28Jazz_Jackrabbit%29.7z",
+    "path": "OpenJazz360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/OpenJazz360",
+   "description": "A port of Jazz Jackrabbit by Epic MegaGames. Requires purchased game files to play past the first level.",
+   "needs": "Your own copy of the game's files",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/pacmancolors",
+   "repoId": -103975667739153,
+   "name": "PACMAN COLORS",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "An original PACMAN clone with some neon lights and a grid that makes the game…",
+   "author": "Gunz4Hire",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "PACMAN COLORS\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a6/PACMAN_COLORS.7z",
+    "path": "PACMAN COLORS\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/PACMAN COLORS",
+   "description": "An original PACMAN clone with some neon lights and a grid that makes the game slightly more difficult.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/paddlemeyhem",
+   "repoId": -258367461329352,
+   "name": "Paddle Meyhem",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "PONG with graphic updates and dancing lights.",
+   "author": "Gunz4Hire",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Paddle Meyhem\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/75/Paddle_Meyhem.7z",
+    "path": "Paddle Meyhem\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Paddle Meyhem",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/quake3",
+   "repoId": -228978111881847,
+   "name": "Quake3-360",
+   "version": "1.0.7",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Quake 3. REQUIRES PURCHASED GAME FILES",
+   "author": "Ced2911, sk1080, and Razkar",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Quake3\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/3/32/Quake3-360_V1.0.7z",
+    "path": "Quake3\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Quake3",
+   "description": "A port of Quake 3.\n\nREQUIRES PURCHASED GAME FILES",
+   "needs": "Your own copy of the game's files",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/raw360",
+   "repoId": -219377472194784,
+   "name": "RAWx 360",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Another World / Out of this World.",
+   "author": "MagicSeb",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Raw360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/8b/Raw360.7z",
+    "path": "Raw360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Raw360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/redpill",
+   "repoId": -4079399030588,
+   "name": "RedPill",
+   "version": "1.00",
+   "category": "games",
+   "format": "files",
+   "summary": "A bare bones simple platformer game.",
+   "author": "Decimation Studios",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "RedPill\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/52/RedPill.7z",
+    "path": "RedPill\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RedPill",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/reminiscene360",
+   "repoId": -63871602035123,
+   "name": "Reminiscene360",
+   "version": "1.01",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Flashback by Delphine Software International.",
+   "author": "MagicSeb",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Reminiscene360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/c3/Reminiscene360_v1.01.7z",
+    "path": "Reminiscene360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Reminiscene360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/rick360",
+   "repoId": -134749520088136,
+   "name": "Rick360",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Rick Dangerous to Xbox 360.",
+   "author": "MagicSeb",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Rick360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/b/ba/Rick360.7z",
+    "path": "Rick360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Rick360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/sdlquake",
+   "repoId": -264496682279877,
+   "name": "SDL-Quake",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A LibXenon port of Quake. Copy to root of USB drive.",
+   "author": "Lantus",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Copy to USB Drive\\SDL Quake\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/48/SDL-Quake.7z",
+    "path": "Copy to USB Drive\\SDL Quake\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/smw1804r3",
+   "repoId": -34837103638306,
+   "name": "Super Mario War v1.8",
+   "version": "1.8.0.4-R3",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Super Mario War.",
+   "author": "Cancerous1",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Super Mario War v1.8.0.4-R3\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/fb/Super_Mario_War_v1.8.0.4-R3.7z",
+    "path": "Super Mario War v1.8.0.4-R3\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Super Mario War v1.8.0.4-R3",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/smw1804r2",
+   "repoId": -112071108449036,
+   "name": "Super Mario War v1.8",
+   "version": "1.8.0.4 R2",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Super Mario War.",
+   "author": "Cancerous1",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Super Mario War v1.8.04 Final R2\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5f/Super_Mario_War_v1.8.04_Final_R2.7z",
+    "path": "Super Mario War v1.8.04 Final R2\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Super Mario War v1.8.04 Final R2",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/smw1804r1",
+   "repoId": -135830946796919,
+   "name": "Super Mario War v1.8",
+   "version": "1.8.0.4",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Super Mario War.",
+   "author": "Cancerous1",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Super Mario War v1.8.04 Final\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/57/Super_Mario_War_v1.8.04_Final.7z",
+    "path": "Super Mario War v1.8.04 Final\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Super Mario War v1.8.04 Final",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/smw01beta",
+   "repoId": -24367101148909,
+   "name": "Super Mario War v1.7",
+   "version": "0.1 Beta",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of Super Mario War 0.1.",
+   "author": "Team XeLove",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Super Mario War v0.1 Beta\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/26/Super_Mario_War_v0.1_Beta.7z",
+    "path": "Super Mario War v0.1 Beta\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Super Mario War v0.1 Beta",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/supramayrokratt",
+   "repoId": -186508310946493,
+   "name": "Supra Mayro Kratt 360",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of the spoof game by reallyhandsomepeople.",
+   "author": "Chromeno",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Mayrox360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/92/Mayrox360.7z",
+    "path": "Mayrox360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Mayrox360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/tank360",
+   "repoId": -184645417876936,
+   "name": "Tank360",
+   "version": "1.0",
+   "category": "games",
+   "format": "files",
+   "summary": "An original game. Copy to root of a USB flash drive.",
+   "author": "JQE",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Copy to USB Drive\\Tank360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/4f/Tank360.7z",
+    "path": "Copy to USB Drive\\Tank360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/xbermuda360",
+   "repoId": -198084047055994,
+   "name": "xBermuda360",
+   "version": "0.1.4",
+   "category": "games",
+   "format": "files",
+   "summary": "A port of the game Bermuda Syndrome. REQUIRES PURCHASED GAME FILES",
+   "author": "A600",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "xBermuda360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/8f/XBermuda360_v0.1.4.7z",
+    "path": "xBermuda360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/xBermuda360",
+   "description": "A port of the game Bermuda Syndrome.\n\nREQUIRES PURCHASED GAME FILES",
+   "needs": "Your own copy of the game's files",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/games/xboxinvaders",
+   "repoId": -170707823613033,
+   "name": "Xbox Invaders",
+   "version": "1",
+   "category": "games",
+   "format": "files",
+   "summary": "An experimental Xbox 360 game developed by MaesterRowen Studio.",
+   "author": "MaesterRowen Studio",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Homebrew",
+    "path": "Xbox Invaders\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a4/Xbox_Invaders.7z",
+    "path": "Xbox Invaders\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Xbox Invaders",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/netflix",
+   "repoId": -81296683268055,
+   "name": "Netflix",
+   "version": "18.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "The latest version of Netflix. Does not require an Xbox Live connection.",
+   "author": "Netflix, Inc",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "394707D1\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/4e/NetflixX360.7z",
+    "path": "394707D1\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/viper360demo",
+   "repoId": -13671990812789,
+   "name": "Viper360 (Demo)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "The only release of the Viper360 dashboard.",
+   "author": "Anonymous",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "C0DE7777\\00080000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f7/Viper360_Dashboard_Demo.7z",
+    "path": "C0DE7777\\00080000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/xdon",
+   "repoId": -171445037193364,
+   "name": "XDON (Xbox Disk Over Network)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "An app that runs on your Xbox that exposes storage devices over the network.",
+   "author": "Eaton",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "58444F4E\\00080000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/c1/XDON_Demo.7z",
+    "path": "58444F4E\\00080000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/xnatu",
+   "repoId": -88746077197201,
+   "name": "XNA Indie Player Update",
+   "version": "4.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs the necessary title update to make Xbox Live Indie Games functional…",
+   "author": "Microsoft",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "584E07D2\\000B0000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/d/dc/IndyGameTitleUpdate.7z",
+    "path": "584E07D2\\000B0000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Installs the necessary title update to make Xbox Live Indie Games functional again.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/xnaofflinedemo",
+   "repoId": -160505646922410,
+   "name": "XNA Offline Demo Shortcut",
+   "version": "4.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to run XNA games offline. Installs as a Demo in the Microsoft…",
+   "author": "Natelx",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "584E07D1\\00080000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2c/XNAOffline_Demo.7z",
+    "path": "584E07D1\\00080000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Allows you to run XNA games offline. Installs as a Demo in the Microsoft Dashboard.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/xexmenu11demo",
+   "repoId": -102846037399286,
+   "name": "XeXMenu (Demo)",
+   "version": "1.1",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last official release of the XeXMenu dashboard.",
+   "author": "Team XeDev",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "C0DE9999\\00080000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/4e/XeXMenu_v1.1-LIVE.7z",
+    "path": "C0DE9999\\00080000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/xelllaunch",
+   "repoId": -15698829213511,
+   "name": "XellLaunch (Demo)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Launch XeLL from your retail dashboard.",
+   "author": "c0z",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "C0DE9999\\00080000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/c3/XellLaunch_Shortcut.7z",
+    "path": "C0DE9999\\00080000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/live/xexdashdemo",
+   "repoId": -3429549637443,
+   "name": "XexDash (Demo)",
+   "version": "0.03",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last release of the XexDash dashboard. This is NOT the more popular XeXMenu.",
+   "author": "JS-TEAM",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "PublicProfile",
+    "path": "C0DE0003\\00080000\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a9/XexDash_Demo.7z",
+    "path": "C0DE0003\\00080000\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "The last release of the XexDash dashboard.\n\nThis is NOT the more popular XeXMenu.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarch",
+   "repoId": -94297051744359,
+   "name": "RetroArch 360",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "An official port of RetroArch 1.0.0.2. Frontend for multiple emulators.",
+   "author": "LibRetro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/94/RetroArch-360.7z",
+    "path": "RetroArch\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarch360v3",
+   "repoId": -65382676222197,
+   "name": "RetroArch 360 (Unofficial V3)",
+   "version": "0.9.8",
+   "category": "apps",
+   "format": "files",
+   "summary": "An unofficial port of RetroArch 0.9.8. Frontend for multiple emulators.",
+   "author": "cmkn1983",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArchV3\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/17/RetroArch-360-V3.7z",
+    "path": "RetroArchV3\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArchV3",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/3d0x",
+   "repoId": -15049070146657,
+   "name": "3DOx (3DO)",
+   "version": "0.03",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of the FreeDO/FourDO/3dox emulator.",
+   "author": "Freedo Team",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "3DOx\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/85/3dox_0.03_PreRelease-HappyNewYear_2013.7z",
+    "path": "3DOx\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/3DOx",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/amiga360",
+   "repoId": -115511877608436,
+   "name": "Amiga360 (Amiga)",
+   "version": "2.3.3",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of P-UAE 2.3.3. Use Amiga360-Dev.xex on a devkit for analog stick +…",
+   "author": "Lantus",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "Amiga360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/47/Amiga360_V1.0.7z",
+    "path": "Amiga360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Amiga360",
+   "description": "A port of P-UAE 2.3.3.\n\nUse Amiga360-Dev.xex on a devkit for analog stick + real mouse support.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/amiga360rf",
+   "repoId": -5827575489205,
+   "name": "Amiga360 Refresh 2026 - Feature Edition ",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of P-UAE 2.3.3, rewrites everything but the core.",
+   "author": "V. B. Monti-Condesnitt",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "A360RF26\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/54/A360RF26-Xbox-v1.0-Feature-Edition.7z",
+    "path": "A360RF26\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/A360RF26",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/cpx3",
+   "repoId": -52011937551799,
+   "name": "CPx3 (CPS-3)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of an unnamed CPS-3 emulator.",
+   "author": "ElSemi",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "CPx3\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2b/Capcom_Play_System_3_Emulator_v1.0_X360.7z",
+    "path": "CPx3\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/CPx3",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/dosxbox360",
+   "repoId": -236818358318369,
+   "name": "DOSXbox360 (DOS)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A DOSbox 0.74 port that improves on the Team XeLove release. Use…",
+   "author": "Lantus",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "DOSXbox360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/c9/DOSXBox360.7z",
+    "path": "DOSXbox360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/DOSXbox360",
+   "description": "A DOSbox 0.74 port that improves on the Team XeLove release.\n\nUse DOSBox-Dev.xex on a devkit for analog stick + real mouse support.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/dosbox",
+   "repoId": -227587145510907,
+   "name": "DOSBox (DOS)",
+   "version": "0.1 Beta",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of DOSbox.",
+   "author": "Team XeLove",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "DOSBox-Beta\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/59/DOSBox_v0.1_Beta.7z",
+    "path": "DOSBox-Beta\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/DOSBox-Beta",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/xeboyadvance04",
+   "repoId": -184555862793194,
+   "name": "XeBoyAdvance (GB/GBC/GBA)",
+   "version": "0.4",
+   "category": "apps",
+   "format": "files",
+   "summary": "A Visual Boy Advance based GBA emulator.",
+   "author": "Team XeLove",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "XeBoyAdvance\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/51/XeBoyAdvance_0.4.7z",
+    "path": "XeBoyAdvance\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XeBoyAdvance",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/vba360",
+   "repoId": -72805261956000,
+   "name": "Visual Boy Advance 360 (GB/GBC/GBA)",
+   "version": "0.03 beta",
+   "category": "apps",
+   "format": "files",
+   "summary": "A Visual Boy Advance based GBA emulator (separate from XeLove builds).",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "VBA360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/99/Vba360-0.03Beta.7z",
+    "path": "VBA360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/VBA360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/mame360",
+   "repoId": -58044691815605,
+   "name": "MAME 0.72 (MAME)",
+   "version": "Release 11",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Multiple Arcade Machine Emulator (MAME). Originally known as MAME360.",
+   "author": "Lantus / Arcadez",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "MAME360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f4/MAME_0.72_Release_11_%28Odds_N_Ends%29.7z",
+    "path": "MAME360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/MAME360",
+   "description": "A port of Multiple Arcade Machine Emulator (MAME).\n\nOriginally known as MAME360.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/fbneo",
+   "repoId": -249017139185252,
+   "name": "FBNeo (Final Burn Neo)",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Final Burn Neo. The older 2021 version may have better performance…",
+   "author": "Team FBNeo",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "FBNeo\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/6/6f/FBNeo360_latest_%28271224%29.7z",
+    "path": "FBNeo\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FBNeo",
+   "description": "A port of Final Burn Neo. The older 2021 version may have better performance but lower compatibility.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/fbneo2021",
+   "repoId": -40004832518328,
+   "name": "FBNeo 2021 (Final Burn Neo)",
+   "version": "1.0.0.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Final Burn Neo 1.0.0.0. May have better performance, but lower…",
+   "author": "Team FBNeo",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "FBNeo2021\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/48/FBNeo360_2021_%28271224%29.7z",
+    "path": "FBNeo2021\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FBNeo2021",
+   "description": "A port of Final Burn Neo 1.0.0.0. May have better performance, but lower compatibility.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/fbanext",
+   "repoId": -67497804709790,
+   "name": "FBANext (Final Burn Alpha)",
+   "version": "0.2.97.31",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Final Burn Alpha.",
+   "author": "Lantus",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "FBANext\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/84/FBA_Next_v0.2.97.31.7z",
+    "path": "FBANext\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FBANext",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/dson360",
+   "repoId": -271352415386234,
+   "name": "DSon360 (Nintendo DS/DSi)",
+   "version": "0.2 Alpha",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of DeSmuME.",
+   "author": "Yoshihiro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "DSon360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2f/DSon360_V0.2_Alpha.7z",
+    "path": "DSon360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/DSon360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/fce360",
+   "repoId": -269204888995537,
+   "name": "FCE360 (NES)",
+   "version": "0.6",
+   "category": "apps",
+   "format": "files",
+   "summary": "Port of the FCEUX emulator.",
+   "author": "Ced2911",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "FCE360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/45/FCE360_V0.6.7z",
+    "path": "FCE360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FCE360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/pce360",
+   "repoId": -11071650993931,
+   "name": "PCE360 (TurboGrafx-16 / PC Engine)",
+   "version": "0.1 Alpha",
+   "category": "apps",
+   "format": "files",
+   "summary": "Native emulator written by Yoshihiro. Supports HuCard and CD games.",
+   "author": "Yoshihiro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "PCE360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/43/PCE360_Alpha_0.1.7z",
+    "path": "PCE360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/PCE360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/freepsx",
+   "repoId": -241732470369625,
+   "name": "FreePSX (PS1)",
+   "version": "0.1 Beta",
+   "category": "apps",
+   "format": "files",
+   "summary": "A native PS1 emulator.",
+   "author": "Logic Sunrise Team",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "FreePSX\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5a/FreePSX_Beta_v0.1.7z",
+    "path": "FreePSX\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FreePSX",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/pcsxr-360",
+   "repoId": -246468931549926,
+   "name": "PCSXR-360 (PS1)",
+   "version": "2.1.1b",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of PCSX-Reloaded.",
+   "author": "Ced2911",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "PCSXR-360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/0/00/PCSXR360_2.1.1b_SoonTo2.1.2.7z",
+    "path": "PCSXR-360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/PCSXR-360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/genesis360",
+   "repoId": -280883223023735,
+   "name": "Genesis360 (Genesis)",
+   "version": "Alpha",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Genesis Plus GX. WARNING: Contains homebrew achievements that can…",
+   "author": "Yoshihiro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "Genesis360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/71/Genesis360_Alpha_Release.7z",
+    "path": "Genesis360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Genesis360",
+   "description": "A port of Genesis Plus GX.\n\nWARNING: Contains homebrew achievements that can get your Live account banned.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/segagenesisplus",
+   "repoId": -159481929579582,
+   "name": "Sega Genesis Plus 360 (Genesis / Master ",
+   "version": "0.18 Beta",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Genesis Plus GX.",
+   "author": "Ced2911",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "GenesisPlus360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/7f/Genesis_Plus_360_v0.18_Beta.7z",
+    "path": "GenesisPlus360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/GenesisPlus360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/sms360",
+   "repoId": -34726723933974,
+   "name": "SMS360 (Master System / Game Gear)",
+   "version": "Alpha RC1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Unknown if ported or original emulator.",
+   "author": "Yoshihiro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "SMS360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/3/31/SMS360_Alpha_RC1.7z",
+    "path": "SMS360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/SMS360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/snes360",
+   "repoId": -264789292192851,
+   "name": "Snes360 (SNES)",
+   "version": "0.32 Beta",
+   "category": "apps",
+   "format": "files",
+   "summary": "Unknown if port. WARNING: Contains homebrew achievements that can get your…",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "SNES360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/3/3f/Snes360BetaV0.32.7z",
+    "path": "SNES360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/SNES360",
+   "description": "Unknown if port.\n\nWARNING: Contains homebrew achievements that can get your Live account banned.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/snes360patched",
+   "repoId": -160185307043871,
+   "name": "Snes360 (SNES) (No Achivements)",
+   "version": "0.32 Beta",
+   "category": "apps",
+   "format": "files",
+   "summary": "Unknown if port. Patched to not have custom achivements.",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "SNES360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f2/Snes360BetaV0.32_-_No_Achievements_Patch.7z",
+    "path": "SNES360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/SNES360",
+   "description": "Unknown if port.\n\nPatched to not have custom achivements.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/scummvm",
+   "repoId": -245708379125618,
+   "name": "ScummVM (SCUMM)",
+   "version": "1.4.1",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of ScummVM.",
+   "author": "A600",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "ScummVM\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/7d/ScummVM_v1.4.1.7z",
+    "path": "ScummVM\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/ScummVM",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/virtualjaguarx",
+   "repoId": -29229796008141,
+   "name": "Virtual JaguarX (Jaguar)",
+   "version": "0.9",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Virtual Jaguar 1.0.5.",
+   "author": "MagicSeb",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "Virtual JaguarX\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/4e/Virtual_JaguarX_360_v0.9.7z",
+    "path": "Virtual JaguarX\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Virtual JaguarX",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/ppsspp",
+   "repoId": -130978785523135,
+   "name": "PPSSPP (PSP)",
+   "version": "0.91 Alpha",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of PPSSPP 0.91.",
+   "author": "Ced2911",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "PPSSPP\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/54/Ppsspp_0.91.alpha.7z",
+    "path": "PPSSPP\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/PPSSPP",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchGameboyAdvance",
+   "repoId": -228562009355079,
+   "name": "RetroArch - GameboyAdvance",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Game Boy Advance.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-GameBoyAdvance\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/7e/Xbox360-RetroArch-Standalone-GameboyAdvance.7z",
+    "path": "RetroArch-GameBoyAdvance\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-GameBoyAdvance",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchMame2003",
+   "repoId": -272243779804606,
+   "name": "RetroArch - Mame2003",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Mame2003.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-Mame2003\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5f/Xbox360-RetroArch-Standalone-Mame2003.7z",
+    "path": "RetroArch-Mame2003\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-Mame2003",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchNeoGeoPocket",
+   "repoId": -131974812746115,
+   "name": "RetroArch - Neo Geo Pocket",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Neo Geo Pocket.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-NeoGeoPocket\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/d/de/Xbox360-RetroArch-Standalone-NeoGeoPocket.7z",
+    "path": "RetroArch-NeoGeoPocket\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-NeoGeoPocket",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchNintendo_FCEUltra",
+   "repoId": -139692447733903,
+   "name": "RetroArch - FCEUltra (NES)",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for FCEUltra.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-Nintendo_FCEUltra\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/ad/Xbox360-RetroArch-Standalone-Nintendo_FCEUltra.7z",
+    "path": "RetroArch-Nintendo_FCEUltra\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-Nintendo_FCEUltra",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchNintendo_Nestopia",
+   "repoId": -29513821993182,
+   "name": "RetroArch - Nestopia (NES)",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Nestopia.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-Nintendo_Nestopia\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/83/Xbox360-RetroArch-Standalone-Nintendo_Nestopia.7z",
+    "path": "RetroArch-Nintendo_Nestopia\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-Nintendo_Nestopia",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchNintendoVirtualBoy",
+   "repoId": -259433329986327,
+   "name": "RetroArch - Virtual Boy",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Virtual Boy.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-VirtualBoy\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/91/Xbox360-RetroArch-Standalone-NintendoVirtualBoy.7z",
+    "path": "RetroArch-VirtualBoy\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-VirtualBoy",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchQuake",
+   "repoId": -6825468134013,
+   "name": "RetroArch - Quake",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Quake.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-Quake\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/9/96/Xbox360-RetroArch-Standalone-Quake.7z",
+    "path": "RetroArch-Quake\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-Quake",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchSegaGenesis",
+   "repoId": -133853594726647,
+   "name": "RetroArch - Genesis",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Genesis.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-SegaGenesis\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/e0/Xbox360-RetroArch-Standalone-SegaGenesis.7z",
+    "path": "RetroArch-SegaGenesis\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-SegaGenesis",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchSuperNintendo",
+   "repoId": -163578600614291,
+   "name": "RetroArch - Super Nintendo",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Super Nintendo.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-SuperNintendo\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/8c/Xbox360-RetroArch-Standalone-SuperNintendo.7z",
+    "path": "RetroArch-SuperNintendo\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-SuperNintendo",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchTurboGrafx16",
+   "repoId": -251661418594743,
+   "name": "RetroArch - TurboGrafx-16",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for TurboGrafx-16.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-TurboGrafx16\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/17/Xbox360-RetroArch-Standalone-TurboGfx16.7z",
+    "path": "RetroArch-TurboGrafx16\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-TurboGrafx16",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchWonderswan",
+   "repoId": -114332577987837,
+   "name": "RetroArch - Wonderswan",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Wonderswan.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-Wonderswan\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/ee/Xbox360-RetroArch-Standalone-Wonderswan.7z",
+    "path": "RetroArch-Wonderswan\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-Wonderswan",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchCaveStoryEngine",
+   "repoId": -27761189902761,
+   "name": "RetroArch - Cave Story",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Cave Story.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-CaveStory\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/b/be/Xbox360-RetroArch-Standalone-CaveStoryEngine.7z",
+    "path": "RetroArch-CaveStory\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-CaveStory",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchDoom",
+   "repoId": -191926410061604,
+   "name": "RetroArch - Doom",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Doom.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-Doom\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2f/Xbox360-RetroArch-Standalone-Doom.7z",
+    "path": "RetroArch-Doom\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-Doom",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchFinalBurnAlpha",
+   "repoId": -71630432662108,
+   "name": "RetroArch - Final Burn Alpha",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Final Burn Alpha.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-FinalBurnAlpha\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/ec/Xbox360-RetroArch-Standalone-FinalBurnAlpha.7z",
+    "path": "RetroArch-FinalBurnAlpha\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-FinalBurnAlpha",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/emulators/retroarchGameBoy",
+   "repoId": -76858497620423,
+   "name": "RetroArch - Game Boy",
+   "version": "1.0.0.2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A standalone version of the RetroArch core for Game Boy.",
+   "author": "Libretro",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Emulator",
+    "path": "RetroArch-GameBoy\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/49/Xbox360-RetroArch-Standalone-GameBoy.7z",
+    "path": "RetroArch-GameBoy\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/RetroArch-GameBoy",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/emeralddash",
+   "repoId": -95891152842086,
+   "name": "Emerald Dash",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "An open source dashboard.",
+   "author": "Ced2911",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "Emerald\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/80/Emerald_Dashboard.7z",
+    "path": "Emerald\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Emerald",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/freestyledash3fixed",
+   "repoId": -102034496443222,
+   "name": "Freestyle Dash 3 - Fixed (Unofficial)",
+   "version": "0.775-Fixed",
+   "category": "apps",
+   "format": "files",
+   "summary": "FSD 3.0.775 with bugs fixed by EinTim.",
+   "author": "Team FSD",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "FSD3\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/26/TeamFSD.Freestyle3.0.775-Fixed.7z",
+    "path": "FSD3\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FSD3",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/freestyledash3",
+   "repoId": -73125742184217,
+   "name": "Freestyle Dash 3",
+   "version": "0.775",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last released version of FSD 3.",
+   "author": "Team FSD",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "FSD3\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/7/76/TeamFSD.Freestyle3.0.775.7z",
+    "path": "FSD3\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FSD3",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/freestyledash2",
+   "repoId": -253346476569110,
+   "name": "Freestyle Dash 2",
+   "version": "2.2.1072",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last released version of FSD 2.",
+   "author": "Team FSD",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "FSD2\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/fb/FreestyleDash_2.2.1072-TeamFSD.7z",
+    "path": "FSD2\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/FSD2",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/ingenioux",
+   "repoId": -2286892891948,
+   "name": "IngeniouX",
+   "version": "Beta 3",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last release of the IngeniouX dashboard.",
+   "author": "Ski-lleR",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "Hdd1:\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/16/IngeniouX.7z",
+    "path": "Hdd1:\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/retailblades",
+   "repoId": -111226036072042,
+   "name": "Retail Dashboard (Blades)",
+   "version": "2.0.6717.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs the 6717 dashboard with shared resources for use with the Proto or…",
+   "author": "Microsoft",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "6717\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5a/6717.7z",
+    "path": "6717\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/6717",
+   "description": "Installs the 6717 dashboard with shared resources for use with the Proto or xbGuard stealth servers.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/retailnxe",
+   "repoId": -39218633066031,
+   "name": "Retail Dashboard (NXE)",
+   "version": "2.0.9199.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs the 9199 dashboard with shared resources for use with the Proto or…",
+   "author": "Microsoft",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "9199\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/6/64/9199.7z",
+    "path": "9199\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/9199",
+   "description": "Installs the 9199 dashboard with shared resources for use with the Proto or xbGuard stealth servers.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/retailkinect",
+   "repoId": -131202816813695,
+   "name": "Retail Dashboard (Kinect)",
+   "version": "2.0.13604",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs the 13604 dashboard for use with Proto or xbGuard stealth servers.",
+   "author": "Microsoft",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "13604\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/d/d3/13604.7z",
+    "path": "13604\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/13604",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/xexdash",
+   "repoId": -72885181967577,
+   "name": "XexDash",
+   "version": "0.03",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last release of the XexDash dashboard. This is NOT the more popular XeXMenu.",
+   "author": "JS-TEAM",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XexDash\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/cb/XexDash.7z",
+    "path": "XexDash\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XexDash",
+   "description": "The last release of the XexDash dashboard.\n\nThis is NOT the more popular XeXMenu.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/xexloader",
+   "repoId": -18740878930942,
+   "name": "XeXLoader",
+   "version": "0.12",
+   "category": "apps",
+   "format": "files",
+   "summary": "The first public XEX loading menu. This is NOT the more popular XeXMenu.",
+   "author": "FreeXeX",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XeXLoader\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/cf/XeXLoader_0.12.7z",
+    "path": "XeXLoader\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XeXLoader",
+   "description": "The first public XEX loading menu.\n\nThis is NOT the more popular XeXMenu.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/xexmenu11xex",
+   "repoId": -212994594063786,
+   "name": "XeXMenu",
+   "version": "1.1",
+   "category": "apps",
+   "format": "files",
+   "summary": "The last official release of the XeXMenu dashboard.",
+   "author": "Team XeDev",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "XeXMenu\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/d/df/XeXMenu_v1.1-XEX.7z",
+    "path": "XeXMenu\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/XeXMenu",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/dashboards/viper360",
+   "repoId": -277688549500262,
+   "name": "Viper360",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "The only release of the Viper360 dashboard.",
+   "author": "Anonymous",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "App",
+    "path": "Viper360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/c/c3/Viper360_Dashboard.7z",
+    "path": "Viper360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "install": "Apps/Viper360",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/update",
+   "repoId": -167916842034843,
+   "name": "[ConsoleMods.org] Update HB Store",
+   "version": "6.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "This can be used to update your Homebrew Store script to the latest version…",
+   "author": "Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\HomebrewStore\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/0/06/Xbox_360_Homebrew_Store.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\HomebrewStore\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "This can be used to update your Homebrew Store script to the latest version, in case the one on the Repo Browser is still out of date.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/discripper",
+   "repoId": -33092579208030,
+   "name": "[ConsoleMods.org] Disc Ripper",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Copies the contents of a disc to a folder on your Xbox 360.",
+   "author": "Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\DiscRipper\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5c/DiscRipper.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\DiscRipper\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/gameplaytimetracker",
+   "repoId": -88049704889665,
+   "name": "[ConsoleMods.org] Gameplay Time Tracker",
+   "version": "1.1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Shows time played for games. Requires boot plugin: ConsoleMods.org/gtt",
+   "author": "Mz1ceW & Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\GameplayTimeTracker"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/e5/GameplayTimeTracker_v1.1.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\GameplayTimeTracker",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Shows time played for games.\nRequires boot plugin:\nConsoleMods.org/gtt",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/xefuspoofer",
+   "repoId": -170235310806837,
+   "name": "[ConsoleMods.org] XeFu Spoofer",
+   "version": "5.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Forces original Xbox games to use your selected xefu version. Compatibility…",
+   "author": "Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\XefuSpoofer\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/16/Xefu_Spoofer.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\XefuSpoofer\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Forces original Xbox games to use your selected xefu version. Compatibility list: ConsoleMods.org/fusion\nUse this to update/install the latest version of this script, in case the one on the Repo Browser is still out of date.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/dbmanager",
+   "repoId": -11589780055947,
+   "name": "Aurora Database Manager",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Browse and manage the databases for Aurora",
+   "author": "EmiMods",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\DBManager\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2b/DBManager.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\DBManager\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/exportgameslist",
+   "repoId": -143674582125762,
+   "name": "Export Games List",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Exports a list of your games (name, titleID) to a text file.",
+   "author": "EmiMods",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\ExportGamesList\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/2b/ExportGamesList.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\ExportGamesList\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/fixcloneddrive",
+   "repoId": -159014650755469,
+   "name": "Aurora Cloned Drive Fixer",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Update Aurora database to fix scan paths, grayed-out game covers, missing…",
+   "author": "EmiMods",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\FixClonedDrive\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/29/FixClonedDrive.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\FixClonedDrive\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Update Aurora database to fix scan paths, grayed-out game covers, missing custom titles, missing title updates, etc on cloned drives.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/skindownloader",
+   "repoId": -218559857739585,
+   "name": "Skin Downloader",
+   "version": "3",
+   "category": "apps",
+   "format": "files",
+   "summary": "Download skins, backgrounds and coverflows for Aurora fb.com/Danotopia…",
+   "author": "Dan Marti",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\SkinDownloader\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/8b/SkinDownloader.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\SkinDownloader\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Download skins, backgrounds and coverflows for Aurora\nfb.com/Danotopia\nhttps://tuxuser.github.io/AuroraSkins/",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/networkspeedcheck",
+   "repoId": -179277953129730,
+   "name": "Network Speed Test",
+   "version": "1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Check your Network Speed",
+   "author": "saywaking",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\NetworkSpeedCheck\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a4/NetworkSpeedCheck.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\NetworkSpeedCheck\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/hltb",
+   "repoId": -200144138196240,
+   "name": "How Long to Beat",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Insert How long to beat data. (Can be removed after running it)",
+   "author": "MinZe",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\HowLongToBeat\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a4/HowLongToBeat.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\HowLongToBeat\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/scripts/weather",
+   "repoId": -262084332156583,
+   "name": "Aurora Weather",
+   "version": "3",
+   "category": "apps",
+   "format": "files",
+   "summary": "A simple weather application; this is an updated version that does not rely on…",
+   "author": "Phoenix",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\Weather\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/11/Weather.7z",
+    "path": "Game:\\User\\Scripts\\Utility\\Weather\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "A simple weather application; this is an updated version that does not rely on an API key.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/hacked_xefus",
+   "repoId": -216051875448031,
+   "name": "Backwards Compatibility (hacked)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Backwards compatibility files, modified to remove all restrictions. Adds Xbox…",
+   "author": "xorloser, Mathieulh, Kozarovv, Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Hddx:\\Compatibility\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/8e/Hacked_Xefu_Pack.7z",
+    "path": "Hddx:\\Compatibility\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Backwards compatibility files, modified to remove all restrictions.\n\nAdds Xbox One xefus and Config Loader xefu7 with some configs. Requires HDD.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/hacked_xefus_hud",
+   "repoId": -28977307944897,
+   "name": "Backwards Compatibility (hacked with HUD",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Backwards compatibility files, modified to remove all restrictions and enable…",
+   "author": "xorloser, Mathieulh, Kozarovv, Derf",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Hddx:\\Compatibility\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/d/d9/Hacked_Xefu_Pack_with_HUD.7z",
+    "path": "Hddx:\\Compatibility\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Backwards compatibility files, modified to remove all restrictions and enable full Xbox guide.\n\nAdds Xbox One xefus and Config Loader xefu7 with some configs. Requires HDD.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/retail_xefus",
+   "repoId": -69439617021913,
+   "name": "Backwards Compatibility (retail)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Unmodified backwards compatibility files. Will work on unmodified system.",
+   "author": "Microsoft",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Hddx:\\Compatibility\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/17/Unmodified_Retail_Xefu_Pack.7z",
+    "path": "Hddx:\\Compatibility\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Unmodified backwards compatibility files.\n\nWill work on unmodified system.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/connectx",
+   "repoId": -232829436704159,
+   "name": "ConnectX",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "SMBv1 client that can be used on an Xbox 360 with Aurora or FreeStyle Dash.",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\Plugins\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/a5/Connectxplugin.7z",
+    "path": "Game:\\Plugins\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/debugger",
+   "repoId": -194193038226012,
+   "name": "Debugger Tools (DashLaunch plugins)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs JRPC2.xex, RPC.xex, and xbdm.xex to your USB drive. Configure as…",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\Debug\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/f/f9/Debugger_Tools.7z",
+    "path": "Usb0:\\Plugins\\Debug\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Installs JRPC2.xex, RPC.xex, and xbdm.xex to your USB drive.\n\nConfigure as plugins in DashLaunch to enable debugging for XCE Tools, Peek Poker, or X360DebuggerWV.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/hiddriver",
+   "repoId": -145927705633035,
+   "name": "hiddriver360 (DashLaunch plugin)",
+   "version": "0.6b",
+   "category": "apps",
+   "format": "files",
+   "summary": "Experimental on-console HID driver focussing on providing third party…",
+   "author": "EinTim",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\hiddriver360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/af/Hiddriver.7z",
+    "path": "Usb0:\\Plugins\\hiddriver360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Experimental on-console HID driver focussing on providing third party controller support to the Xbox 360 without USB patches or dongles.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/hiddriverkbm",
+   "repoId": -147637908555713,
+   "name": "hiddriver360 w/ Keyboard Emu (DashLaunch",
+   "version": "0.4",
+   "category": "apps",
+   "format": "files",
+   "summary": "Experimental on-console HID driver focussing on providing third party…",
+   "author": "EinTim",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\hiddriver360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/6/6b/HiddriverKbm.7z",
+    "path": "Usb0:\\Plugins\\hiddriver360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Experimental on-console HID driver focussing on providing third party controller support to the Xbox 360 without USB patches or dongles.\n\\This version enables experimental controller emulation with USB keyboards, but disables the ability to directly type text with external keyboards.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/hvp2",
+   "repoId": -87483005573231,
+   "name": "HvP2 (DashLaunch plugin)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs hvp2.xex to your USB drive. Configure as plugins in DashLaunch to…",
+   "author": "Xx jAmes t xX, Chr0m3 x MoDz",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\HvP2\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/87/HvP2.7z",
+    "path": "Usb0:\\Plugins\\HvP2\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Installs hvp2.xex to your USB drive.\n\nConfigure as plugins in DashLaunch to allow running development builds on a RGH/JTAG.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/mupen64",
+   "repoId": -183580038379270,
+   "name": "Mupen64-360 (N64)",
+   "version": "0.993 Beta 2",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Wii64, which is a port of Mupen64. Installs to USB storage device.",
+   "author": "GliGli",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Mupen64\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/b/ba/Mupen64-360.7z",
+    "path": "Usb0:\\Mupen64\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/nova",
+   "repoId": -89565360966343,
+   "name": "Nova.xex (NetISO compatible)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs a modified version of the Nova plugin that enables support for NetISO.",
+   "author": "Unknown",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\Plugins\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/a/ab/Nova.7z",
+    "path": "Game:\\Plugins\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/netiso",
+   "repoId": -265218410880797,
+   "name": "NetISO (DashLaunch plugin)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A plugin that allows for streaming ISO files from a computer to an Xbox 360…",
+   "author": "c0z",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\NetISO\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/b/bd/Netiso.7z",
+    "path": "Usb0:\\Plugins\\NetISO\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "A plugin that allows for streaming ISO files from a computer to an Xbox 360 over the network. \n\nYou will need to edit the txt file with your computer's IP address.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/nulldc",
+   "repoId": -24718647860672,
+   "name": "NullDC (Dreamcast)",
+   "version": "1",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of NullDC. Installs to USB storage device.",
+   "author": "GliGli",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\NullDC\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/54/NULLDC_360.7z",
+    "path": "Usb0:\\NullDC\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/repobrowserupdate",
+   "repoId": -196549471188589,
+   "name": "Aurora Repo Browser INI Update",
+   "version": "1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Updates the Aurora Repo Browser's Repos.ini file in order to not be restricted…",
+   "author": "Phoenix",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\AuroraRepo\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/26/Repos.ini",
+    "path": "Game:\\User\\Scripts\\Utility\\AuroraRepo\\",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Updates the Aurora Repo Browser's Repos.ini file in order to not be restricted to XboxUnity.\n This will allow for access of far more utility scripts.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/repobrowser",
+   "repoId": -181536454504059,
+   "name": "Aurora Repo Browser INI Restore",
+   "version": "1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Restores the Aurora Repo Browser's Repos.ini file to the default one.",
+   "author": "Phoenix",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Game:\\User\\Scripts\\Utility\\AuroraRepo\\"
+   },
+   "package": {
+    "url": "https://raw.githubusercontent.com/XboxUnity/AuroraScripts/refs/heads/master/AuroraRepo/Repos.ini",
+    "path": "Game:\\User\\Scripts\\Utility\\AuroraRepo\\"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/sdlquake",
+   "repoId": -211439472929544,
+   "name": "SDL-Quake",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A LibXenon port of Quake. Installs to USB storage device.",
+   "author": "Lantus",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\SDL Quake\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/48/SDL-Quake.7z",
+    "path": "Usb0:\\SDL Quake\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/snes9xgx",
+   "repoId": -105223083404704,
+   "name": "Snes9x GX (SNES)",
+   "version": "Beta 001",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of Snes9x GX. Installs to USB storage device.",
+   "author": "tmbinc",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Snes9x GX\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/e/ec/Snes9x-Gx-Beta001.7z",
+    "path": "Usb0:\\Snes9x GX\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/smsplus",
+   "repoId": -201574505434246,
+   "name": "SMS Plus (Master System / Game Gear)",
+   "version": "140909a",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of the SMS Plus emulator. Installs to USB storage device.",
+   "author": "Ced2911",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\SMS Plus\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/5/5e/SMS_Plus_140909a.7z",
+    "path": "Usb0:\\SMS Plus\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/tank360",
+   "repoId": -9964315954876,
+   "name": "Tank360",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "An original game. Installs to USB storage device.",
+   "author": "JQE",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Tank360\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/4f/Tank360.7z",
+    "path": "Usb0:\\Tank360\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/ubuntu1010",
+   "repoId": -169831531303678,
+   "name": "Ubuntu 10.10",
+   "version": "Beta 5",
+   "category": "apps",
+   "format": "files",
+   "summary": "Installs to root of USB storage device.",
+   "author": "Free60",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/4/41/XellLaunch.7z",
+    "path": "Usb0:\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "parts": [
+    {
+     "url": "https://consolemods.org/wiki/images/0/04/Xell-1f.7z",
+     "path": "Usb0:\\",
+     "archive": "7z",
+     "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+    },
+    {
+     "url": "https://consolemods.org/wiki/images/b/bc/Ubuntu-10.10-xenon-beta5.7z",
+     "path": "Usb0:\\",
+     "archive": "7z",
+     "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+    }
+   ],
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/usbdsecpatch",
+   "repoId": -68447763406193,
+   "name": "UsbdSecPatch (DashLaunch plugin)",
+   "version": "1.1",
+   "category": "apps",
+   "format": "files",
+   "summary": "Allows you to use any USB controller. Not required with FreeMyXe/XeUnshackle.…",
+   "author": "InvoxiPlayGames",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\UsbdSecPatch\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/8/89/UsbdSecPatch.7z",
+    "path": "Usb0:\\Plugins\\UsbdSecPatch\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Allows you to use any USB controller. Not required with FreeMyXe/XeUnshackle.\n\nYou must unplug and replug the device sometime after the bootup animation finishes.",
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/dvdregionpatch",
+   "repoId": -244131127942036,
+   "name": "DVDRegionPatch (DashLaunch plugin)",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "A plugin that allows for playing DVD-Video discs from any region.",
+   "author": "Li",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Plugins\\DVDRegionPatch\\DVDRegionPatch.xex"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/2/27/DVDRegionPatch.xex",
+    "path": "Usb0:\\Plugins\\DVDRegionPatch\\DVDRegionPatch.xex",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/xenu",
+   "repoId": -254965895208461,
+   "name": "Xenu",
+   "version": "1.0",
+   "category": "apps",
+   "format": "files",
+   "summary": "The open source Xenu dashboard. Installs to USB storage device.",
+   "author": "Diggs",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\Xenu\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/18/Xenu_Dashboard.7z",
+    "path": "Usb0:\\Xenu\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/xmplayer",
+   "repoId": -70410596154728,
+   "name": "XMPlayer",
+   "version": "0.0.4",
+   "category": "apps",
+   "format": "files",
+   "summary": "A port of MPlayer. Installs to USB storage device.",
+   "author": "Free60",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\XMPlayer\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/1/1b/Xmplayer_0.0.4.7z",
+    "path": "Usb0:\\XMPlayer\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/xell",
+   "repoId": -82885152895662,
+   "name": "XeLL (Free60)",
+   "version": "7cc3c06",
+   "category": "apps",
+   "format": "files",
+   "summary": "Latest upstream binary of XeLL Reloaded. Installs to the root of the USB drive.",
+   "author": "Free60, Mitchell Waite",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/3/31/Xell-free60.7z",
+    "path": "Usb0:\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "section": "consolemods"
+  },
+  {
+   "id": "consolemods.org/other/xell2",
+   "repoId": -251408387940,
+   "name": "XeLL (awardxell)",
+   "version": "1.9",
+   "category": "apps",
+   "format": "files",
+   "summary": "Alternative binary for XeLL that has the themeing of a 90's PC BIOS, while…",
+   "author": "Free60, Mitchell Waite",
+   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",
+   "target": {
+    "type": "Other",
+    "path": "Usb0:\\"
+   },
+   "package": {
+    "url": "https://consolemods.org/wiki/images/0/04/Xell-1f.7z",
+    "path": "Usb0:\\",
+    "archive": "7z",
+    "userAgent": "Silverdash360-Store/1 (Aurora-compatible; +https://github.com/Digiex/Silverdash360-Store)"
+   },
+   "attested": false,
+   "via": {
+    "id": "consolemods",
+    "name": "ConsoleMods.org (Derf's Xbox 360 Homebrew Store)",
+    "url": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store"
+   },
+   "description": "Alternative binary for XeLL that has the themeing of a 90's PC BIOS, while having fixes to properly support zero fuse consoles.\nInstalls to the root of the USB drive.",
+   "section": "consolemods"
+  }
+ ]
+}
