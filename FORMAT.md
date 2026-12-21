@@ -108,8 +108,8 @@ One assembly and nothing else. Silverdash installs it as `Shells\<id>.dll`. The 
 
 Plugin ids, plugin assembly names and shell ids are shared by everything installed on a console, so each belongs to
 the first app listed with it. An app whose release takes one listed by another is refused until it changes it.
-Assembly names starting with `System`, `Microsoft`, `Avalonia`, `Adk360`, `Silverdash360`, `SkiaSharp` or
-`HarfBuzzSharp`, and shell or plugin ids Silverdash uses itself, are taken already.
+Assembly names and shell ids starting with `System`, `Microsoft`, `Avalonia`, `Adk360`, `Silverdash360`, `SkiaSharp`,
+`HarfBuzzSharp`, `MicroCom`, `SharpCompress` or `adkmedia`, and shell or plugin ids Silverdash uses itself, are taken already.
 
 ## What the store publishes: `index.json`
 

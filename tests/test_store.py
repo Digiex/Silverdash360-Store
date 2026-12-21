@@ -187,13 +187,15 @@ class CrawlTests(Folder):
         b = self.publish('bob/stars', manifest(), fake.plugin_package('stars', assembly='Bob.Stars'))
         c = self.publish('carol/hub', manifest(category='shells', fmt='shell'), fake.shell_package('hub'))
         d = self.publish('dave/sys', manifest(), fake.plugin_package('sys', assembly='System.Fun'))
-        for r in (a, b, c, d):
+        e = self.publish('erin/zip', manifest(category='shells', fmt='shell'), fake.shell_package('sharpcompress'))
+        for r in (a, b, c, d, e):
             self.register(r)
         listed, statuses = self.crawl()
         self.assertEqual([x['id'] for x in listed], ['alice/stars'])
         self.assertIn('belongs to alice/stars', statuses[1]['problems'][0])
         self.assertIn('Silverdash\'s own', statuses[2]['problems'][0])
         self.assertIn('starts with', statuses[3]['problems'][0])
+        self.assertIn('starts with', statuses[4]['problems'][0])
 
     def test_a_bad_release_keeps_the_last_good(self):
         r = self.publish('someone/starfall', manifest(), fake.plugin_package())

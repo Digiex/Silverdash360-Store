@@ -9,7 +9,8 @@ from . import checks
 # Ids Silverdash uses itself: the built-in shell and the sections plugins' shelves can't take.
 BUILT_IN_IDS = ('hub', 'home', 'games', 'apps', 'media', 'me', 'settings', 'shells', 'plugins')
 RESERVED_ASSEMBLY_PREFIXES = ('System', 'Microsoft', 'Avalonia', 'Adk360', 'Silverdash360', 'SkiaSharp',
-                              'HarfBuzzSharp', 'mscorlib', 'netstandard', 'WindowsBase')
+                              'HarfBuzzSharp', 'MicroCom', 'SharpCompress', 'adkmedia', 'mscorlib', 'netstandard',
+                              'WindowsBase')
 
 
 def asset_key(a):
@@ -50,10 +51,10 @@ class Claims:
             what = {'plugin': 'plugin id', 'assembly': 'assembly name', 'shell': 'shell id', 'folder': 'Apps folder'}[kind]
             if kind in ('plugin', 'shell') and key in self.ids:
                 problems.append('The %s %s is Silverdash\'s own.' % (what, key))
-            elif kind == 'assembly' and any(key == p.lower() or key.startswith(p.lower() + '.')
+            elif kind in ('assembly', 'shell') and any(key == p.lower() or key.startswith(p.lower() + '.')
                                             for p in self.prefixes):
-                problems.append('The assembly name %s starts with a name the console\'s own assemblies use.'
-                                % entry.get('assembly'))
+                problems.append('The %s %s starts with a name the console\'s own assemblies use.'
+                                % (what, entry.get('assembly') if kind == 'assembly' else entry.get('shellId')))
             elif self.owner.get((kind, key), repo_id) != repo_id:
                 other = self.owner[(kind, key)]
                 problems.append('The %s %s belongs to %s, listed before it.' % (what, key, names.get(other, other)))
