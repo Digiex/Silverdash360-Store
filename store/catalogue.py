@@ -124,6 +124,7 @@ def candidate(api, source, app, cache, workdir):
         'version': app['version'].strip()[:32],
         'category': source.get('categories', {}).get(app.get('category'), 'apps'),
         'format': 'xex',
+        'platform': 'xbox360',
         'summary': summary_of(app['sentence']),
         'author': (app.get('author') or repo['owner']['login']).strip(),
         'source': repo['html_url'],

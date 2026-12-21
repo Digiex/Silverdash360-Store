@@ -25,7 +25,9 @@ apps from the releases themselves.
    - `plugin`: a Silverdash plugin, which runs inside Silverdash;
    - `shell`: a Silverdash dashboard shell.
 
-   Apps and games can be either an `xex` or a `plugin`.
+   Apps and games can be either an `xex` or a `plugin`. The manifest's `platform` says what it runs on: an `xex` runs
+   on the Xbox 360 (`xbox360`), and a plugin or shell on the console and on Silverdash360 for Windows alike
+   (`managed`) unless it says `xbox360` or `windows`.
 2. **Open an "Add my app" issue** here, naming your repository. The store's workflow checks the request and the
    release, answers on the issue and closes it, usually within a couple of minutes. It needs:
    - you to own the repository, to have published its latest release, or to be named in its manifest's

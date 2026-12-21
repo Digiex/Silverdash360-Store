@@ -13,9 +13,13 @@ import os
 import sys
 
 from . import catalogue
+from . import checks
 from . import feeds
 from . import release as rel
 from .github import Api, GitHubError
+
+# The web page's names for what an app runs on.
+PLATFORM_NAMES = {'xbox360': 'Xbox 360', 'windows': 'Windows', 'managed': 'Xbox 360 and Windows'}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -224,6 +228,8 @@ def crawl(site, api, only=None, log=print, root=ROOT):
             sections.append(dict(source['section'], url=source.get('page') or source['url']))
             section_of[source['id']] = source['section']['id']
     for a in listed:
+        # Every entry says what it runs on, catalogues' and feeds' and those kept from an earlier index too.
+        a.setdefault('platform', checks.default_platform(a.get('format')))
         a.pop('section', None)
         if a.get('via') and a['via']['id'] in section_of:
             a['section'] = section_of[a['via']['id']]
@@ -335,7 +341,8 @@ def page(listed, statuses, generated, sections=()):
                                           (' <span class="badge">built from source</span>' if a.get('attested') else '') +
                                           (' <small>(from %s)</small>' % e(a['via']['name'])
                                            if a.get('via') and not a.get('section') else ''),
-                                          e(a['summary']), e(a['author']), e(a['format'])))
+                                          e(a['summary']), e(a['author']),
+                                          e(a['format'] + ', ' + PLATFORM_NAMES.get(a['platform'], a['platform']))))
     problems = [s for s in statuses if s['problems']]
     if problems:
         rows.append('<h2>Problems</h2><ul>')

@@ -236,6 +236,7 @@ def candidate(api, source, lst, section, item, host, used_ids):
         'version': ' '.join(item.get('itemversion', '').split())[:32] or '-',
         'category': lst['category'],
         'format': 'files',
+        'platform': 'xbox360',
         'summary': catalogue.summary_of(summary_text),
         'author': ' '.join(item.get('itemauthor', '').split())[:64] or 'Unknown',
         'source': repo['html_url'] if repo else (link.group(1) if link and link.group(1).startswith('https://')

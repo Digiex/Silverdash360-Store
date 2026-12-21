@@ -68,6 +68,23 @@ class ManifestTests(unittest.TestCase):
             _, problems = checks.check_manifest(json.dumps(manifest(category=cat, fmt=fmt)).encode(), {'app.zip': 1})
             self.assertEqual(problems == [], ok, (cat, fmt, problems))
 
+    def test_platform_by_format(self):
+        for fmt, cat, platform, want in (('xex', 'apps', None, 'xbox360'), ('plugin', 'games', None, 'managed'),
+                                         ('shell', 'shells', None, 'managed'), ('plugin', 'plugins', 'windows', 'windows'),
+                                         ('plugin', 'apps', 'xbox360', 'xbox360'), ('xex', 'games', 'xbox360', 'xbox360')):
+            more = {'platform': platform} if platform else {}
+            m, problems = checks.check_manifest(json.dumps(manifest(category=cat, fmt=fmt, **more)).encode(),
+                                                {'app.zip': 1})
+            self.assertEqual((problems, m['platform']), ([], want), (fmt, platform))
+
+    def test_platform_the_format_cant_run_on(self):
+        for fmt, cat, platform in (('xex', 'apps', 'windows'), ('xex', 'apps', 'managed'), ('plugin', 'games', 'linux'),
+                                   ('shell', 'shells', 'Windows')):
+            _, problems = checks.check_manifest(
+                json.dumps(manifest(category=cat, fmt=fmt, platform=platform)).encode(), {'app.zip': 1})
+            self.assertEqual(len(problems), 1, (fmt, platform, problems))
+            self.assertIn('"platform"', problems[0])
+
     def test_assets_are_the_release_own(self):
         m = manifest(package='other.zip', screenshots=['a.png', 'https://example.com/b.png'])
         _, problems = checks.check_manifest(json.dumps(m).encode(), {'a.png': 1})
@@ -209,6 +226,30 @@ class CrawlTests(Folder):
         self.publish('someone/starfall', manifest(version='2.1'), fake.plugin_package(version='2.1'), tag='v2.1')
         listed, statuses = self.crawl()
         self.assertEqual((listed[0]['version'], statuses[0]['problems']), ('2.1', []))
+
+    def test_platform_is_listed(self):
+        a = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        b = self.publish('someone/winplug', manifest(name='Win', platform='windows'),
+                         fake.plugin_package(pid='winplug', assembly='Someone.WinPlug'))
+        self.register(a)
+        self.register(b)
+        listed, _ = self.crawl()
+        self.assertEqual(sorted((x['id'], x['platform']) for x in listed),
+                         [('someone/starfall', 'managed'), ('someone/winplug', 'windows')])
+        self.assertIn('plugin, Xbox 360 and Windows', self.site_bytes('index.html')['index.html'].decode())
+
+    def test_kept_entry_from_an_older_index_gets_a_platform(self):
+        r = self.publish('someone/starfall', manifest(), fake.plugin_package())
+        self.register(r)
+        self.crawl()
+        index = self.site_file('index.json')
+        del index['apps'][0]['platform']
+        with open(os.path.join(self.site, 'index.json'), 'w', encoding='utf-8') as f:
+            json.dump(index, f)
+        self.publish('someone/starfall', manifest(version='2.0'), fake.plugin_package(version='1.9'), tag='v2.0')
+        listed, _ = self.crawl()
+        self.assertEqual((listed[0]['version'], listed[0]['platform']), ('1.0.0', 'managed'))
+        self.assertEqual(self.site_file('index.json')['apps'][0]['platform'], 'managed')
 
     def test_no_manifest_isnt_listed(self):
         r = self.gh.add_repo('someone/thing')
@@ -434,6 +475,7 @@ class CatalogueTests(Folder):
     def test_lists_catalogue_apps(self):
         listed, _ = self.crawl()
         a = listed[0]
+        self.assertEqual(a['platform'], 'xbox360')
         self.assertEqual((a['id'], a['repoId'], a['category'], a['format'], a['install'], a['launch']),
                          ('xeno/starship-xenon', self.starship, 'games', 'xex', 'Apps/starship', 'starship.xex'))
         self.assertEqual((a['via']['id'], a['needs'], a['package']['sha256']),
@@ -612,6 +654,7 @@ class FeedTests(Folder):
         from store import feeds
         apps = self.listed()
         self.assertEqual(sorted(apps), ['games/snake', 'live/dash', 'other/patch', 'other/plugin', 'other/restore'])
+        self.assertEqual({x['platform'] for x in self.site_file('index.json')['apps']}, {'xbox360'})
         a = apps['games/snake']
         self.assertEqual((a['id'], a['repoId'], a['category'], a['format'], a['install'], a['version']),
                          ('mods.example/games/snake', feeds.key_id('mods.example/games/snake'), 'games', 'files',

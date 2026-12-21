@@ -25,6 +25,7 @@ Assets are named by file name, not URL, so everything an app lists comes from it
   "version": "1.2.0",
   "category": "games",
   "format": "plugin",
+  "platform": "managed",
   "package": "Starfall-1.2.0.zip",
   "summary": "Catch the falling stars before they reach the ground.",
   "description": "A longer description, shown on the app's page.\n\nLine breaks are kept.",
@@ -44,6 +45,7 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `version` | yes | Up to 32 characters, shown as it is. Updates are found by release, not by comparing versions. |
 | `category` | yes | `apps`, `games`, `plugins` or `shells`. |
 | `format` | yes | `xex`, `plugin` or `shell`; which ones a category takes is in the next table. |
+| `platform` | no | What it runs on: `xbox360`, `windows` or `managed` (both); which ones a format takes, and what it is when the manifest doesn't say, is in the table after next. |
 | `package` | yes | The zip's asset name. |
 | `summary` | yes | One line, up to 80 characters. |
 | `description` | no | Up to 4000 characters. |
@@ -62,6 +64,18 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `games` | `xex` or `plugin` |
 | `plugins` | `plugin` |
 | `shells` | `shell` |
+
+| Format | Platforms | Without `platform` |
+|---|---|---|
+| `xex` | `xbox360` | `xbox360` |
+| `plugin` | `managed`, `xbox360` or `windows` | `managed` |
+| `shell` | `managed`, `xbox360` or `windows` | `managed` |
+
+A plugin or a shell is .NET code, which Silverdash360 loads on the console and on a Windows PC alike: that's
+`managed`. One that calls what only the console has (its kernel, XAM) is `xbox360`, and one that calls what only a PC
+has (Windows, Steam) is `windows`. Silverdash360 lists only what runs where it runs: on the console `xbox360` and
+`managed`, on a PC `windows` and `managed`. Silverdash360 versions from before `platform` list every entry, so an
+`xbox360` or `windows` plugin should also give the `minSilverdash` of the first version that reads it.
 
 Other fields are ignored, so later schemas can add some.
 
@@ -133,6 +147,7 @@ later release fails one, the app keeps its last good release in the index, and `
       "version": "1.2.0",
       "category": "games",
       "format": "plugin",
+      "platform": "managed",
       "summary": "Catch the falling stars before they reach the ground.",
       "description": "...",
       "author": "someone",
@@ -165,6 +180,10 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`release`** is the release's number, for an app listed from its own releases.
 - **An update** is a different `package.sha256`: Silverdash compares that. A feed's item (the `files` format, below)
   has no hash: for it, an update is a different `version` or package `url`.
+- **`platform`** is what it runs on, in every entry: the manifest's, or its format's when the manifest doesn't say.
+  Catalogues' and feeds' items are `xbox360`. Silverdash360 reads an entry without one, from an index or a
+  `silverdash-store.json` written before it was there, by its format: `xex` and `files` are `xbox360`, `plugin` and
+  `shell` are `managed`.
 - **`install`** is where it goes. `Apps/<folder>` is a folder on the drive the player picks: an app goes in that
   drive's `Apps\<folder>` and a game (`category` `games`) in its `Games\<folder>`, where Silverdash lists them.
   `Plugins/<id>` and `Shells/<id>.dll` are in the folder Silverdash runs from.
@@ -198,7 +217,7 @@ last read.
 The store also lists the apps of the catalogues `sources.json` names. Today that's xenosworks's
 [Homebrew App Catalogue](https://github.com/xenosworks/homebrew-app-catalogue), whose entries are added by pull
 request there. Its `catalogue.json` gives each app's source repository, its package's address, size and SHA-256, and the
-executable to start. From each entry the store makes an `xex` app:
+executable to start. From each entry the store makes an `xex` app, `platform` `xbox360`:
 
 | Store | From the catalogue |
 |---|---|
@@ -262,6 +281,7 @@ Each item becomes an entry of the format `files`:
   "version": "1.0.1",
   "category": "games",
   "format": "files",
+  "platform": "xbox360",
   "summary": "An open-source port of Minesweeper.",
   "author": "Wojtan",
   "source": "https://consolemods.org/wiki/Xbox_360:Homebrew_Store",

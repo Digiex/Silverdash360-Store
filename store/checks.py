@@ -8,6 +8,15 @@ import zlib
 
 MANIFEST = 'silverdash-app.json'
 CATEGORIES = {'apps': ('xex', 'plugin'), 'games': ('xex', 'plugin'), 'plugins': ('plugin',), 'shells': ('shell',)}
+# What each format runs on, the first the one it is when the manifest doesn't say. "managed" runs on both: a plugin or a
+# shell is .NET code that Silverdash360 loads on the console and on a PC, unless it calls one's own APIs.
+PLATFORMS = {'xex': ('xbox360',), 'files': ('xbox360',), 'plugin': ('managed', 'xbox360', 'windows'),
+             'shell': ('managed', 'xbox360', 'windows')}
+
+
+def default_platform(fmt):
+    """The platform an entry of a format is when nothing says: xbox360 for anything not .NET."""
+    return PLATFORMS.get(fmt, ('xbox360',))[0]
 MAX_UNPACKED = 1 << 30
 MAX_ICON = 1 << 20
 MAX_SCREENSHOT = 2 << 20
@@ -85,6 +94,13 @@ def check_manifest(data, assets):
     elif fmt not in CATEGORIES[category]:
         problems.append('A "%s" app\'s "format" must be %s.' % (category, ' or '.join(CATEGORIES[category])))
     out['category'], out['format'] = category, fmt
+    platform = m.get('platform')
+    if fmt in PLATFORMS:
+        if platform is None:
+            platform = default_platform(fmt)
+        elif platform not in PLATFORMS[fmt]:
+            problems.append('A "%s" app\'s "platform" must be %s.' % (fmt, ' or '.join(PLATFORMS[fmt])))
+    out['platform'] = platform
     if out['launch'] is not None:
         if fmt != 'xex':
             problems.append('Only an xex app has a "launch".')

@@ -100,6 +100,7 @@ def check(api, repo, release, cache, workdir=None):
         'version': m['version'],
         'category': m['category'],
         'format': m['format'],
+        'platform': m['platform'],
         'summary': m['summary'],
         'author': repo['owner']['login'],
         'source': repo['html_url'],
