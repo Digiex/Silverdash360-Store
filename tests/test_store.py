@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from store import checks, crawl, register
+from store import web, checks, crawl, register
 from store import release as rel
 from tests import fake
 from tests.fake import FakeGitHub, manifest
@@ -236,7 +236,31 @@ class CrawlTests(Folder):
         listed, _ = self.crawl()
         self.assertEqual(sorted((x['id'], x['platform']) for x in listed),
                          [('someone/starfall', 'managed'), ('someone/winplug', 'windows')])
-        self.assertIn('plugin, Xbox 360 and Windows', self.site_bytes('index.html')['index.html'].decode())
+        page = self.site_bytes('index.html')['index.html'].decode()
+        self.assertIn('data-platform="managed"', page)
+        self.assertIn('<span>Xbox 360</span><span>Windows</span>', page)
+        self.assertIn('data-platform="windows"', page)
+
+    def test_page_escapes_what_developers_write(self):
+        app = {'id': 'x/y"><b>', 'name': '<img src=x onerror=alert(1)>', 'version': '1', 'category': 'apps',
+               'format': 'xex', 'platform': 'xbox360', 'summary': '"><script>alert(1)</script>', 'author': '<i>me</i>',
+               'source': 'javascript:alert(1)', 'icon': 'javascript:alert(2)', 'package': {'size': 1},
+               'via': {'id': 'v', 'name': '</script><script>alert(3)</script>'}}
+        page = web.page([app], [{'repo': 'x/<y>', 'problems': ['<u>']}], '2026-01-01T00:00:00Z')
+        for bad in ('<img src=x', '<script>alert', '<i>me', 'href="javascript:', 'src="javascript:', '<u>', '<y>'):
+            self.assertNotIn(bad, page)
+
+    def test_page_has_its_files_and_every_language(self):
+        self.crawl()
+        page = self.site_bytes('index.html')['index.html'].decode()
+        for name in web.FILES:
+            self.assertIn(name + '?v=', page)
+            self.assertTrue(os.path.exists(os.path.join(self.site, name)))
+        with open(os.path.join(web.WEB, 'words.json'), encoding='utf-8') as f:
+            words = json.load(f)
+        self.assertEqual([code for code, _ in web.LANGUAGES], list(words))
+        for code, own in words.items():
+            self.assertLessEqual(set(words['en']), set(own), code)
 
     def test_kept_entry_from_an_older_index_gets_a_platform(self):
         r = self.publish('someone/starfall', manifest(), fake.plugin_package())
@@ -798,9 +822,10 @@ class FeedTests(Folder):
         self.assertNotIn('section', [a for a in listed if a['id'] == 'ann/own'][0])
         with open(os.path.join(self.site, 'index.html'), encoding='utf-8') as f:
             page = f.read()
-        self.assertLess(page.index('<h2>Games</h2>'), page.index('<h2 class="section">'))
-        self.assertIn('<h2 class="section">Mods Store</h2>', page)
-        self.assertLess(page.index('<h2 class="section">Mods Store</h2>'), page.index('Snake'))
+        # The page has every item in one list, each with its source, and says whose the section is.
+        self.assertIn('Mods Store', page)
+        self.assertIn('Someone&#x27;s store', page)
+        self.assertIn('Snake', page)
         # Without the section, the same apps are back among the store's own.
         del sources['feeds'][0]['section']
         self.write('sources.json', sources)

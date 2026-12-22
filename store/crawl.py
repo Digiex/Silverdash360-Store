@@ -3,11 +3,10 @@
     python -m store.crawl [--site site] [--only REPO_ID]
 
 Reads apps.json, blocklist.json and reserved.json beside this folder, and the site's last index.json and cache.json
-(the published branch, checked out as the site folder). Writes index.json, status.json, cache.json and index.html
-there. An app whose new release fails a check keeps its last good release in the index; status.json says why."""
+(the published branch, checked out as the site folder). Writes index.json, status.json, cache.json and the web page
+(web.py) there. An app whose new release fails a check keeps its last good release in the index; status.json says why."""
 import argparse
 import datetime
-import html
 import json
 import os
 import sys
@@ -16,10 +15,8 @@ from . import catalogue
 from . import checks
 from . import feeds
 from . import release as rel
+from . import web
 from .github import Api, GitHubError
-
-# The web page's names for what an app runs on.
-PLATFORM_NAMES = {'xbox360': 'Xbox 360', 'windows': 'Windows', 'managed': 'Xbox 360 and Windows'}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -246,8 +243,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
              for _, cs in read for c in cs if c.get('entry') and 'sha256' in c['entry']['package']}
     cache['assets'] = {k: v for k, v in cache.get('assets', {}).items() if k in keep}
     save(os.path.join(site, 'cache.json'), cache)
-    with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(page(listed, statuses, generated, sections))
+    web.write(site, listed, statuses, generated, sections)
     open(os.path.join(site, '.nojekyll'), 'w').close()
     return listed, statuses
 
@@ -312,60 +308,6 @@ def crawl_one(api, app, previous, old_status, status, cache, claims, names, bloc
 def status_changed(old):
     # A release that failed before is checked again: the store's own checks may have changed.
     return old is not None and bool(old.get('problems'))
-
-
-def page(listed, statuses, generated, sections=()):
-    """A plain page of what's in the store, for browsers: the store's own categories, then each section's."""
-    e = html.escape
-    rows = []
-    groups = [('h2', cat.capitalize(), [a for a in listed if a['category'] == cat and not a.get('section')], True)
-              for cat in ('apps', 'games', 'plugins', 'shells')]
-    for s in sections:
-        mine = [a for a in listed if a.get('section') == s['id']]
-        groups.append(('section', s, None, False))
-        groups += [('h3', cat.capitalize(), [a for a in mine if a['category'] == cat], False)
-                   for cat in ('apps', 'games', 'plugins', 'shells') if any(a['category'] == cat for a in mine)]
-    for level, title, items, always in groups:
-        if level == 'section':
-            rows.append('<h2 class="section">%s</h2><p>%s. <a href="%s">%s</a></p>'
-                        % (e(title['name']), e(title.get('credit', '')), e(title['url']), e(title['url'])))
-            continue
-        rows.append('<%s>%s</%s>' % (level, title, level))
-        if not items and always:
-            rows.append('<p class="none">Nothing yet.</p>')
-        for a in sorted(items, key=lambda a: a['name'].lower()):
-            icon = '<img src="%s" alt="" width="64" height="64">' % e(a['icon']) if a.get('icon') else \
-                '<div class="noicon"></div>'
-            rows.append('<div class="app">%s<div><a href="%s"><b>%s</b></a> %s%s<br>%s<br><small>by %s, %s</small>'
-                        '</div></div>' % (icon, e(a['source']), e(a['name']), e(a['version']),
-                                          (' <span class="badge">built from source</span>' if a.get('attested') else '') +
-                                          (' <small>(from %s)</small>' % e(a['via']['name'])
-                                           if a.get('via') and not a.get('section') else ''),
-                                          e(a['summary']), e(a['author']),
-                                          e(a['format'] + ', ' + PLATFORM_NAMES.get(a['platform'], a['platform']))))
-    problems = [s for s in statuses if s['problems']]
-    if problems:
-        rows.append('<h2>Problems</h2><ul>')
-        for s in problems:
-            rows.append('<li><b>%s</b>: %s</li>' % (e(s['repo']), ' '.join(e(p) for p in s['problems'])))
-        rows.append('</ul>')
-    return '''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silverdash360 store</title>
-<style>
-body{font-family:system-ui,sans-serif;max-width:860px;margin:2em auto;padding:0 1em;color:#222}
-.app{display:flex;gap:1em;align-items:center;margin:.8em 0}.noicon{width:64px;height:64px;background:#ddd}
-h2.section{margin-top:2em;border-top:2px solid #ccc;padding-top:1em}
-.badge{background:#2a7d2a;color:#fff;border-radius:3px;padding:0 .4em;font-size:.8em}.none{color:#777}
-img{border-radius:6px}
-</style></head><body>
-<h1>Silverdash360 store</h1>
-<p>Homebrew for Silverdash360, from its developers' GitHub releases. <a href="index.json">index.json</a> is what
-Silverdash reads; <a href="status.json">status.json</a> has every registered repository's last check.
-Updated %s.</p>
-%s
-</body></html>
-''' % (e(generated), '\n'.join(rows))
 
 
 def main():

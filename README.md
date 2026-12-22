@@ -144,3 +144,10 @@ ConsoleMods.org lists behind it the store reads, with their agreement; and to xe
 
 The store's code, workflows and documentation are under the PolyForm Noncommercial License 1.0.0
 ([LICENSE.md](LICENSE.md)). The apps it lists are their developers', under their own licenses.
+
+## The web page
+
+`store/web.py` makes the store's page from the same entries as `index.json`, with its files from `store/web`. Its look is
+the Silverdash360 website's: `site.css`, `site.js`, `words.json` and `favicon.png` are copied from that repository by its
+`tools/site_words.py`, so change them there. `store.css` and `store.js`, the filters and an item's details, are the
+store's own. Filters are in the address (`?platform=windows&category=games`), and so is an item (`#owner/repository`).
