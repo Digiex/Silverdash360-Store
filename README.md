@@ -17,16 +17,17 @@ apps from the releases themselves.
 1. **Publish a release** with two assets:
    - `silverdash-app.json`, the manifest: name, version, category, format, a summary, and optionally an icon,
      screenshots and a description;
-   - your package, a zip.
+   - your package: a zip, or the `.xex` or `.exe` itself when the app is that one file.
 
    [FORMAT.md](FORMAT.md) describes both. There are four categories, `apps`, `games`, `plugins` and `shells`, and
-   three formats:
-   - `xex`: an app that runs on its own (`default.xex` and its files);
+   four formats:
+   - `xex`: an app that runs on its own on the console (`default.xex` and its files);
+   - `exe`: a program for a Windows PC, for Silverdash360 for Windows;
    - `plugin`: a Silverdash plugin, which runs inside Silverdash;
    - `shell`: a Silverdash dashboard shell.
 
-   Apps and games can be either an `xex` or a `plugin`. The manifest's `platform` says what it runs on: an `xex` runs
-   on the Xbox 360 (`xbox360`), and a plugin or shell on the console and on Silverdash360 for Windows alike
+   Apps and games can be an `xex`, an `exe` or a `plugin`. The manifest's `platform` says what it runs on: an `xex`
+   runs on the Xbox 360 (`xbox360`), an `exe` on Windows (`windows`), and a plugin or shell on the console and on Silverdash360 for Windows alike
    (`managed`) unless it says `xbox360` or `windows`.
 2. **Open an "Add my app" issue** here, naming your repository. The store's workflow checks the request and the
    release, answers on the issue and closes it, usually within a couple of minutes. It needs:

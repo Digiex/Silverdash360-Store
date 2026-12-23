@@ -74,7 +74,7 @@ class Claims:
             out.append(('assembly', entry['assembly'].lower()))
         if entry.get('shellId'):
             out.append(('shell', entry['shellId'].lower()))
-        if entry.get('format') == 'xex' and entry.get('install'):
+        if entry.get('format') in checks.PROGRAMS and entry.get('install'):
             out.append(('folder', entry['install'].split('/', 1)[1].lower()))
         return out
 
@@ -124,6 +124,9 @@ def check(api, repo, release, cache, workdir=None):
         problems += facts['problems']
         entry['package'] = {'url': a['browser_download_url'], 'size': facts.get('size'),
                             'unpacked': facts.get('unpacked'), 'sha256': facts.get('sha256')}
+        if m['bare']:
+            # Not an archive: the file itself, kept under this name in the app's folder.
+            entry['package']['file'] = m['package']
         entry['attested'] = bool(facts.get('attested'))
         for key in ('pluginId', 'assembly', 'shellId'):
             if facts.get(key):
@@ -158,7 +161,7 @@ def package_facts(api, repo, asset, manifest, workdir):
         facts['problems'].append('The package is larger than 1 GB.')
         return facts
     folder = tempfile.mkdtemp(dir=workdir)
-    path = os.path.join(folder, 'package.zip')
+    path = os.path.join(folder, 'package')
     try:
         try:
             facts['size'], facts['sha256'] = api.download(asset['browser_download_url'], path, checks.MAX_UNPACKED)
@@ -169,8 +172,11 @@ def package_facts(api, repo, asset, manifest, workdir):
             facts['problems'].append('The package couldn\'t be downloaded (%s); tried again next time.' % e)
             facts['transient'] = True
             return facts
-        info, problems = checks.check_package(path, manifest['format'], manifest['version'],
-                                              manifest.get('launch') or 'default.xex')
+        if manifest.get('bare'):
+            info, problems = checks.check_program(path, manifest['format'])
+        else:
+            info, problems = checks.check_package(path, manifest['format'], manifest['version'],
+                                                  manifest.get('launch') or 'default.xex')
         facts.update(info)
         facts['problems'] += problems
         if not problems:
@@ -184,7 +190,7 @@ def package_facts(api, repo, asset, manifest, workdir):
 
 
 def place(entry, repo_name, folders, previous_install=None):
-    """Sets entry['install']. An xex app keeps the folder it had; a new one gets a free one (folders: taken, lower)."""
+    """Sets entry['install']. An xex or exe app keeps the folder it had; a new one gets a free one (folders: taken, lower)."""
     if entry['format'] == 'plugin':
         entry['install'] = 'Plugins/' + entry.get('pluginId', '')
     elif entry['format'] == 'shell':

@@ -1,16 +1,24 @@
 """Checks a release's manifest, package and pictures against FORMAT.md. Every check returns problems as sentences a
 developer can act on; an empty list means it passed."""
 import json
+import os
 import re
 import struct
 import zipfile
 import zlib
 
 MANIFEST = 'silverdash-app.json'
-CATEGORIES = {'apps': ('xex', 'plugin'), 'games': ('xex', 'plugin'), 'plugins': ('plugin',), 'shells': ('shell',)}
+CATEGORIES = {'apps': ('xex', 'exe', 'plugin'), 'games': ('xex', 'exe', 'plugin'), 'plugins': ('plugin',),
+              'shells': ('shell',)}
+# The formats that are a program in a folder of its own under Apps or Games, each with its executable's ending and
+# the file's first bytes: the console's xex, and a Windows PC's exe.
+PROGRAMS = {'xex': ('.xex', b'XEX2', 'an Xbox 360 executable (XEX2)'), 'exe': ('.exe', b'MZ', 'a Windows executable')}
+# The first Silverdash360 that installs a package that is the executable itself, and any exe: the store gives an
+# entry of either at least this "minSilverdash", so the versions before it, which would unzip the file, don't list it.
+BARE_MIN_SILVERDASH = '1.1'
 # What each format runs on, the first the one it is when the manifest doesn't say. "managed" runs on both: a plugin or a
 # shell is .NET code that Silverdash360 loads on the console and on a PC, unless it calls one's own APIs.
-PLATFORMS = {'xex': ('xbox360',), 'files': ('xbox360',), 'plugin': ('managed', 'xbox360', 'windows'),
+PLATFORMS = {'xex': ('xbox360',), 'exe': ('windows',), 'files': ('xbox360',), 'plugin': ('managed', 'xbox360', 'windows'),
              'shell': ('managed', 'xbox360', 'windows')}
 
 
@@ -101,14 +109,12 @@ def check_manifest(data, assets):
         elif platform not in PLATFORMS[fmt]:
             problems.append('A "%s" app\'s "platform" must be %s.' % (fmt, ' or '.join(PLATFORMS[fmt])))
     out['platform'] = platform
+    ending = PROGRAMS[fmt][0] if fmt in PROGRAMS else None
     if out['launch'] is not None:
-        if fmt != 'xex':
-            problems.append('Only an xex app has a "launch".')
-        elif '/' in out['launch'] or '\\' in out['launch'] or not out['launch'].lower().endswith('.xex') or \
-                fatx_name_problem(out['launch']):
-            problems.append('The manifest\'s "launch" must be the name of a .xex at the package\'s root.')
-    if fmt == 'xex' and not out['launch']:
-        out['launch'] = 'default.xex'
+        if not ending:
+            problems.append('Only an xex or exe app has a "launch".')
+        elif program_name_problem(out['launch'], ending):
+            problems.append('The manifest\'s "launch" must be the name of a %s at the package\'s root.' % ending)
     for key in ('package', 'icon'):
         v = m.get(key)
         if v is None:
@@ -117,8 +123,24 @@ def check_manifest(data, assets):
         elif not isinstance(v, str) or v not in assets:
             problems.append('The manifest\'s "%s" (%s) isn\'t an asset of the release.' % (key, v))
         out[key] = v if isinstance(v, str) and v in assets else None
-    if out['package'] and not out['package'].lower().endswith('.zip'):
-        problems.append('The package must be a .zip.')
+    # The package is a zip, or for a program the executable itself, installed alone in the app's folder.
+    name = out['package']
+    out['bare'] = bool(name and ending and name.lower().endswith(ending))
+    if out['bare']:
+        if program_name_problem(name, ending):
+            problems.append('The package\'s name %s %s.' % (name, fatx_name_problem(name)))
+        if out['launch'] and out['launch'] != name:
+            problems.append('The package is the executable itself, so the manifest\'s "launch" can only be its name, '
+                            '%s.' % name)
+        out['launch'] = name
+    elif name and not name.lower().endswith('.zip'):
+        problems.append('The package must be a .zip%s.' % (' or a %s' % ending if ending else ''))
+    elif fmt == 'xex' and not out['launch']:
+        out['launch'] = 'default.xex'
+    elif fmt == 'exe' and not out['launch']:
+        problems.append('An exe app in a zip needs a "launch": the name of the .exe to start, at the package\'s root.')
+    if ending:
+        out['minSilverdash'] = needed_silverdash(out['minSilverdash'], fmt, out['bare'])
     maintainers = m.get('maintainers', [])
     if not isinstance(maintainers, list) or len(maintainers) > MAX_MAINTAINERS or \
             not all(isinstance(x, str) and LOGIN.match(x) for x in maintainers):
@@ -137,6 +159,34 @@ def check_manifest(data, assets):
             problems.append('The screenshot %s isn\'t an asset of the release.' % s)
     out['screenshots'] = [s for s in shots[:MAX_SCREENSHOTS] if s in assets]
     return out, problems
+
+
+def program_name_problem(name, ending):
+    """Whether name isn't an executable of that ending fit for the root of an app's folder."""
+    return '/' in name or '\\' in name or not name.lower().endswith(ending) or fatx_name_problem(name)
+
+
+def version_key(v):
+    return tuple(int(x) for x in v.split('.')) if v and re.match(r'^\d+(\.\d+){0,3}$', v) else ()
+
+
+def needed_silverdash(stated, fmt, bare):
+    """The entry's "minSilverdash": the manifest's, raised to the first version that can install such a package."""
+    if (bare or fmt == 'exe') and version_key(stated) < version_key(BARE_MIN_SILVERDASH):
+        return BARE_MIN_SILVERDASH
+    return stated
+
+
+def check_program(path, fmt):
+    """A package that is the executable itself -> (facts for the index, problems)."""
+    _, magic, what = PROGRAMS[fmt]
+    try:
+        with open(path, 'rb') as f:
+            head = f.read(len(magic))
+        size = os.path.getsize(path)
+    except OSError as e:
+        return {}, ['The package couldn\'t be read: %s.' % e]
+    return {'unpacked': size}, [] if head == magic else ['The package isn\'t %s.' % what]
 
 
 def picture_problem(data, what, png_only, max_size, square=False):
@@ -217,11 +267,12 @@ def check_package(path, fmt, manifest_version, launch='default.xex'):
                 return f.read(4)
 
         try:
-            if fmt == 'xex':
+            if fmt in PROGRAMS:
+                _, magic, what = PROGRAMS[fmt]
                 if launch.lower() not in files:
-                    problems.append('An xex package needs %s at its root.' % launch)
-                elif head(launch.lower()) != b'XEX2':
-                    problems.append('%s isn\'t an Xbox 360 executable (XEX2).' % launch)
+                    problems.append('An %s package needs %s at its root.' % (fmt, launch))
+                elif head(launch.lower())[:len(magic)] != magic:
+                    problems.append('%s isn\'t %s.' % (launch, what))
             elif fmt == 'plugin':
                 for need in ('plugin.json', 'plugin.dll'):
                     if need not in files:

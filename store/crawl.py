@@ -127,11 +127,11 @@ def crawl(site, api, only=None, log=print, root=ROOT):
         catalogue_statuses.append(status)
         log('%s: %d apps%s' % (source['id'], len(candidates), ''.join('\n  - ' + p for p in problems)))
 
-    # An installed xex app keeps its folder, whoever lists it now, while it's still listed by someone.
+    # An installed xex or exe app keeps its folder, whoever lists it now, while it's still listed by someone.
     present = {a['repoId'] for a in apps} | {c['repoId'] for _, cs in read for c in cs
                                             if c['repoId'] is not None and c['repoId'] not in opted_out}
     for a in old_all:
-        if a.get('format') == 'xex' and a['repoId'] in present and a.get('install', '').startswith('Apps/'):
+        if a.get('format') in checks.PROGRAMS and a['repoId'] in present and a.get('install', '').startswith('Apps/'):
             claims.owner.setdefault(('folder', a['install'][5:].lower()), a['repoId'])
 
     def keep_previous(status, previous, repo_id):

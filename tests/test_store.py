@@ -85,6 +85,32 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(len(problems), 1, (fmt, platform, problems))
             self.assertIn('"platform"', problems[0])
 
+    def test_package_that_is_the_executable(self):
+        def check(fmt, package, **more):
+            return checks.check_manifest(json.dumps(manifest(category='apps', fmt=fmt, package=package, **more)).encode(),
+                                         {package: 1})
+        m, problems = check('xex', 'MyApp.xex')
+        self.assertEqual((problems, m['bare'], m['launch'], m['minSilverdash']),
+                         ([], True, 'MyApp.xex', checks.BARE_MIN_SILVERDASH))
+        m, problems = check('exe', 'Game.exe', minSilverdash='2.0')
+        self.assertEqual((problems, m['bare'], m['launch'], m['platform'], m['minSilverdash']),
+                         ([], True, 'Game.exe', 'windows', '2.0'))
+        # A zip stays as it was, with no version asked of Silverdash.
+        m, problems = check('xex', 'app.zip')
+        self.assertEqual((problems, m['bare'], m['launch'], m['minSilverdash']), ([], False, 'default.xex', None))
+        # An exe is new whatever it comes in, and in a zip it says which file starts it.
+        m, problems = check('exe', 'app.zip', launch='Game.exe')
+        self.assertEqual((problems, m['bare'], m['minSilverdash']), ([], False, checks.BARE_MIN_SILVERDASH))
+        self.assertIn('"launch"', check('exe', 'app.zip')[1][0])
+        for fmt, package, more, said in (('xex', 'Game.exe', {}, '.zip or a .xex'), ('exe', 'MyApp.xex', {}, '.zip or a .exe'),
+                                         ('plugin', 'plugin.dll', {}, 'must be a .zip.'),
+                                         ('xex', 'MyApp.xex', {'launch': 'default.xex'}, 'can only be its name'),
+                                         ('xex', 'x' * 40 + '.xex', {}, '42'),
+                                         ('exe', 'Game.exe', {'platform': 'xbox360'}, '"platform"')):
+            problems = check(fmt, package, **more)[1]
+            self.assertEqual(len(problems), 1, (package, problems))
+            self.assertIn(said, problems[0])
+
     def test_assets_are_the_release_own(self):
         m = manifest(package='other.zip', screenshots=['a.png', 'https://example.com/b.png'])
         _, problems = checks.check_manifest(json.dumps(m).encode(), {'a.png': 1})
@@ -123,6 +149,27 @@ class PackageTests(unittest.TestCase):
         self.assertIn('default.xex', problems[0])
         _, problems = self.check(fake.zip_of({'default.xex': b'ELF.'}), 'xex')
         self.assertIn('XEX2', problems[0])
+
+    def test_exe(self):
+        with tempfile.NamedTemporaryFile(delete=False) as f:
+            f.write(fake.zip_of({'Game/Game.exe': b'MZ' + b'\x00' * 60, 'Game/data.pak': b'x'}))
+        try:
+            self.assertEqual(checks.check_package(f.name, 'exe', '1.0.0', 'Game.exe')[1], [])
+            self.assertIn('Other.exe', checks.check_package(f.name, 'exe', '1.0.0', 'Other.exe')[1][0])
+        finally:
+            os.unlink(f.name)
+
+    def test_the_executable_itself(self):
+        for fmt, data, ok in (('xex', b'XEX2' + b'\x00' * 60, True), ('xex', b'MZ\x90\x00', False),
+                              ('exe', b'MZ\x90\x00', True), ('exe', b'PK\x03\x04', False), ('xex', b'', False)):
+            with tempfile.NamedTemporaryFile(delete=False) as f:
+                f.write(data)
+            try:
+                info, problems = checks.check_program(f.name, fmt)
+            finally:
+                os.unlink(f.name)
+            self.assertEqual(problems == [], ok, (fmt, data, problems))
+            self.assertEqual(info['unpacked'], len(data))
 
     def test_paths_stay_inside(self):
         _, problems = self.check(fake.zip_of({'../evil.xex': b'XEX2'}), 'xex')
@@ -198,6 +245,35 @@ class CrawlTests(Folder):
         self.publish('bob/emu', manifest(category='apps', fmt='xex', version='1.1'), fake.xex_package(), tag='v1.1')
         listed, _ = self.crawl()
         self.assertEqual(listed[1]['install'], 'Apps/emu-2')
+
+    def test_a_release_whose_package_is_the_executable(self):
+        xex = b'XEX2' + b'\x00' * 60
+        a = self.publish('alice/Tube', manifest(category='apps', fmt='xex', package='tube.xex'), xex)
+        b = self.publish('bob/Blocks', manifest(category='games', fmt='exe', package='Blocks.exe', minSilverdash='3.0'),
+                         b'MZ' + b'\x00' * 60)
+        c = self.publish('carol/Zipped', manifest(category='apps', fmt='xex'), fake.xex_package())
+        d = self.publish('dan/Broken', manifest(category='apps', fmt='xex', package='broken.xex'), b'MZ not an xex')
+        for r in (a, b, c, d):
+            self.register(r)
+        listed, statuses = self.crawl()
+        by = {x['id']: x for x in listed}
+        self.assertEqual(sorted(by), ['alice/Tube', 'bob/Blocks', 'carol/Zipped'])
+        tube, blocks = by['alice/Tube'], by['bob/Blocks']
+        self.assertEqual((tube['format'], tube['platform'], tube['launch'], tube['install'], tube['minSilverdash']),
+                         ('xex', 'xbox360', 'tube.xex', 'Apps/Tube', checks.BARE_MIN_SILVERDASH))
+        self.assertEqual(tube['package']['file'], 'tube.xex')
+        self.assertEqual((tube['package']['size'], tube['package']['unpacked']), (len(xex), len(xex)))
+        self.assertEqual(tube['package']['sha256'], hashlib.sha256(xex).hexdigest())
+        self.assertEqual((blocks['format'], blocks['platform'], blocks['launch'], blocks['install'],
+                          blocks['minSilverdash']), ('exe', 'windows', 'Blocks.exe', 'Apps/Blocks', '3.0'))
+        # A zipped xex is what every Silverdash360 installs: nothing is asked of it, and it has no file name.
+        self.assertNotIn('minSilverdash', by['carol/Zipped'])
+        self.assertNotIn('file', by['carol/Zipped']['package'])
+        self.assertIn('XEX2', statuses[3]['problems'][0])
+        # Unchanged, it isn't downloaded again; and the folder is kept like a zipped app's.
+        before = len(self.gh.downloads)
+        again, _ = self.crawl()
+        self.assertEqual((len(self.gh.downloads), again), (before, listed))
 
     def test_names_first_come(self):
         a = self.publish('alice/stars', manifest(), fake.plugin_package('stars', assembly='Alice.Stars'))

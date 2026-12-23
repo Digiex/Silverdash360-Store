@@ -10,7 +10,7 @@ release has these assets:
 | Asset | |
 |---|---|
 | `silverdash-app.json` | The manifest, described below. Required. |
-| The package | A zip, named by the manifest's `package`. Required. |
+| The package | A zip, or an `xex` or `exe` app's executable itself, named by the manifest's `package`. Required. |
 | The icon | A PNG, named by the manifest's `icon`. Optional. |
 | Screenshots | PNG or JPEG files, named by the manifest's `screenshots`. Optional. |
 
@@ -44,30 +44,31 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `name` | yes | Up to 40 characters. |
 | `version` | yes | Up to 32 characters, shown as it is. Updates are found by release, not by comparing versions. |
 | `category` | yes | `apps`, `games`, `plugins` or `shells`. |
-| `format` | yes | `xex`, `plugin` or `shell`; which ones a category takes is in the next table. |
+| `format` | yes | `xex`, `exe`, `plugin` or `shell`; which ones a category takes is in the next table. |
 | `platform` | no | What it runs on: `xbox360`, `windows` or `managed` (both); which ones a format takes, and what it is when the manifest doesn't say, is in the table after next. |
-| `package` | yes | The zip's asset name. |
+| `package` | yes | The package's asset name: a `.zip`, or for an `xex` or `exe` app that is one file, the `.xex` or `.exe` itself. |
 | `summary` | yes | One line, up to 80 characters. |
 | `description` | no | Up to 4000 characters. |
 | `icon` | no | A square PNG asset, 64 to 512 pixels on a side, up to 1 MB. |
 | `screenshots` | no | Up to 6 PNG or JPEG assets, up to 2 MB each. |
-| `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. |
+| `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. The store raises it to `1.1` for an `exe`, and for a package that is the executable itself: earlier versions can't install those, and don't list what needs a later version. |
 | `license` | no | An SPDX licence id, such as `MIT`. |
 | `homepage` | no | An `https://` address. |
 | `needs` | no | What the player supplies, in up to 80 characters, such as `Your own copy of the game's data`. |
-| `launch` | no | An `xex` app's executable, at the package's root: `default.xex` unless it says otherwise. |
+| `launch` | no | An `xex` or `exe` app's executable, at the package's root. An `xex` zip's is `default.xex` unless it says otherwise; an `exe` zip has to say. A package that is the executable itself needs none. |
 | `maintainers` | no | Up to 10 GitHub accounts that may register the app or take it off the store, besides the repository's owner and whoever published its latest release. An organisation's repository whose releases its workflow publishes names its people here. |
 
 | Category | Formats |
 |---|---|
-| `apps` | `xex` or `plugin` |
-| `games` | `xex` or `plugin` |
+| `apps` | `xex`, `exe` or `plugin` |
+| `games` | `xex`, `exe` or `plugin` |
 | `plugins` | `plugin` |
 | `shells` | `shell` |
 
 | Format | Platforms | Without `platform` |
 |---|---|---|
 | `xex` | `xbox360` | `xbox360` |
+| `exe` | `windows` | `windows` |
 | `plugin` | `managed`, `xbox360` or `windows` | `managed` |
 | `shell` | `managed`, `xbox360` or `windows` | `managed` |
 
@@ -94,6 +95,26 @@ default.xex         or the manifest's "launch"
 
 Silverdash installs it in a folder of its own under `Apps`. The store chooses the folder's name from the repository's
 name, and keeps it for good: an app a catalogue listed before keeps the catalogue's folder.
+
+**`exe`**: a program for a Windows PC, which Silverdash360 for Windows installs and starts the same way.
+
+```
+Game.exe            the manifest's "launch"
+...                 everything else it needs, as it runs from its folder
+```
+
+**The executable itself.** An `xex` or `exe` app that is one file needs no zip: the manifest's `package` names the
+`.xex` or `.exe` asset. The store checks that it is what its name says (an Xbox 360 executable starts with `XEX2`, a
+Windows one with `MZ`) and that the name suits the console's drives. Silverdash saves it under that name, alone in the
+app's folder, and starts it: `launch` is the package's name.
+
+```json
+{"schema": 1, "name": "Tube", "version": "0.4.6", "category": "apps", "format": "xex",
+ "package": "tube360.xex", "summary": "Watch videos on the console."}
+```
+
+Silverdash360 1.0 unzips every package, so it can't install these or an `exe`. The store gives their entries a
+`minSilverdash` of at least `1.1`, and a Silverdash360 doesn't list what needs a later version than it is.
 
 **`plugin`**: a Silverdash plugin ([PLUGINS.md](https://github.com/Digiex/Silverdash360/blob/avalonia-port/PLUGINS.md)).
 
@@ -182,8 +203,8 @@ later release fails one, the app keeps its last good release in the index, and `
   has no hash: for it, an update is a different `version` or package `url`.
 - **`platform`** is what it runs on, in every entry: the manifest's, or its format's when the manifest doesn't say.
   Catalogues' and feeds' items are `xbox360`. Silverdash360 reads an entry without one, from an index or a
-  `silverdash-store.json` written before it was there, by its format: `xex` and `files` are `xbox360`, `plugin` and
-  `shell` are `managed`.
+  `silverdash-store.json` written before it was there, by its format: `xex` and `files` are `xbox360`, `exe` is
+  `windows`, `plugin` and `shell` are `managed`.
 - **`install`** is where it goes. `Apps/<folder>` is a folder on the drive the player picks: an app goes in that
   drive's `Apps\<folder>` and a game (`category` `games`) in its `Games\<folder>`, where Silverdash lists them.
   `Plugins/<id>` and `Shells/<id>.dll` are in the folder Silverdash runs from.
@@ -192,7 +213,10 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
   ([`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance)): it was built by that
   repository's workflow.
-- **`launch`** (the `xex` format) is the executable to start in the app's folder.
+- **`launch`** (the `xex` and `exe` formats) is the executable to start in the app's folder.
+- **`package.file`** is there when the package isn't an archive but the app's one file, its executable: the name
+  Silverdash saves it under in the app's folder, the same as `launch`. `package.size` and `package.unpacked` are
+  then both the file's size. Such an entry, and every `exe`, has a `minSilverdash` of `1.1` or more.
 - **`via`** is there for an app listed from a catalogue or a feed (below): its `id`, `name` and `url`. Silverdash shows
   `name` as where the app came from.
 - **`section`** is there for an app of a source listed apart from the store's own apps: the `id` of one of the
