@@ -96,7 +96,9 @@ default.xex         or the manifest's "launch"
 Silverdash installs it in a folder of its own under `Apps`. The store chooses the folder's name from the repository's
 name, and keeps it for good: an app a catalogue listed before keeps the catalogue's folder.
 
-**`exe`**: a program for a Windows PC, which Silverdash360 for Windows installs and starts the same way.
+**`exe`**: a program for a Windows PC, which Silverdash360 for Windows installs and starts the same way. Its files'
+names needn't suit the console's drives; the name of its `launch`, or of a package that is the `.exe` itself, still
+does.
 
 ```
 Game.exe            the manifest's "launch"

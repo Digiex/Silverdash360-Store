@@ -250,7 +250,9 @@ def check_package(path, fmt, manifest_version, launch='default.xex'):
             rels.append(rel)
             files[rel.lower()] = (rel, e)
         info['unpacked'] = unpacked
-        problems += name_problems(rels)
+        if fmt != 'exe':
+            # A Windows program's files go on a PC's drive, which takes longer names than the console's.
+            problems += name_problems(rels)
         if unpacked > MAX_UNPACKED:
             problems.append('The package is larger than 1 GB unpacked.')
         if not files:

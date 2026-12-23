@@ -156,6 +156,11 @@ class PackageTests(unittest.TestCase):
         try:
             self.assertEqual(checks.check_package(f.name, 'exe', '1.0.0', 'Game.exe')[1], [])
             self.assertIn('Other.exe', checks.check_package(f.name, 'exe', '1.0.0', 'Other.exe')[1][0])
+            long = fake.zip_of({'Game.exe': b'MZ', 'x' * 60 + '.dll': b'MZ'})
+            with open(f.name, 'wb') as g:
+                g.write(long)
+            self.assertEqual(checks.check_package(f.name, 'exe', '1.0.0', 'Game.exe')[1], [])
+            self.assertIn('42', checks.check_package(f.name, 'xex', '1.0.0', 'default.xex')[1][0])
         finally:
             os.unlink(f.name)
 
