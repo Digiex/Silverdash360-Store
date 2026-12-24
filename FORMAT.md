@@ -173,8 +173,9 @@ Like an `exe`, it gets a `minSilverdash` of at least `1.1`: Silverdash360 1.0 wo
 The plugin's `.xex` is at the package's root, beside the app's, under a name of letters, digits, spaces and
 `. _ - ( ) $`. Silverdash installs the app as any other, then asks whether to have DashLaunch load the plugin, and on
 yes writes its path into a free plugin slot of `launch.ini`; removing the app empties the slot. The plugin is not
-listed as something to start. DashLaunch is told the file by its drive, so the app has to be on the hard drive or the
-first USB drive for the plugin to be loaded: on another drive the app is installed without it. The entry gets a
+listed as something to start. DashLaunch is told the file by its drive, so the app has to be on the hard drive, the
+first USB drive or a memory unit for the plugin to be loaded: on another drive the app is installed without it. A
+plugin the player already put in `launch.ini` by hand, under the same file name, is left as it is. The entry gets a
 `minSilverdash` of at least `1.1`. Only a zip can name one, and only the `xex` format.
 
 ### Names are first come, first served
