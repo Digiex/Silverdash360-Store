@@ -97,6 +97,7 @@ def check_manifest(data, assets):
         'homepage': text(m, 'homepage', 300, False, problems, True),
         'needs': text(m, 'needs', 80, False, problems, True),
         'launch': text(m, 'launch', FATX_MAX, False, problems, True),
+        'dashlaunchPlugin': text(m, 'dashlaunchPlugin', FATX_MAX, False, problems, True),
     }
     if out['minSilverdash'] and not re.match(r'^\d+(\.\d+){0,3}$', out['minSilverdash']):
         problems.append('The manifest\'s "minSilverdash" must be a version such as 1.0.')
@@ -148,11 +149,23 @@ def check_manifest(data, assets):
     elif fmt == 'dashlaunch' and not out['launch']:
         problems.append('A DashLaunch plugin in a zip needs a "launch": the name of the plugin\'s .xex, at the '
                         'package\'s root.')
+    # An app that comes with a DashLaunch plugin of its own, beside its executable in the package.
+    plugin = out['dashlaunchPlugin']
+    if plugin is not None:
+        if fmt != 'xex' or out.get('bare'):
+            problems.append('Only an xex app in a zip has a "dashlaunchPlugin": the name of a DashLaunch plugin\'s .xex '
+                            'at the package\'s root, beside the app\'s.')
+        elif program_name_problem(plugin, '.xex') or not DASHLAUNCH_NAME.match(plugin):
+            problems.append('The manifest\'s "dashlaunchPlugin" must be the name of a .xex at the package\'s root, of '
+                            'letters, digits, spaces and . _ - ( ) $ only: DashLaunch reads no other in a path.')
+        elif plugin.lower() == (out['launch'] or '').lower():
+            problems.append('The manifest\'s "dashlaunchPlugin" is the plugin DashLaunch loads, not the app\'s own '
+                            '"launch" (%s).' % out['launch'])
     if fmt == 'dashlaunch' and out['launch'] and not DASHLAUNCH_NAME.match(out['launch']):
         problems.append('DashLaunch reads only letters, digits, spaces and . _ - ( ) $ in a path, so the plugin\'s '
                         'file can\'t be named %s.' % out['launch'])
     if ending:
-        out['minSilverdash'] = needed_silverdash(out['minSilverdash'], fmt, out['bare'])
+        out['minSilverdash'] = needed_silverdash(out['minSilverdash'], fmt, out['bare'] or plugin is not None)
     maintainers = m.get('maintainers', [])
     if not isinstance(maintainers, list) or len(maintainers) > MAX_MAINTAINERS or \
             not all(isinstance(x, str) and LOGIN.match(x) for x in maintainers):
@@ -238,7 +251,7 @@ def strip_root(names):
     return '', None
 
 
-def check_package(path, fmt, manifest_version, launch='default.xex'):
+def check_package(path, fmt, manifest_version, launch='default.xex', plugin=None):
     """The downloaded zip -> (facts for the index, problems)."""
     problems, info = [], {}
     try:
@@ -287,6 +300,11 @@ def check_package(path, fmt, manifest_version, launch='default.xex'):
                     problems.append('An %s package needs %s at its root.' % (fmt, launch))
                 elif head(launch.lower())[:len(magic)] != magic:
                     problems.append('%s isn\'t %s.' % (launch, what))
+                if plugin:
+                    if plugin.lower() not in files:
+                        problems.append('The manifest\'s "dashlaunchPlugin", %s, isn\'t at the package\'s root.' % plugin)
+                    elif head(plugin.lower())[:4] != b'XEX2':
+                        problems.append('%s isn\'t an Xbox 360 executable (XEX2).' % plugin)
             elif fmt == 'plugin':
                 for need in ('plugin.json', 'plugin.dll'):
                     if need not in files:

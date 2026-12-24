@@ -300,6 +300,40 @@ class CrawlTests(Folder):
         again, _ = self.crawl()
         self.assertEqual((len(self.gh.downloads), again), (before, listed))
 
+    def test_an_app_with_a_dashlaunch_plugin(self):
+        xex = b'XEX2' + b'\x00' * 60
+        files = {'default.xex': xex, 'Tune.xex': xex, 'config.ini': b'a=1'}
+        a = self.publish('alice/Tune', manifest(category='apps', fmt='xex', dashlaunchPlugin='Tune.xex'),
+                         fake.zip_of(files))
+        b = self.publish('bob/Missing', manifest(category='apps', fmt='xex', dashlaunchPlugin='Gone.xex'),
+                         fake.zip_of(files))
+        c = self.publish('carol/NotXex', manifest(category='apps', fmt='xex', dashlaunchPlugin='Tune.xex'),
+                         fake.zip_of(dict(files, **{'Tune.xex': b'MZ' + b'\x00' * 60})))
+        for r in (a, b, c):
+            self.register(r)
+        listed, statuses = self.crawl()
+        self.assertEqual([x['id'] for x in listed], ['alice/Tune'])
+        tune = listed[0]
+        self.assertEqual((tune['format'], tune['install'], tune['launch'], tune['dashlaunchPlugin'],
+                          tune['minSilverdash']),
+                         ('xex', 'Apps/Tune', 'default.xex', 'Tune.xex', checks.BARE_MIN_SILVERDASH))
+        self.assertIn('Gone.xex', statuses[1]['problems'][0])
+        self.assertIn('XEX2', statuses[2]['problems'][0])
+
+        def check(package='app.zip', **more):
+            return checks.check_manifest(json.dumps(manifest(package=package, **more)).encode(), {package: 1})[1]
+        self.assertEqual(check(category='apps', fmt='xex', dashlaunchPlugin='Tune.xex'), [])
+        self.assertIn('"dashlaunchPlugin"', check(category='apps', fmt='xex', dashlaunchPlugin='a+b.xex')[0])
+        self.assertIn('"dashlaunchPlugin"', check(category='apps', fmt='xex', dashlaunchPlugin='sub/Tune.xex')[0])
+        self.assertIn('"dashlaunchPlugin"', check(category='apps', fmt='xex', dashlaunchPlugin='Default.xex')[0])
+        self.assertIn('Only an xex app in a zip', check('app.xex', category='apps', fmt='xex',
+                                                        dashlaunchPlugin='Tune.xex')[0])
+        self.assertIn('Only an xex app in a zip', check(category='plugins', fmt='plugin',
+                                                        dashlaunchPlugin='Tune.xex')[0])
+        # Without one, an xex zip is as before: every Silverdash with a store lists it.
+        m, _ = checks.check_manifest(json.dumps(manifest(category='apps', fmt='xex')).encode(), {'app.zip': 1})
+        self.assertIsNone(m['minSilverdash'])
+
     def test_a_dashlaunch_plugin_goes_in_its_own_place(self):
         xex = b'XEX2' + b'\x00' * 60
         a = self.publish('alice/FpsCounter', manifest(category='dashlaunch', fmt='dashlaunch', package='fps.xex'), xex)

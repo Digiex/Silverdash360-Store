@@ -56,6 +56,7 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `homepage` | no | An `https://` address. |
 | `needs` | no | What the player supplies, in up to 80 characters, such as `Your own copy of the game's data`. |
 | `launch` | no | An `xex` or `exe` app's executable, at the package's root. An `xex` zip's is `default.xex` unless it says otherwise; an `exe` zip has to say. A DashLaunch plugin's zip names the plugin's `.xex` with it. A package that is the executable itself needs none. |
+| `dashlaunchPlugin` | no | For an `xex` app in a zip that comes with a DashLaunch plugin: the plugin's `.xex`, at the package's root. Silverdash offers to have DashLaunch load it. |
 | `maintainers` | no | Up to 10 GitHub accounts that may register the app or take it off the store, besides the repository's owner and whoever published its latest release. An organisation's repository whose releases its workflow publishes names its people here. |
 
 | Category | Formats |
@@ -157,10 +158,24 @@ a free plugin slot of DashLaunch's `launch.ini` (`plugin1` to `plugin5`), so it 
 Removing it empties the slot. DashLaunch has five slots: with none free, Silverdash installs nothing and says so.
 
 DashLaunch reads only letters, digits, spaces and `. _ - ( ) $` in a path, so the plugin's file name can have no
-other character. A release that is an app with a plugin beside it is two things: the store takes the app as an `xex`
-and the plugin as a `dashlaunch` item, each from a repository of its own.
+other character. An app that comes with a plugin is an `xex` app that names it in `dashlaunchPlugin`, below.
 
 Like an `exe`, it gets a `minSilverdash` of at least `1.1`: Silverdash360 1.0 would unzip it into `Apps` as an app.
+
+**An app with a DashLaunch plugin of its own.** An `xex` app whose zip also holds a DashLaunch plugin names it:
+
+```json
+"format": "xex",
+"launch": "default.xex",
+"dashlaunchPlugin": "Xtune360.xex"
+```
+
+The plugin's `.xex` is at the package's root, beside the app's, under a name of letters, digits, spaces and
+`. _ - ( ) $`. Silverdash installs the app as any other, then asks whether to have DashLaunch load the plugin, and on
+yes writes its path into a free plugin slot of `launch.ini`; removing the app empties the slot. The plugin is not
+listed as something to start. DashLaunch is told the file by its drive, so the app has to be on the hard drive or the
+first USB drive for the plugin to be loaded: on another drive the app is installed without it. The entry gets a
+`minSilverdash` of at least `1.1`. Only a zip can name one, and only the `xex` format.
 
 ### Names are first come, first served
 
@@ -238,6 +253,7 @@ later release fails one, the app keeps its last good release in the index, and `
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
   ([`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance)): it was built by that
   repository's workflow.
+- **`dashlaunchPlugin`** (an `xex` app that has one) is the DashLaunch plugin's `.xex` in the app's folder.
 - **`launch`** (the `xex` and `exe` formats) is the executable to start in the app's folder; for the `dashlaunch`
   format, the plugin's `.xex` in its folder, which Silverdash names in DashLaunch's `launch.ini`.
 - **`package.file`** is there when the package isn't an archive but the app's one file, its executable: the name
