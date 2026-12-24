@@ -191,13 +191,16 @@ def crawl(site, api, only=None, log=print, root=ROOT):
                 continue
             names.setdefault(rid, c['repo'])
             chosen, entry = None, c['entry']
-            if entry:
+            previous = old_catalogue.get((source['id'], rid))
+            changed = checks.kind_change(previous, entry)
+            if changed:
+                status['problems'].append(changed)
+            elif entry:
                 clash = claims.conflicts(entry, rid, names)
                 if clash:
                     status['problems'] += clash
                 else:
                     chosen = entry
-            previous = old_catalogue.get((source['id'], rid))
             if chosen is None and previous and not c.get('final') and not claims.conflicts(previous, rid, names):
                 # Keep the last good one: a package that couldn't be fetched, or a new version that fails.
                 chosen = previous
