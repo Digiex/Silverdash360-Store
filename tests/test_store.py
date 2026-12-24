@@ -131,6 +131,21 @@ class ManifestTests(unittest.TestCase):
             _, problems = checks.check_manifest(json.dumps(manifest(category=cat, fmt=fmt)).encode(), {'app.zip': 1})
             self.assertIn('"format"', problems[0], (cat, fmt))
 
+    def test_a_dashlaunch_plugin_needs_silverdash_1_1_whatever_it_says(self):
+        for stated in ('0.9', '1.0', '1.0.5'):
+            m = manifest(category='dashlaunch', fmt='dashlaunch', package='Thing.xex', minSilverdash=stated)
+            m, problems = checks.check_manifest(json.dumps(m).encode(), {'Thing.xex': 1})
+            self.assertEqual((problems, m['minSilverdash']), ([], checks.BARE_MIN_SILVERDASH), stated)
+        m = manifest(category='dashlaunch', fmt='dashlaunch', package='Thing.xex', minSilverdash='1.2')
+        self.assertEqual(checks.check_manifest(json.dumps(m).encode(), {'Thing.xex': 1})[0]['minSilverdash'], '1.2')
+
+    def test_a_listing_does_not_change_between_an_app_and_a_dashlaunch_plugin(self):
+        app, plugin = {'format': 'xex'}, {'format': 'dashlaunch'}
+        self.assertIn('DashLaunch plugin', checks.kind_change(app, plugin))
+        self.assertIn('DashLaunch plugin', checks.kind_change(plugin, app))
+        for before, after in ((app, app), (plugin, plugin), (None, plugin), (app, None), (app, {'format': 'exe'})):
+            self.assertIsNone(checks.kind_change(before, after))
+
     def test_assets_are_the_release_own(self):
         m = manifest(package='other.zip', screenshots=['a.png', 'https://example.com/b.png'])
         _, problems = checks.check_manifest(json.dumps(m).encode(), {'a.png': 1})

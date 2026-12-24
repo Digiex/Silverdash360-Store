@@ -153,9 +153,14 @@ Plugin.xex          the manifest's "launch"; or the package is this file itself
 ...                 what the plugin reads from its folder, such as its settings file
 ```
 
-Silverdash installs it in a folder of its own under `DashLaunch` on the console's hard drive, and writes its path into
-a free plugin slot of DashLaunch's `launch.ini` (`plugin1` to `plugin5`), so it loads from the console's next start.
-Removing it empties the slot. DashLaunch has five slots: with none free, Silverdash installs nothing and says so.
+Silverdash asks before it installs one. It goes in a folder of its own under `DashLaunch` on the console's hard drive,
+and its path into a free plugin slot of DashLaunch's `launch.ini` (`plugin1` to `plugin5`), so it loads from the
+console's next start. Removing it empties the slot. DashLaunch has five slots: with none free, Silverdash installs
+nothing and says so. An update keeps the slot the plugin has and takes no new one, so a plugin taken out of
+`launch.ini` by hand stays out.
+
+A listed repository's releases don't change between `dashlaunch` and another format: such a release isn't listed, and
+the one before it stays. A plugin made from what was an app is published from a repository of its own.
 
 DashLaunch reads only letters, digits, spaces and `. _ - ( ) $` in a path, so the plugin's file name can have no
 other character. An app that comes with a plugin is an `xex` app that names it in `dashlaunchPlugin`, below.

@@ -202,6 +202,22 @@ def needed_silverdash(stated, fmt, bare):
     return stated
 
 
+def kind_change(previous, candidate):
+    """A problem when a listed repository's new release changes between a DashLaunch plugin and anything else.
+
+    A DashLaunch plugin loads as the console starts: nobody who installed an app gets one as its update, and a
+    plugin that became an app would leave its slot in launch.ini behind. The repository lists it anew instead."""
+    if not previous or not candidate:
+        return None
+    was, now = previous.get('format') == 'dashlaunch', candidate.get('format') == 'dashlaunch'
+    if was == now:
+        return None
+    return ('The release is %s, and the one listed before it %s. A listed item doesn\'t change between an app and a '
+            'DashLaunch plugin: publish the plugin from a repository of its own.'
+            % ('a DashLaunch plugin' if now else 'not a DashLaunch plugin',
+               'wasn\'t' if now else 'was one'))
+
+
 def check_program(path, fmt):
     """A package that is the executable itself -> (facts for the index, problems)."""
     _, magic, what = PROGRAMS[fmt]

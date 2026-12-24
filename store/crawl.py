@@ -281,6 +281,10 @@ def crawl_one(api, app, previous, old_status, status, cache, claims, names, bloc
     if latest:
         status['release'] = latest['id']
         status['tag'] = latest.get('tag_name')
+    changed = checks.kind_change(previous, candidate)
+    if changed:
+        # Not listed: the release before it stays, if it still can.
+        candidate, problems = None, problems + [changed]
 
     chosen = None
     if candidate:
