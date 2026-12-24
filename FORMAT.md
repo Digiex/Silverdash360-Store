@@ -43,19 +43,19 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `schema` | yes | `1`. |
 | `name` | yes | Up to 40 characters. |
 | `version` | yes | Up to 32 characters, shown as it is. Updates are found by release, not by comparing versions. |
-| `category` | yes | `apps`, `games`, `plugins` or `shells`. |
-| `format` | yes | `xex`, `exe`, `plugin` or `shell`; which ones a category takes is in the next table. |
+| `category` | yes | `apps`, `games`, `plugins`, `shells` or `dashlaunch`. |
+| `format` | yes | `xex`, `exe`, `plugin`, `shell` or `dashlaunch`; which ones a category takes is in the next table. |
 | `platform` | no | What it runs on: `xbox360`, `windows` or `managed` (both); which ones a format takes, and what it is when the manifest doesn't say, is in the table after next. |
-| `package` | yes | The package's asset name: a `.zip`, or for an `xex` or `exe` app that is one file, the `.xex` or `.exe` itself. |
+| `package` | yes | The package's asset name: a `.zip`, or for an `xex` or `exe` app or a DashLaunch plugin that is one file, the `.xex` or `.exe` itself. |
 | `summary` | yes | One line, up to 80 characters. |
 | `description` | no | Up to 4000 characters. |
 | `icon` | no | A square PNG asset, 64 to 512 pixels on a side, up to 1 MB. |
 | `screenshots` | no | Up to 6 PNG or JPEG assets, up to 2 MB each. |
-| `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. The store raises it to `1.1` for an `exe`, and for a package that is the executable itself: earlier versions can't install those, and don't list what needs a later version. |
+| `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. The store raises it to `1.1` for an `exe`, a DashLaunch plugin, and a package that is the executable itself: earlier versions can't install those, and don't list what needs a later version. |
 | `license` | no | An SPDX licence id, such as `MIT`. |
 | `homepage` | no | An `https://` address. |
 | `needs` | no | What the player supplies, in up to 80 characters, such as `Your own copy of the game's data`. |
-| `launch` | no | An `xex` or `exe` app's executable, at the package's root. An `xex` zip's is `default.xex` unless it says otherwise; an `exe` zip has to say. A package that is the executable itself needs none. |
+| `launch` | no | An `xex` or `exe` app's executable, at the package's root. An `xex` zip's is `default.xex` unless it says otherwise; an `exe` zip has to say. A DashLaunch plugin's zip names the plugin's `.xex` with it. A package that is the executable itself needs none. |
 | `maintainers` | no | Up to 10 GitHub accounts that may register the app or take it off the store, besides the repository's owner and whoever published its latest release. An organisation's repository whose releases its workflow publishes names its people here. |
 
 | Category | Formats |
@@ -64,11 +64,13 @@ Assets are named by file name, not URL, so everything an app lists comes from it
 | `games` | `xex`, `exe` or `plugin` |
 | `plugins` | `plugin` |
 | `shells` | `shell` |
+| `dashlaunch` | `dashlaunch` |
 
 | Format | Platforms | Without `platform` |
 |---|---|---|
 | `xex` | `xbox360` | `xbox360` |
 | `exe` | `windows` | `windows` |
+| `dashlaunch` | `xbox360` | `xbox360` |
 | `plugin` | `managed`, `xbox360` or `windows` | `managed` |
 | `shell` | `managed`, `xbox360` or `windows` | `managed` |
 
@@ -141,6 +143,25 @@ Silverdash installs it as `Plugins\<id>\`. `plugin.json` must have:
 
 One assembly and nothing else. Silverdash installs it as `Shells\<id>.dll`. The id follows the plugin id's rules.
 
+**`dashlaunch`**: a plugin for [DashLaunch](https://github.com/cOzInABox/dashLaunch), the console's launcher: a
+`.xex` that DashLaunch loads as the console starts, and that stays loaded under every game and dashboard. It is not a
+Silverdash plugin (the `plugin` format), and has a category of its own, `dashlaunch`.
+
+```
+Plugin.xex          the manifest's "launch"; or the package is this file itself
+...                 what the plugin reads from its folder, such as its settings file
+```
+
+Silverdash installs it in a folder of its own under `DashLaunch` on the console's hard drive, and writes its path into
+a free plugin slot of DashLaunch's `launch.ini` (`plugin1` to `plugin5`), so it loads from the console's next start.
+Removing it empties the slot. DashLaunch has five slots: with none free, Silverdash installs nothing and says so.
+
+DashLaunch reads only letters, digits, spaces and `. _ - ( ) $` in a path, so the plugin's file name can have no
+other character. A release that is an app with a plugin beside it is two things: the store takes the app as an `xex`
+and the plugin as a `dashlaunch` item, each from a repository of its own.
+
+Like an `exe`, it gets a `minSilverdash` of at least `1.1`: Silverdash360 1.0 would unzip it into `Apps` as an app.
+
 ### Names are first come, first served
 
 Plugin ids, plugin assembly names and shell ids are shared by everything installed on a console, so each belongs to
@@ -209,13 +230,16 @@ later release fails one, the app keeps its last good release in the index, and `
   `windows`, `plugin` and `shell` are `managed`.
 - **`install`** is where it goes. `Apps/<folder>` is a folder on the drive the player picks: an app goes in that
   drive's `Apps\<folder>` and a game (`category` `games`) in its `Games\<folder>`, where Silverdash lists them.
+  `DashLaunch/<folder>` is the hard drive's `DashLaunch\<folder>`, for a DashLaunch plugin: a folder's name is one
+  item's, under `Apps` and `DashLaunch` alike.
   `Plugins/<id>` and `Shells/<id>.dll` are in the folder Silverdash runs from.
 - **`package.sha256`** is the package's hash, taken by the store when it checked the package. Silverdash refuses a download
   whose hash differs.
 - **`attested`** is true when the zip has a GitHub build provenance attestation from the app's own repository
   ([`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance)): it was built by that
   repository's workflow.
-- **`launch`** (the `xex` and `exe` formats) is the executable to start in the app's folder.
+- **`launch`** (the `xex` and `exe` formats) is the executable to start in the app's folder; for the `dashlaunch`
+  format, the plugin's `.xex` in its folder, which Silverdash names in DashLaunch's `launch.ini`.
 - **`package.file`** is there when the package isn't an archive but the app's one file, its executable: the name
   Silverdash saves it under in the app's folder, the same as `launch`. `package.size` and `package.unpacked` are
   then both the file's size. Such an entry, and every `exe`, has a `minSilverdash` of `1.1` or more.

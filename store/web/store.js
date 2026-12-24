@@ -75,7 +75,7 @@
   }
   function draw() {
     buttons(one("#platforms"), "platform", { "": w.any_platform, xbox360: "Xbox 360", windows: "Windows" });
-    buttons(one("#categories"), "category", { "": w.everything, games: w.games, apps: w.apps, plugins: w.plugins, shells: w.shells });
+    buttons(one("#categories"), "category", { "": w.everything, games: w.games, apps: w.apps, plugins: w.plugins, shells: w.shells, dashlaunch: w.dashlaunch });
     options(one("#source"), "source", Object.assign({ "": w.every_source }, sources));
     options(one("#sort"), "sort", { "": w.pictures_first, name: w.by_name, size: w.by_size });
     var list = covers.filter(function (el) { return fits(el); }), box = one("#items");

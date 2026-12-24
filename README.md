@@ -19,12 +19,14 @@ apps from the releases themselves.
      screenshots and a description;
    - your package: a zip, or the `.xex` or `.exe` itself when the app is that one file.
 
-   [FORMAT.md](FORMAT.md) describes both. There are four categories, `apps`, `games`, `plugins` and `shells`, and
-   four formats:
+   [FORMAT.md](FORMAT.md) describes both. There are five categories, `apps`, `games`, `plugins`, `shells` and
+   `dashlaunch`, and five formats:
    - `xex`: an app that runs on its own on the console (`default.xex` and its files);
    - `exe`: a program for a Windows PC, for Silverdash360 for Windows;
    - `plugin`: a Silverdash plugin, which runs inside Silverdash;
-   - `shell`: a Silverdash dashboard shell.
+   - `shell`: a Silverdash dashboard shell;
+   - `dashlaunch`: a DashLaunch plugin, a `.xex` that DashLaunch loads as the console starts. It has a category
+     of its own, `dashlaunch`.
 
    Apps and games can be an `xex`, an `exe` or a `plugin`. The manifest's `platform` says what it runs on: an `xex`
    runs on the Xbox 360 (`xbox360`), an `exe` on Windows (`windows`), and a plugin or shell on the console and on Silverdash360 for Windows alike

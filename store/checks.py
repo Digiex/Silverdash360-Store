@@ -9,16 +9,22 @@ import zlib
 
 MANIFEST = 'silverdash-app.json'
 CATEGORIES = {'apps': ('xex', 'exe', 'plugin'), 'games': ('xex', 'exe', 'plugin'), 'plugins': ('plugin',),
-              'shells': ('shell',)}
+              'shells': ('shell',), 'dashlaunch': ('dashlaunch',)}
 # The formats that are a program in a folder of its own under Apps or Games, each with its executable's ending and
 # the file's first bytes: the console's xex, and a Windows PC's exe.
-PROGRAMS = {'xex': ('.xex', b'XEX2', 'an Xbox 360 executable (XEX2)'), 'exe': ('.exe', b'MZ', 'a Windows executable')}
+PROGRAMS = {'xex': ('.xex', b'XEX2', 'an Xbox 360 executable (XEX2)'), 'exe': ('.exe', b'MZ', 'a Windows executable'),
+            'dashlaunch': ('.xex', b'XEX2', 'an Xbox 360 executable (XEX2)')}
+# Where each goes on a drive: an app or a game in a folder of its own under Apps or Games, a DashLaunch plugin in one
+# under DashLaunch, which no dashboard lists as something to start.
+PROGRAM_PLACES = {'xex': 'Apps', 'exe': 'Apps', 'dashlaunch': 'DashLaunch'}
+# What DashLaunch reads of a path in its launch.ini (its dll/iniparse.c): any other character ends the path there.
+DASHLAUNCH_NAME = re.compile(r'^[A-Za-z0-9._\-()$ ]+$')
 # The first Silverdash360 that installs a package that is the executable itself, and any exe: the store gives an
 # entry of either at least this "minSilverdash", so the versions before it, which would unzip the file, don't list it.
 BARE_MIN_SILVERDASH = '1.1'
 # What each format runs on, the first the one it is when the manifest doesn't say. "managed" runs on both: a plugin or a
 # shell is .NET code that Silverdash360 loads on the console and on a PC, unless it calls one's own APIs.
-PLATFORMS = {'xex': ('xbox360',), 'exe': ('windows',), 'files': ('xbox360',), 'plugin': ('managed', 'xbox360', 'windows'),
+PLATFORMS = {'xex': ('xbox360',), 'exe': ('windows',), 'dashlaunch': ('xbox360',), 'files': ('xbox360',), 'plugin': ('managed', 'xbox360', 'windows'),
              'shell': ('managed', 'xbox360', 'windows')}
 
 
@@ -112,7 +118,7 @@ def check_manifest(data, assets):
     ending = PROGRAMS[fmt][0] if fmt in PROGRAMS else None
     if out['launch'] is not None:
         if not ending:
-            problems.append('Only an xex or exe app has a "launch".')
+            problems.append('Only an xex or exe app, or a DashLaunch plugin, has a "launch".')
         elif program_name_problem(out['launch'], ending):
             problems.append('The manifest\'s "launch" must be the name of a %s at the package\'s root.' % ending)
     for key in ('package', 'icon'):
@@ -139,6 +145,12 @@ def check_manifest(data, assets):
         out['launch'] = 'default.xex'
     elif fmt == 'exe' and not out['launch']:
         problems.append('An exe app in a zip needs a "launch": the name of the .exe to start, at the package\'s root.')
+    elif fmt == 'dashlaunch' and not out['launch']:
+        problems.append('A DashLaunch plugin in a zip needs a "launch": the name of the plugin\'s .xex, at the '
+                        'package\'s root.')
+    if fmt == 'dashlaunch' and out['launch'] and not DASHLAUNCH_NAME.match(out['launch']):
+        problems.append('DashLaunch reads only letters, digits, spaces and . _ - ( ) $ in a path, so the plugin\'s '
+                        'file can\'t be named %s.' % out['launch'])
     if ending:
         out['minSilverdash'] = needed_silverdash(out['minSilverdash'], fmt, out['bare'])
     maintainers = m.get('maintainers', [])
@@ -172,7 +184,7 @@ def version_key(v):
 
 def needed_silverdash(stated, fmt, bare):
     """The entry's "minSilverdash": the manifest's, raised to the first version that can install such a package."""
-    if (bare or fmt == 'exe') and version_key(stated) < version_key(BARE_MIN_SILVERDASH):
+    if (bare or fmt in ('exe', 'dashlaunch')) and version_key(stated) < version_key(BARE_MIN_SILVERDASH):
         return BARE_MIN_SILVERDASH
     return stated
 
@@ -329,8 +341,9 @@ def check_plugin_json(data, manifest_version, info):
 
 
 def install_folder(repo_name, taken):
-    """An xex app's folder under Apps: the repository's name made fit for the console, unique among the listed."""
-    base = ''.join(c if c not in FATX_BAD else '_' for c in repo_name).strip(' .')[:FATX_MAX] or 'app'
+    """A program's folder: the repository's name made fit for the console and for DashLaunch's paths, unique among the
+    listed."""
+    base = ''.join(c if DASHLAUNCH_NAME.match(c) else '_' for c in repo_name).strip(' .')[:FATX_MAX] or 'app'
     name, n = base, 2
     while name.lower() in taken:
         suffix = '-%d' % n

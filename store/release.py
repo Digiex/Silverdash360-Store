@@ -48,7 +48,7 @@ class Claims:
         """Problems if entry takes a name another repository owns. names: repoId -> repository name, for messages."""
         problems = []
         for kind, key in self.keys(entry):
-            what = {'plugin': 'plugin id', 'assembly': 'assembly name', 'shell': 'shell id', 'folder': 'Apps folder'}[kind]
+            what = {'plugin': 'plugin id', 'assembly': 'assembly name', 'shell': 'shell id', 'folder': 'folder'}[kind]
             if kind in ('plugin', 'shell') and key in self.ids:
                 problems.append('The %s %s is Silverdash\'s own.' % (what, key))
             elif kind in ('assembly', 'shell') and any(key == p.lower() or key.startswith(p.lower() + '.')
@@ -196,8 +196,10 @@ def place(entry, repo_name, folders, previous_install=None):
     elif entry['format'] == 'shell':
         entry['install'] = 'Shells/%s.dll' % entry.get('shellId', '')
     else:
-        if previous_install and previous_install.startswith('Apps/') and \
-                previous_install[5:].lower() not in folders:
+        # Apps for an app or a game, DashLaunch for a DashLaunch plugin; a folder's name is one app's in either.
+        place_ = checks.PROGRAM_PLACES.get(entry['format'], 'Apps') + '/'
+        if previous_install and previous_install.startswith(place_) and \
+                previous_install[len(place_):].lower() not in folders:
             entry['install'] = previous_install
         else:
-            entry['install'] = 'Apps/' + checks.install_folder(repo_name, folders)
+            entry['install'] = place_ + checks.install_folder(repo_name, folders)

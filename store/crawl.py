@@ -131,8 +131,8 @@ def crawl(site, api, only=None, log=print, root=ROOT):
     present = {a['repoId'] for a in apps} | {c['repoId'] for _, cs in read for c in cs
                                             if c['repoId'] is not None and c['repoId'] not in opted_out}
     for a in old_all:
-        if a.get('format') in checks.PROGRAMS and a['repoId'] in present and a.get('install', '').startswith('Apps/'):
-            claims.owner.setdefault(('folder', a['install'][5:].lower()), a['repoId'])
+        if a.get('format') in checks.PROGRAMS and a['repoId'] in present and '/' in a.get('install', ''):
+            claims.owner.setdefault(('folder', a['install'].split('/', 1)[1].lower()), a['repoId'])
 
     def keep_previous(status, previous, repo_id):
         if previous and not claims.conflicts(previous, repo_id, names):

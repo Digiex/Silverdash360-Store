@@ -111,6 +111,26 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(len(problems), 1, (package, problems))
             self.assertIn(said, problems[0])
 
+    def test_dashlaunch_plugin(self):
+        def check(package, **more):
+            m = manifest(category='dashlaunch', fmt='dashlaunch', package=package, **more)
+            return checks.check_manifest(json.dumps(m).encode(), {package: 1})
+        m, problems = check('XenonFPS.xex')
+        self.assertEqual((problems, m['bare'], m['launch'], m['platform'], m['minSilverdash']),
+                         ([], True, 'XenonFPS.xex', 'xbox360', checks.BARE_MIN_SILVERDASH))
+        m, problems = check('plugin.zip', launch='Thing.xex')
+        self.assertEqual((problems, m['bare'], m['launch'], m['minSilverdash']),
+                         ([], False, 'Thing.xex', checks.BARE_MIN_SILVERDASH))
+        self.assertIn('"launch"', check('plugin.zip')[1][0])
+        # DashLaunch stops reading a path at a character it doesn't take.
+        self.assertIn('DashLaunch reads only', check('Thing+Plus.xex')[1][0])
+        self.assertIn('DashLaunch reads only', check('plugin.zip', launch='a,b.xex')[1][0])
+        self.assertIn('"platform"', check('XenonFPS.xex', platform='managed')[1][0])
+        # Its own category, and only there.
+        for cat, fmt in (('plugins', 'dashlaunch'), ('apps', 'dashlaunch'), ('dashlaunch', 'plugin'), ('dashlaunch', 'xex')):
+            _, problems = checks.check_manifest(json.dumps(manifest(category=cat, fmt=fmt)).encode(), {'app.zip': 1})
+            self.assertIn('"format"', problems[0], (cat, fmt))
+
     def test_assets_are_the_release_own(self):
         m = manifest(package='other.zip', screenshots=['a.png', 'https://example.com/b.png'])
         _, problems = checks.check_manifest(json.dumps(m).encode(), {'a.png': 1})
@@ -279,6 +299,34 @@ class CrawlTests(Folder):
         before = len(self.gh.downloads)
         again, _ = self.crawl()
         self.assertEqual((len(self.gh.downloads), again), (before, listed))
+
+    def test_a_dashlaunch_plugin_goes_in_its_own_place(self):
+        xex = b'XEX2' + b'\x00' * 60
+        a = self.publish('alice/FpsCounter', manifest(category='dashlaunch', fmt='dashlaunch', package='fps.xex'), xex)
+        b = self.publish('bob/Hud', manifest(category='dashlaunch', fmt='dashlaunch', package='hud.zip',
+                                              launch='Hud.xex'),
+                         fake.zip_of({'Hud/Hud.xex': xex, 'Hud/hud.ini': b'x=1'}))
+        # A folder's name is one app's, under Apps and DashLaunch alike.
+        c = self.publish('carol/fpscounter', manifest(category='apps', fmt='xex'), fake.xex_package())
+        d = self.publish('dan/NotOne', manifest(category='dashlaunch', fmt='dashlaunch', package='n.zip',
+                                                launch='n.xex'), fake.zip_of({'other.xex': xex}))
+        for r in (a, b, c, d):
+            self.register(r)
+        listed, statuses = self.crawl()
+        by = {x['id']: x for x in listed}
+        self.assertEqual(sorted(by), ['alice/FpsCounter', 'bob/Hud', 'carol/fpscounter'])
+        fps, hud = by['alice/FpsCounter'], by['bob/Hud']
+        self.assertEqual((fps['format'], fps['category'], fps['platform'], fps['install'], fps['launch'],
+                          fps['package']['file'], fps['minSilverdash']),
+                         ('dashlaunch', 'dashlaunch', 'xbox360', 'DashLaunch/FpsCounter', 'fps.xex', 'fps.xex',
+                          checks.BARE_MIN_SILVERDASH))
+        self.assertEqual((hud['install'], hud['launch'], hud['minSilverdash']),
+                         ('DashLaunch/Hud', 'Hud.xex', checks.BARE_MIN_SILVERDASH))
+        self.assertNotIn('file', hud['package'])
+        self.assertEqual(by['carol/fpscounter']['install'], 'Apps/fpscounter-2')
+        self.assertIn('n.xex', statuses[3]['problems'][0])
+        again, _ = self.crawl()
+        self.assertEqual(again, listed)
 
     def test_names_first_come(self):
         a = self.publish('alice/stars', manifest(), fake.plugin_package('stars', assembly='Alice.Stars'))
