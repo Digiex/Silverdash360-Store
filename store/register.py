@@ -34,7 +34,8 @@ def maintainers(api, latest):
     """The manifest's maintainers, lower-case: accounts its repository says may register or remove it. Only someone
     who can publish the repository's releases can write them, which is what an organisation's repository, whose
     releases its workflow publishes, has to show."""
-    asset = next((a for a in latest.get('assets', []) if a['name'] == checks.MANIFEST), None)
+    name = checks.manifest_name({a['name'] for a in latest.get('assets', [])})
+    asset = next((a for a in latest.get('assets', []) if a['name'] == name), None)
     if asset is None:
         return set()
     try:
@@ -108,7 +109,7 @@ def run(action, author, body, site, api, root=crawl.ROOT):
         return 1, '`%s` must be public, and not archived or disabled.' % full
     if not may:
         return 1, ('Only the repository\'s owner, whoever published its latest release, or a maintainer its manifest '
-                   'names (`"maintainers"` in silverdash-app.json) can register `%s`. (The issue was opened by @%s.)'
+                   'names (`"maintainers"` in its manifest asset) can register `%s`. (The issue was opened by @%s.)'
                    % (full, author))
     user, _ = api.get('/users/%s' % author)
     if days_since(user['created_at']) < MIN_ACCOUNT_DAYS:
@@ -116,7 +117,7 @@ def run(action, author, body, site, api, root=crawl.ROOT):
                    % MIN_ACCOUNT_DAYS)
     if latest is None:
         return 1, ('`%s` has no release yet (drafts and pre-releases don\'t count). Publish one with a '
-                   '`silverdash-app.json` asset, as FORMAT.md describes, and reopen this issue.' % full)
+                   '`silverdash-app.json` (or `app-manifest.json`) asset, as FORMAT.md describes, and reopen this issue.' % full)
 
     # The same checks the crawler makes, against the apps listed now.
     entry, problems = rel.check(api, repo, latest, {}, os.path.join(site, '..'))

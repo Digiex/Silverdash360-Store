@@ -453,6 +453,31 @@ class CrawlTests(Folder):
         self.assertEqual((listed[0]['version'], listed[0]['platform']), ('1.0.0', 'managed'))
         self.assertEqual(self.site_file('index.json')['apps'][0]['platform'], 'managed')
 
+    def test_the_manifest_can_have_a_name_that_says_nothing_of_the_store(self):
+        m = dict(manifest(), updater={'channel': 'stable'})   # a field of the project's own, which the store ignores
+        r = self.gh.add_repo('someone/starfall')
+        self.gh.release(r, 'v1.0.0', m, {m['package']: fake.plugin_package()}, manifest_name='app-manifest.json')
+        self.register(r)
+        listed, statuses = self.crawl()
+        self.assertEqual(([a['version'] for a in listed], statuses[0]['problems']), (['1.0.0'], []))
+        self.assertNotIn('updater', listed[0])
+
+    def test_a_release_with_both_manifest_names_is_read_from_the_store_own(self):
+        r = self.gh.add_repo('someone/starfall')
+        m = manifest()
+        self.gh.release(r, 'v1.0.0', m, {m['package']: fake.plugin_package(),
+                                         'app-manifest.json': json.dumps(dict(m, name='The other one')).encode()})
+        self.register(r)
+        listed, _ = self.crawl()
+        self.assertEqual([a['name'] for a in listed], [m['name']])
+
+    def test_a_problem_names_the_manifest_as_the_release_has_it(self):
+        r = self.gh.add_repo('someone/starfall')
+        self.gh.release(r, 'v1.0.0', b'{nope', {'starfall.zip': fake.plugin_package()}, manifest_name='app-manifest.json')
+        self.register(r)
+        _, statuses = self.crawl()
+        self.assertIn('app-manifest.json isn\'t valid JSON', statuses[0]['problems'][0])
+
     def test_no_manifest_isnt_listed(self):
         r = self.gh.add_repo('someone/thing')
         self.gh.release(r, 'v1', None, {'thing.zip': fake.xex_package()})

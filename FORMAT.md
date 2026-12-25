@@ -9,12 +9,16 @@ release has these assets:
 
 | Asset | |
 |---|---|
-| `silverdash-app.json` | The manifest, described below. Required. |
+| `silverdash-app.json` | The manifest, described below. Required. It can be named `app-manifest.json` instead. |
 | The package | A zip, or an `xex` or `exe` app's executable itself, named by the manifest's `package`. Required. |
 | The icon | A PNG, named by the manifest's `icon`. Optional. |
 | Screenshots | PNG or JPEG files, named by the manifest's `screenshots`. Optional. |
 
 Assets are named by file name, not URL, so everything an app lists comes from its own release.
+
+**The manifest's name.** A project that would rather its release didn't name this store can call the manifest
+`app-manifest.json`; it is the same file. The store ignores fields it doesn't know, so a project can keep fields of
+its own in it, for an updater of its own, say. A release that has both names is read from `silverdash-app.json`.
 
 ## The manifest: `silverdash-app.json`
 

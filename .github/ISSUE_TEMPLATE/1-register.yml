@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         The store lists your repository's latest GitHub release and picks up every later one by itself, so this is
-        the only step. Before opening this issue, publish a release with a `silverdash-app.json` asset and your
+        the only step. Before opening this issue, publish a release with a `silverdash-app.json` (or `app-manifest.json`) asset and your
         package, as [FORMAT.md](https://github.com/Digiex/Silverdash360-Store/blob/main/FORMAT.md) describes.
 
         If the Homebrew App Catalogue lists the app already, your listing replaces that one, in the same folder.

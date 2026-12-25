@@ -84,13 +84,15 @@ def check(api, repo, release, cache, workdir=None):
     what was learnt from each asset, by id, time and size, so a release is downloaded once."""
     problems = []
     assets = {a['name']: a for a in release.get('assets', []) if a.get('state', 'uploaded') == 'uploaded'}
-    if checks.MANIFEST not in assets:
-        return None, ['The latest release (%s) has no %s asset.' % (release.get('tag_name'), checks.MANIFEST)]
+    name = checks.manifest_name(assets)
+    if name is None:
+        return None, ['The latest release (%s) has no %s asset (or %s).'
+                      % (release.get('tag_name'), checks.MANIFEST, checks.MANIFESTS[1])]
     try:
-        data = api.read(assets[checks.MANIFEST]['browser_download_url'], checks.MAX_MANIFEST)
+        data = api.read(assets[name]['browser_download_url'], checks.MAX_MANIFEST)
     except Exception as e:  # noqa: BLE001 - any failure is the developer's to see
-        return None, ['%s couldn\'t be downloaded: %s.' % (checks.MANIFEST, e)]
-    m, problems = checks.check_manifest(data, assets)
+        return None, ['%s couldn\'t be downloaded: %s.' % (name, e)]
+    m, problems = checks.check_manifest(data, assets, name)
     if m is None:
         return None, problems
     entry = {

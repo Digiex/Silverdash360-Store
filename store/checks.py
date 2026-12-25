@@ -8,6 +8,15 @@ import zipfile
 import zlib
 
 MANIFEST = 'silverdash-app.json'
+# The same file under a name that says nothing of this store, for a project that would rather its release didn't
+# (and may read the file itself: fields the store doesn't know are ignored). The first of these a release has is its
+# manifest.
+MANIFESTS = (MANIFEST, 'app-manifest.json')
+
+
+def manifest_name(asset_names):
+    """The release's manifest asset among its asset names, None when it has none."""
+    return next((n for n in MANIFESTS if n in asset_names), None)
 CATEGORIES = {'apps': ('xex', 'exe', 'plugin'), 'games': ('xex', 'exe', 'plugin'), 'plugins': ('plugin',),
               'shells': ('shell',), 'dashlaunch': ('dashlaunch',)}
 # The formats that are a program in a folder of its own under Apps or Games, each with its executable's ending and
@@ -74,17 +83,19 @@ def text(m, key, limit, required, problems, one_line=False):
     return v.strip()
 
 
-def check_manifest(data, assets):
-    """The manifest's bytes and the release's asset names -> (the manifest's fields we use, problems)."""
+def check_manifest(data, assets, name=None):
+    """The manifest's bytes and the release's asset names -> (the manifest's fields we use, problems). name is the
+    asset it was read from, for the messages."""
     problems = []
+    name = name or manifest_name(assets) or MANIFEST
     if len(data) > MAX_MANIFEST:
-        return None, ['%s is larger than %d KB.' % (MANIFEST, MAX_MANIFEST >> 10)]
+        return None, ['%s is larger than %d KB.' % (name, MAX_MANIFEST >> 10)]
     try:
         m = json.loads(data.decode('utf-8-sig'))
     except (UnicodeDecodeError, ValueError) as e:
-        return None, ['%s isn\'t valid JSON: %s.' % (MANIFEST, e)]
+        return None, ['%s isn\'t valid JSON: %s.' % (name, e)]
     if not isinstance(m, dict):
-        return None, ['%s must be a JSON object.' % MANIFEST]
+        return None, ['%s must be a JSON object.' % name]
     if m.get('schema') != 1:
         problems.append('The manifest\'s "schema" must be 1.')
     out = {

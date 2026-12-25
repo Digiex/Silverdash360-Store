@@ -57,14 +57,14 @@ class FakeGitHub:
         self.next_id += 1
         return self.next_id
 
-    def release(self, repo_id, tag, manifest, assets, author=None):
+    def release(self, repo_id, tag, manifest, assets, author=None, manifest_name='silverdash-app.json'):
         """Publishes a release with silverdash-app.json (manifest, a dict, or bytes) and assets (name -> bytes)."""
         repo = self.repos[repo_id]
         rid = self.new_id()
         base = 'https://github.com/%s/releases/download/%s/' % (repo['full_name'], tag)
         files = dict(assets)
         if manifest is not None:
-            files['silverdash-app.json'] = manifest if isinstance(manifest, bytes) else json.dumps(manifest).encode()
+            files[manifest_name] = manifest if isinstance(manifest, bytes) else json.dumps(manifest).encode()
         rel = {'id': rid, 'tag_name': tag, 'html_url': repo['html_url'] + '/releases/tag/' + tag,
                'published_at': '2026-12-12T18:00:00Z', 'author': {'login': author or repo['owner']['login']},
                'assets': []}

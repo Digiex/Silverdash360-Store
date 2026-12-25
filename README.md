@@ -16,7 +16,7 @@ apps from the releases themselves.
 
 1. **Publish a release** with two assets:
    - `silverdash-app.json`, the manifest: name, version, category, format, a summary, and optionally an icon,
-     screenshots and a description;
+     screenshots and a description (it can be named `app-manifest.json` instead);
    - your package: a zip, or the `.xex` or `.exe` itself when the app is that one file.
 
    [FORMAT.md](FORMAT.md) describes both. There are five categories, `apps`, `games`, `plugins`, `shells` and
