@@ -233,6 +233,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
         a.pop('section', None)
         if a.get('via') and a['via']['id'] in section_of:
             a['section'] = section_of[a['via']['id']]
+    serve_from(listed, load(os.path.join(root, 'minimum.json'), {}).get('silverdash'))
     old_files = (load(os.path.join(site, 'index.json'), {}), old_status_file)
     changed = old_files[0].get('apps') != listed or old_files[1].get('repos') != statuses or \
         old_files[1].get('catalogues', []) != catalogue_statuses or old_files[0].get('sections', []) != sections
@@ -249,6 +250,31 @@ def crawl(site, api, only=None, log=print, root=ROOT):
     web.write(site, listed, statuses, generated, sections)
     open(os.path.join(site, '.nojekyll'), 'w').close()
     return listed, statuses
+
+
+def serve_from(listed, oldest):
+    """Hides the console's entries from Silverdash versions below oldest (minimum.json's "silverdash"), all but the
+    ones made for those versions.
+
+    A Silverdash360 doesn't list an entry whose "minSilverdash" is above its own version, so every entry that runs on
+    the console gets at least oldest as its "minSilverdash". One whose "maxSilverdash" is below oldest is for the old
+    versions alone, a plugin that updates them, say, and stays as it is: it is all they list. What the entry said
+    itself is kept as "minSilverdashOwn", and put back when the minimum is lowered or taken away. Windows entries
+    are left alone: a PC's Silverdash updates itself."""
+    for a in listed:
+        if 'minSilverdashOwn' in a:
+            own = a.pop('minSilverdashOwn')
+            if own:
+                a['minSilverdash'] = own
+            else:
+                a.pop('minSilverdash', None)
+        if not oldest or a.get('platform') == 'windows':
+            continue
+        if a.get('maxSilverdash') and checks.padded_version(a['maxSilverdash']) < checks.padded_version(oldest):
+            continue
+        if not a.get('minSilverdash') or checks.padded_version(a['minSilverdash']) < checks.padded_version(oldest):
+            a['minSilverdashOwn'] = a.get('minSilverdash') or ''
+            a['minSilverdash'] = oldest
 
 
 def crawl_one(api, app, previous, old_status, status, cache, claims, names, blocked, listed, workdir,

@@ -138,6 +138,13 @@ GITHUB_TOKEN=... python -m store.crawl --site site
 
 It needs Python 3.10 or later and nothing else.
 
+**Leaving old Silverdash versions only what is made for them.** `minimum.json` beside `apps.json`, with
+`{ "silverdash": "1.1.1" }`, gives every entry that runs on the console at least that `minSilverdash`, so a
+Silverdash360 below it lists none of them. An entry whose `maxSilverdash` is below the minimum is left as it is:
+it is for those versions alone, such as the plugin that updates them, and is all they list. Windows entries
+aren't touched. The next crawl applies it; taking the file away puts every entry back as its app wrote it
+(`minSilverdashOwn` in `index.json` keeps that). There is no `minimum.json` now.
+
 ## Thanks
 
 To **Derf**, whose [Xbox 360 Homebrew Store](https://consolemods.org/wiki/Xbox_360:Homebrew_Store) and the

@@ -101,6 +101,25 @@ class ManifestTests(unittest.TestCase):
                                                                 maxSilverdash='1.0')).encode(), {'MyApp.xex': 1})
         self.assertIn('is below', problems[0])
 
+    def test_minimum_silverdash(self):
+        def entries():
+            return [{'id': 'a/App', 'platform': 'xbox360'},
+                    {'id': 'a/Newer', 'platform': 'xbox360', 'minSilverdash': '2.0'},
+                    {'id': 'a/Updater', 'platform': 'xbox360', 'minSilverdash': '1.1', 'maxSilverdash': '1.1.0'},
+                    {'id': 'a/Pc', 'platform': 'windows'}]
+        listed = entries()
+        crawl.serve_from(listed, '1.1.1')
+        by = {x['id']: x for x in listed}
+        # Versions below 1.1.1 list the entry made for them and nothing else of the console's.
+        self.assertEqual([by[i].get('minSilverdash') for i in ('a/App', 'a/Newer', 'a/Updater', 'a/Pc')],
+                         ['1.1.1', '2.0', '1.1', None])
+        self.assertEqual(by['a/App']['minSilverdashOwn'], '')
+        # A later, higher minimum starts from what each entry said itself, and none puts that back.
+        crawl.serve_from(listed, '1.5')
+        self.assertEqual(by['a/App']['minSilverdash'], '1.5')
+        crawl.serve_from(listed, None)
+        self.assertEqual(listed, entries())
+
     def test_package_that_is_the_executable(self):
         def check(fmt, package, **more):
             return checks.check_manifest(json.dumps(manifest(category='apps', fmt=fmt, package=package, **more)).encode(),
