@@ -85,6 +85,22 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(len(problems), 1, (fmt, platform, problems))
             self.assertIn('"platform"', problems[0])
 
+    def test_highest_silverdash_version(self):
+        def check(**more):
+            return checks.check_manifest(json.dumps(manifest(category='apps', fmt='xex', package='app.zip', **more)).encode(),
+                                         {'app.zip': 1})
+        m, problems = check(maxSilverdash='1.1.0')
+        self.assertEqual((problems, m['maxSilverdash'], m['minSilverdash']), ([], '1.1.0', None))
+        # 1.1 and 1.1.0 are one version, so an app for that version alone can say either.
+        self.assertEqual(check(minSilverdash='1.1', maxSilverdash='1.1.0')[1], [])
+        self.assertEqual(check(minSilverdash='1.1.0', maxSilverdash='1.1')[1], [])
+        self.assertIn('"maxSilverdash"', check(maxSilverdash='newest')[1][0])
+        self.assertIn('is below', check(minSilverdash='1.2', maxSilverdash='1.1.9')[1][0])
+        # The lowest version the store asks of an executable that is the package counts too.
+        m, problems = checks.check_manifest(json.dumps(manifest(category='apps', fmt='xex', package='MyApp.xex',
+                                                                maxSilverdash='1.0')).encode(), {'MyApp.xex': 1})
+        self.assertIn('is below', problems[0])
+
     def test_package_that_is_the_executable(self):
         def check(fmt, package, **more):
             return checks.check_manifest(json.dumps(manifest(category='apps', fmt=fmt, package=package, **more)).encode(),
@@ -289,7 +305,8 @@ class CrawlTests(Folder):
     def test_a_release_whose_package_is_the_executable(self):
         xex = b'XEX2' + b'\x00' * 60
         a = self.publish('alice/Tube', manifest(category='apps', fmt='xex', package='tube.xex'), xex)
-        b = self.publish('bob/Blocks', manifest(category='games', fmt='exe', package='Blocks.exe', minSilverdash='3.0'),
+        b = self.publish('bob/Blocks', manifest(category='games', fmt='exe', package='Blocks.exe', minSilverdash='3.0',
+                                                maxSilverdash='3.5'),
                          b'MZ' + b'\x00' * 60)
         c = self.publish('carol/Zipped', manifest(category='apps', fmt='xex'), fake.xex_package())
         d = self.publish('dan/Broken', manifest(category='apps', fmt='xex', package='broken.xex'), b'MZ not an xex')
@@ -306,8 +323,10 @@ class CrawlTests(Folder):
         self.assertEqual(tube['package']['sha256'], hashlib.sha256(xex).hexdigest())
         self.assertEqual((blocks['format'], blocks['platform'], blocks['launch'], blocks['install'],
                           blocks['minSilverdash']), ('exe', 'windows', 'Blocks.exe', 'Apps/Blocks', '3.0'))
+        self.assertEqual(blocks['maxSilverdash'], '3.5')
         # A zipped xex is what every Silverdash360 installs: nothing is asked of it, and it has no file name.
         self.assertNotIn('minSilverdash', by['carol/Zipped'])
+        self.assertNotIn('maxSilverdash', by['carol/Zipped'])
         self.assertNotIn('file', by['carol/Zipped']['package'])
         self.assertIn('XEX2', statuses[3]['problems'][0])
         # Unchanged, it isn't downloaded again; and the folder is kept like a zipped app's.

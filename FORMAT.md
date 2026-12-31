@@ -56,6 +56,7 @@ its own in it, for an updater of its own, say. A release that has both names is 
 | `icon` | no | A square PNG asset, 64 to 512 pixels on a side, up to 1 MB. |
 | `screenshots` | no | Up to 6 PNG or JPEG assets, up to 2 MB each. |
 | `minSilverdash` | no | The lowest Silverdash version the app runs on, such as `1.0`. The store raises it to `1.1` for an `exe`, a DashLaunch plugin, and a package that is the executable itself: earlier versions can't install those, and don't list what needs a later version. |
+| `maxSilverdash` | no | The highest Silverdash version that lists the app, such as `1.1.0`: a later one hides it. For what only an older version needs, such as a fix for it. `1.1` and `1.1.0` are the same version; it can't be below the lowest version that lists the app. Silverdash360 1.1.0 and older don't read it, and list the app whatever it says. |
 | `license` | no | An SPDX licence id, such as `MIT`. |
 | `homepage` | no | An `https://` address. |
 | `needs` | no | What the player supplies, in up to 80 characters, such as `Your own copy of the game's data`. |
@@ -253,6 +254,9 @@ later release fails one, the app keeps its last good release in the index, and `
   Catalogues' and feeds' items are `xbox360`. Silverdash360 reads an entry without one, from an index or a
   `silverdash-store.json` written before it was there, by its format: `xex` and `files` are `xbox360`, `exe` is
   `windows`, `plugin` and `shell` are `managed`.
+- **`maxSilverdash`** is there when the manifest gave one: a Silverdash360 of a later version doesn't list the entry, as
+  one of an earlier version than `minSilverdash` doesn't. An app it has installed stays installed, and is no longer
+  offered updates.
 - **`install`** is where it goes. `Apps/<folder>` is a folder on the drive the player picks: an app goes in that
   drive's `Apps\<folder>` and a game (`category` `games`) in its `Games\<folder>`, where Silverdash lists them.
   `DashLaunch/<folder>` is the hard drive's `DashLaunch\<folder>`, for a DashLaunch plugin: a folder's name is one

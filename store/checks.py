@@ -104,14 +104,17 @@ def check_manifest(data, assets, name=None):
         'summary': text(m, 'summary', 80, True, problems, True),
         'description': text(m, 'description', 4000, False, problems),
         'minSilverdash': text(m, 'minSilverdash', 16, False, problems, True),
+        'maxSilverdash': text(m, 'maxSilverdash', 16, False, problems, True),
         'license': text(m, 'license', 64, False, problems, True),
         'homepage': text(m, 'homepage', 300, False, problems, True),
         'needs': text(m, 'needs', 80, False, problems, True),
         'launch': text(m, 'launch', FATX_MAX, False, problems, True),
         'dashlaunchPlugin': text(m, 'dashlaunchPlugin', FATX_MAX, False, problems, True),
     }
-    if out['minSilverdash'] and not re.match(r'^\d+(\.\d+){0,3}$', out['minSilverdash']):
-        problems.append('The manifest\'s "minSilverdash" must be a version such as 1.0.')
+    for key in ('minSilverdash', 'maxSilverdash'):
+        if out[key] and not re.match(r'^\d+(\.\d+){0,3}$', out[key]):
+            problems.append('The manifest\'s "%s" must be a version such as 1.0.' % key)
+            out[key] = None
     if out['homepage'] and not re.match(r'^https://[^\s/]+\S*$', out['homepage']):
         problems.append('The manifest\'s "homepage" must be an https:// address.')
     category, fmt = m.get('category'), m.get('format')
@@ -177,6 +180,9 @@ def check_manifest(data, assets, name=None):
                         'file can\'t be named %s.' % out['launch'])
     if ending:
         out['minSilverdash'] = needed_silverdash(out['minSilverdash'], fmt, out['bare'] or plugin is not None)
+        if out['maxSilverdash'] and out['minSilverdash'] and padded_version(out['maxSilverdash']) < padded_version(out['minSilverdash']):
+            problems.append('The manifest\'s "maxSilverdash" (%s) is below the lowest version that lists the app (%s).'
+                            % (out['maxSilverdash'], out['minSilverdash']))
     maintainers = m.get('maintainers', [])
     if not isinstance(maintainers, list) or len(maintainers) > MAX_MAINTAINERS or \
             not all(isinstance(x, str) and LOGIN.match(x) for x in maintainers):
@@ -204,6 +210,11 @@ def program_name_problem(name, ending):
 
 def version_key(v):
     return tuple(int(x) for x in v.split('.')) if v and re.match(r'^\d+(\.\d+){0,3}$', v) else ()
+
+
+def padded_version(text):
+    """A version's numbers, padded so that 1.1 and 1.1.0 are the same."""
+    return tuple(([int(part) for part in text.split('.')] + [0, 0, 0, 0])[:4])
 
 
 def needed_silverdash(stated, fmt, bare):

@@ -110,7 +110,7 @@ def check(api, repo, release, cache, workdir=None):
         'releaseUrl': release['html_url'],
         'published': release.get('published_at'),
     }
-    for key in ('description', 'minSilverdash', 'license', 'homepage', 'needs', 'launch', 'dashlaunchPlugin'):
+    for key in ('description', 'minSilverdash', 'maxSilverdash', 'license', 'homepage', 'needs', 'launch', 'dashlaunchPlugin'):
         if m.get(key):
             entry[key] = m[key]
 
