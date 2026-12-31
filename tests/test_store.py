@@ -105,18 +105,25 @@ class ManifestTests(unittest.TestCase):
         def entries():
             return [{'id': 'a/App', 'platform': 'xbox360'},
                     {'id': 'a/Newer', 'platform': 'xbox360', 'minSilverdash': '2.0'},
-                    {'id': 'a/Updater', 'platform': 'xbox360', 'minSilverdash': '1.1', 'maxSilverdash': '1.1.0'},
+                    {'id': 'a/Updater', 'platform': 'xbox360', 'category': 'plugins', 'minSilverdash': '1.1',
+                     'maxSilverdash': '1.1.0'},
                     {'id': 'a/Pc', 'platform': 'windows'}]
         listed = entries()
         crawl.serve_from(listed, '1.1.1')
-        by = {x['id']: x for x in listed}
+        by = {x['id']: x for x in listed if 'copyOf' not in x}
         # Versions below 1.1.1 list the entry made for them and nothing else of the console's.
         self.assertEqual([by[i].get('minSilverdash') for i in ('a/App', 'a/Newer', 'a/Updater', 'a/Pc')],
                          ['1.1.1', '2.0', '1.1', None])
         self.assertEqual(by['a/App']['minSilverdashOwn'], '')
+        # The entry for the old versions is in every category, once in each.
+        copies = [x for x in listed if 'copyOf' in x]
+        self.assertEqual(sorted(x['category'] for x in copies), sorted(c for c in checks.CATEGORIES if c != 'plugins'))
+        self.assertTrue(all(x['id'] == 'a/Updater' and x['copyOf'] == 'plugins' and x['maxSilverdash'] == '1.1.0'
+                            for x in copies))
         # A later, higher minimum starts from what each entry said itself, and none puts that back.
         crawl.serve_from(listed, '1.5')
         self.assertEqual(by['a/App']['minSilverdash'], '1.5')
+        self.assertEqual(len([x for x in listed if 'copyOf' in x]), len(checks.CATEGORIES) - 1)
         crawl.serve_from(listed, None)
         self.assertEqual(listed, entries())
 

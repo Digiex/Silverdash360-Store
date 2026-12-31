@@ -141,7 +141,9 @@ It needs Python 3.10 or later and nothing else.
 **Leaving old Silverdash versions only what is made for them.** `minimum.json` beside `apps.json`, with
 `{ "silverdash": "1.1.1" }`, gives every entry that runs on the console at least that `minSilverdash`, so a
 Silverdash360 below it lists none of them. An entry whose `maxSilverdash` is below the minimum is left as it is:
-it is for those versions alone, such as the plugin that updates them, and is all they list. Windows entries
+it is for those versions alone, such as the plugin that updates them, and is all they list. It is then also
+copied into every other category (`copyOf` in `index.json` marks a copy, which the website leaves out), so those
+versions find it whichever category they open. Windows entries
 aren't touched. The next crawl applies it; taking the file away puts every entry back as its app wrote it
 (`minSilverdashOwn` in `index.json` keeps that). There is no `minimum.json` now.
 

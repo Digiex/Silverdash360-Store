@@ -96,7 +96,8 @@ def crawl(site, api, only=None, log=print, root=ROOT):
     blocked = Blocklist(load(os.path.join(root, 'blocklist.json'), {}))
     reserved = load(os.path.join(root, 'reserved.json'), {})
     cache = load(os.path.join(site, 'cache.json'), {})
-    old_all = load(os.path.join(site, 'index.json'), {'apps': []})['apps']
+    # Without serve_from's copies of an entry in the other categories, made anew each time.
+    old_all = [a for a in load(os.path.join(site, 'index.json'), {'apps': []})['apps'] if 'copyOf' not in a]
     old_index = {a['repoId']: a for a in old_all if 'via' not in a}
     old_catalogue = {(a['via']['id'], a['repoId']): a for a in old_all if 'via' in a}
     install_hint = {a['repoId']: a.get('install') for a in old_all}
@@ -247,7 +248,7 @@ def crawl(site, api, only=None, log=print, root=ROOT):
              for _, cs in read for c in cs if c.get('entry') and 'sha256' in c['entry']['package']}
     cache['assets'] = {k: v for k, v in cache.get('assets', {}).items() if k in keep}
     save(os.path.join(site, 'cache.json'), cache)
-    web.write(site, listed, statuses, generated, sections)
+    web.write(site, [a for a in listed if 'copyOf' not in a], statuses, generated, sections)
     open(os.path.join(site, '.nojekyll'), 'w').close()
     return listed, statuses
 
@@ -260,8 +261,14 @@ def serve_from(listed, oldest):
     the console gets at least oldest as its "minSilverdash". One whose "maxSilverdash" is below oldest is for the old
     versions alone, a plugin that updates them, say, and stays as it is: it is all they list. What the entry said
     itself is kept as "minSilverdashOwn", and put back when the minimum is lowered or taken away. Windows entries
-    are left alone: a PC's Silverdash updates itself."""
-    for a in listed:
+    are left alone: a PC's Silverdash updates itself.
+
+    Such an entry for the old versions is then all their store has, and is put where it's found whichever category is
+    opened: a copy of it in every other category, the same but for "category" and "copyOf", its own category. A
+    Silverdash360 takes entries of one "repoId" for one app, installed once. The copies are made anew each time, and
+    are not on the website."""
+    listed[:] = [a for a in listed if 'copyOf' not in a]
+    for a in list(listed):
         if 'minSilverdashOwn' in a:
             own = a.pop('minSilverdashOwn')
             if own:
@@ -271,6 +278,9 @@ def serve_from(listed, oldest):
         if not oldest or a.get('platform') == 'windows':
             continue
         if a.get('maxSilverdash') and checks.padded_version(a['maxSilverdash']) < checks.padded_version(oldest):
+            if 'via' not in a:
+                listed.extend(dict(a, category=c, copyOf=a.get('category')) for c in checks.CATEGORIES
+                              if c != a.get('category'))
             continue
         if not a.get('minSilverdash') or checks.padded_version(a['minSilverdash']) < checks.padded_version(oldest):
             a['minSilverdashOwn'] = a.get('minSilverdash') or ''
