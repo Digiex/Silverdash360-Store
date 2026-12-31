@@ -145,7 +145,7 @@ it is for those versions alone, such as the plugin that updates them, and is all
 copied into every other category (`copyOf` in `index.json` marks a copy, which the website leaves out), so those
 versions find it whichever category they open. Windows entries
 aren't touched. The next crawl applies it; taking the file away puts every entry back as its app wrote it
-(`minSilverdashOwn` in `index.json` keeps that). There is no `minimum.json` now.
+(`minSilverdashOwn` in `index.json` keeps that). It is 1.2.0 now: 1.1.0 can't update itself on a console, and lists the plugin that does.
 
 ## Thanks
 
