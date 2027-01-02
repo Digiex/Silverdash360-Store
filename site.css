@@ -1,0 +1,100 @@
+/* The website's design, Silverdash360's own: its section names, tiles, blue selection and button legend, on its
+   default colours. Shared by the docs (theme/) and the store's page: tools/site_words.py copies it there. */
+:root {
+  --back: #151b21; --tile: #28323b; --tile-hi: #33404b; --line: #45535f;
+  --ink: #eef2f5; --mute: #a9b6c0; --blue: #4da3e0; --code: #0f1419;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 20px; scroll-padding-bottom: 80px; }
+body {
+  margin: 0; min-height: 100vh; padding-bottom: 52px; position: relative; overflow-x: clip; background: var(--back); color: var(--ink);
+  font: 16px/1.5 "Segoe UI", "Noto Sans", "Open Sans", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3, h4, p, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+::selection { background: #1e7cb3; color: #fff; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 9; background: #1e7cb3; color: #fff; padding: 10px 16px; }
+.skip:focus { top: 12px; }
+
+/* The wallpaper, behind the top of the page. */
+.wall { position: absolute; inset: 0 0 auto 0; height: 1000px; z-index: -1; overflow: hidden; background: linear-gradient(160deg, #2c3a46, #1b242c 45%, #151b21); }
+.wall svg { position: absolute; right: -160px; top: -180px; width: 1100px; opacity: .28; }
+
+/* The sections across the top. */
+.top { padding: 34px 0 26px; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; }
+.mark { font-size: 30px; font-weight: 300; letter-spacing: -.02em; line-height: 1.2; color: #fff; }
+.mark:hover { text-decoration: none; }
+.mark span { color: var(--blue); }
+.sections { display: flex; gap: 4px 28px; flex-wrap: wrap; }
+.sections a { color: var(--mute); font-size: 23px; font-weight: 300; line-height: 1.4; }
+.sections a:hover { color: #fff; text-decoration: none; }
+.sections a[aria-current] { color: #fff; font-weight: 600; }
+.aside { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.aside a { color: var(--mute); }
+.aside select { background: var(--tile); border: 0; padding: 7px 8px; max-width: 170px; }
+
+h1 { font-weight: 300; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; letter-spacing: -.02em; overflow-wrap: break-word; }
+h2 { font-weight: 300; font-size: 24px; line-height: 1.25; }
+.lead { color: var(--mute); font-size: 18px; max-width: 42em; margin-top: 12px; }
+.row-title { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 40px 0 12px; }
+
+/* Covers: an item's, the platforms it runs on in the strip. */
+.covers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.cover { display: flex; flex-direction: column; width: 100%; aspect-ratio: .74; position: relative; overflow: hidden; padding: 0; border: 0; background: var(--tile); color: #fff; text-align: left; }
+.cover:hover { outline: 3px solid #fff; text-decoration: none; }
+.cover:focus-visible { outline: 4px solid var(--blue); outline-offset: 0; }
+.strip { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 8px 10px; font-size: 13px; font-weight: 600; line-height: 1; background: #427a26; }
+.strip.windows { background: #1e6fae; }
+.strip.managed { background: linear-gradient(100deg, #427a26 50%, #1e6fae 50.5%); }
+.art { flex: 1; display: grid; place-items: center; position: relative; width: 100%; background: linear-gradient(150deg, var(--hue, #4b5560), #1a2128 130%); }
+.art i { font: 300 clamp(38px, 4.4vw, 58px)/1 "Segoe UI", "Noto Sans", system-ui, sans-serif; padding-bottom: 30%; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art img.icon { object-fit: contain; padding: 16% 18% 46%; }
+.under { position: absolute; inset: auto 0 0; padding: 44px 12px 10px; background: linear-gradient(transparent, rgba(8, 12, 16, .92) 45%); }
+.under b { font-size: 16px; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.under small { display: block; font-size: 13px; color: #cdd6dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.button { display: inline-block; background: var(--tile); color: #fff; border: 0; padding: 12px 22px; font-size: 17px; }
+.button:hover { background: var(--tile-hi); text-decoration: none; }
+.button.first { background: #1e7cb3; }
+.button.first:hover { background: #2b8fca; }
+
+footer { margin-top: 64px; padding: 22px 0 30px; border-top: 1px solid var(--tile); color: var(--mute); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+footer p { flex: 1 1 460px; max-width: 70em; }
+
+/* The button legend along the bottom: each does what it says, with a controller too (site.js). */
+.legend { position: fixed; inset: auto 0 0; z-index: 5; background: rgba(15, 20, 25, .95); }
+.legend .wrap { display: flex; justify-content: flex-end; gap: 8px; }
+.legend button { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 10px; border: 0; background: none; color: #d5dde3; font-size: 15px; }
+.legend button:hover { color: #fff; background: var(--tile); }
+.legend i { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; font: 700 13px/1 "Segoe UI", system-ui, sans-serif; color: #fff; }
+.legend .a { background: #3f7d2a; } .legend .x { background: #2a6db4; } .legend .y { background: #8a6a00; }
+.legend .k { border-radius: 4px; padding: 0 6px; background: #5b6872; }
+
+@media (max-width: 1000px) {
+  .covers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wrap { padding: 0 24px; }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 16px; }
+  .top { padding: 20px 0 16px; }
+  .sections { gap: 2px 22px; order: 3; width: 100%; }
+  .sections a { font-size: 20px; line-height: 1.6; }
+  .aside a { display: none; }
+  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .lead { font-size: 17px; }
+  .legend .wrap { justify-content: space-between; padding: 0 6px; gap: 0; }
+  .legend [data-pad] { display: none; }
+}
+@media print { .legend, .top, .wall { display: none; } body { background: #fff; color: #000; } }
